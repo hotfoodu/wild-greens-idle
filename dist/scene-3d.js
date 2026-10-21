@@ -1,6 +1,6 @@
 import * as T from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
-import {createVillage} from './world-model.js';
+import {createVillage} from './world-model.js?v=5.3';
 
 const $=id=>document.getElementById(id),canvas=$('world');
 try{

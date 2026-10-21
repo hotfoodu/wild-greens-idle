@@ -1,4 +1,4 @@
-import {fieldLayout} from './field-layout.js';
+import {fieldLayout} from './field-layout.js?v=5.3';
 import * as T from 'three';
 import {RoundedBoxGeometry} from './vendor/RoundedBoxGeometry.js';
 let seed=91823;
@@ -51,7 +51,7 @@ export function createVillage(options={}){seed=91823;const root=new T.Group(),pi
  box(.11,1.4,1.4,hx+2.92,2.04,hz+.15,'#a58e68','wood',0,0,true);box(.12,1.15,1.16,hx+2.99,2.04,hz+.15,'#52716b');for(const dz of [-.62,.62])box(.15,1.4,.09,hx+3.04,2.04,hz+.15+dz,'#c4a678','wood');box(.15,.06,1.25,hx+3.06,2.07,hz+.15,'#d8c7a3','wood');box(.15,1.3,.06,hx+3.06,2.04,hz+.15,'#d8c7a3','wood');
  for(let row=0;row<4;row++)for(let j=0;j<2;j++)box(.38,.25,.38,hx+1.7+j*.39,4.05+row*.26,hz-.6,brickColors[(row+j)%5],'stone',0,0,true);box(1,.12,.64,hx+1.9,5.06,hz-.6,'#a0a28c','stone',0,0,true);
  // Low wooden fence, with bevelled rails and visible grain.
- for(let i=0;i<8;i++){const x=-10.7+i*1.8,z=-3.12;box(.15,1.05,.17,x,.53,z,'#aa9066','wood',rand(-.02,.02),.015,true);box(.22,.09,.23,x,1.07,z,'#bda47a','wood',0,0,true);if(i<7)for(const y of [.41,.84])box(1.85,.105,.11,x+.9,y,z,'#b39a70','wood',0,.015,true);}
+ for(let i=0;i<8;i++){const x=-10.7+i*1.8,z=-3.12;box(.15,1.05,.17,x,.53,z,'#aa9066','wood',rand(-.02,.02),.015,true);box(.22,.09,.23,x,1.07,z,'#bda47a','wood',0,0,true);if(i<7&&i!==4)for(const y of [.41,.84])box(1.85,.105,.11,x+.9,y,z,'#b39a70','wood',0,.015,true);}
  for(let i=0;i<3;i++){const z=-3.12+i*1.6;box(.16,1,.16,-10.7,.5,z,'#a18a62','wood',0,0,true);if(i<2)for(const y of [.4,.8])box(.1,.1,1.65,-10.7,y,z+.8,'#aa956d','wood',0,0,true);}
  // A winding stone path using irregular, individually raised slabs.
  for(let i=0;i<22;i++){const z=-3.15+i*.7,x=7.5+Math.sin((z+3)*.22)*1.35;for(let j=0;j<2;j++){add(rock,mat(['#babba5','#c5c2a7','#b3b59e','#cdcab1'][i%4],'stone'),x+(j-.5)*.68,.07,z+rand(-.12,.12),rand(.43,.63),rand(.055,.09),rand(.33,.47),0,rand(0,TAU));}}

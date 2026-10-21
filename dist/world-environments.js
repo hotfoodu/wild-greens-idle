@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {G,M,BOX,BALL,CYL,seeded,batches,box,ball,rod} from './model-kit.js';
+import {G,M,BOX,BALL,CYL,seeded,batches,box,ball,rod} from './model-kit.js?v=5.3';
 export const THEMES=[
  {sky:'#d5e4dc',fog:'#d4dfc8',ground:'#a3b97a',hemi:'#f7f5db',shade:'#718553',sun:'#fff1d2',power:2.6},
  {sky:'#d4e9e8',fog:'#c1dcd0',ground:'#9cbd8e',hemi:'#e6f4e7',shade:'#668c72',sun:'#f9f0d3',power:2.35},

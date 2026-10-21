@@ -5,7 +5,7 @@ export const G=(key,make)=>{if(!geometries.has(key))geometries.set(key,make());r
 export const M=(color,extra={})=>{const key=color+JSON.stringify(extra);if(!materials.has(key))materials.set(key,new T.MeshStandardMaterial({color,roughness:.92,...extra}));return materials.get(key);};
 export function part(root,geometry,color,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0){const m=new T.Mesh(geometry,typeof color==='string'?M(color):color);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;root.add(m);return m;}
 export const BOX=()=>G('round-box',()=>new RoundedBoxGeometry(1,1,1,2,.055));
-export const BALL=()=>G('ball',()=>new T.SphereGeometry(1,10,8));
+export const BALL=()=>G('ball',()=>new T.SphereGeometry(1,16,12));
 export const CYL=()=>G('cyl',()=>new T.CylinderGeometry(.85,1,1,9));
 export const box=(r,c,x,y,z,w,h,d,ry=0,rz=0)=>part(r,BOX(),c,x,y,z,w,h,d,0,ry,rz);
 export const ball=(r,c,x,y,z,w,h=w,d=w)=>part(r,BALL(),c,x,y,z,w,h,d);
