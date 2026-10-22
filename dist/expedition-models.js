@@ -1,7 +1,7 @@
 import * as T from 'three';
-import {G,M,part,BOX,BALL,CYL,box,ball,rod,batches,seeded} from './model-kit.js?v=6';
-import {basketModel,toolModel,cropModel} from './item-models.js?v=6';
-import {MARKET,walkable} from './navigation.js?v=6';
+import {G,M,part,BOX,BALL,CYL,box,ball,rod,batches,seeded} from './model-kit.js?v=7';
+import {basketModel,toolModel,cropModel} from './item-models.js?v=7';
+import {MARKET,walkable} from './navigation.js?v=7';
 export function playerModel(){
  const root=new T.Group(),body=new T.Group();root.add(body);
  // Rounded stitched overalls, linen shirt, boots, a real back basket and five-finger hands.

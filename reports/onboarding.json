@@ -1,0 +1,747 @@
+{
+  "method": "20 minutes of the actual engine at 0.2-second steps, with travel, capacity, timed harvesting, regrowth, quality, sales and ordered purchases. Guided runs sell the first six crops; regular runs return near capacity. No gift coins, offline, debug or prestige. This is a reproducible agent strategy, not a human enjoyment or retention measurement.",
+  "guided": [
+    {
+      "seed": 19731,
+      "firstHarvestSeconds": 5.2,
+      "firstSaleSeconds": 25.8,
+      "firstUpgradeSeconds": 84,
+      "trips": 13,
+      "harvested": 550,
+      "travelMinutes": 6.96,
+      "emptyWaitSeconds": 0,
+      "tools": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenes": [
+        0,
+        1
+      ],
+      "levels": {
+        "soil": 2,
+        "basket": 2,
+        "helper": 1,
+        "sheep": 0,
+        "drone": 0
+      },
+      "purchases": [
+        {
+          "at": 84,
+          "purchase": "tool 1",
+          "coins": 50
+        },
+        {
+          "at": 116,
+          "purchase": "basket 1",
+          "coins": 80
+        },
+        {
+          "at": 192,
+          "purchase": "soil 1",
+          "coins": 253
+        },
+        {
+          "at": 406,
+          "purchase": "tool 2",
+          "coins": 408
+        },
+        {
+          "at": 565,
+          "purchase": "scene 1",
+          "coins": 362
+        },
+        {
+          "at": 664,
+          "purchase": "helper 1",
+          "coins": 1340
+        },
+        {
+          "at": 664,
+          "purchase": "soil 2",
+          "coins": 1140
+        },
+        {
+          "at": 664,
+          "purchase": "basket 2",
+          "coins": 940
+        },
+        {
+          "at": 965,
+          "purchase": "tool 3",
+          "coins": 1267
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "firstHarvestSeconds": 5.2,
+      "firstSaleSeconds": 25.4,
+      "firstUpgradeSeconds": 84,
+      "trips": 13,
+      "harvested": 570,
+      "travelMinutes": 6.91,
+      "emptyWaitSeconds": 0,
+      "tools": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenes": [
+        0,
+        1
+      ],
+      "levels": {
+        "soil": 2,
+        "basket": 2,
+        "helper": 1,
+        "sheep": 0,
+        "drone": 0
+      },
+      "purchases": [
+        {
+          "at": 84,
+          "purchase": "tool 1",
+          "coins": 47
+        },
+        {
+          "at": 116,
+          "purchase": "basket 1",
+          "coins": 90
+        },
+        {
+          "at": 191,
+          "purchase": "soil 1",
+          "coins": 276
+        },
+        {
+          "at": 391,
+          "purchase": "tool 2",
+          "coins": 441
+        },
+        {
+          "at": 542,
+          "purchase": "scene 1",
+          "coins": 351
+        },
+        {
+          "at": 644,
+          "purchase": "helper 1",
+          "coins": 1349
+        },
+        {
+          "at": 644,
+          "purchase": "soil 2",
+          "coins": 1149
+        },
+        {
+          "at": 644,
+          "purchase": "basket 2",
+          "coins": 949
+        },
+        {
+          "at": 939,
+          "purchase": "tool 3",
+          "coins": 1010
+        }
+      ]
+    },
+    {
+      "seed": 104729,
+      "firstHarvestSeconds": 5.2,
+      "firstSaleSeconds": 24.8,
+      "firstUpgradeSeconds": 86,
+      "trips": 13,
+      "harvested": 541,
+      "travelMinutes": 7.12,
+      "emptyWaitSeconds": 0,
+      "tools": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenes": [
+        0,
+        1
+      ],
+      "levels": {
+        "soil": 2,
+        "basket": 2,
+        "helper": 1,
+        "sheep": 0,
+        "drone": 0
+      },
+      "purchases": [
+        {
+          "at": 86,
+          "purchase": "tool 1",
+          "coins": 43
+        },
+        {
+          "at": 118,
+          "purchase": "basket 1",
+          "coins": 77
+        },
+        {
+          "at": 196,
+          "purchase": "soil 1",
+          "coins": 263
+        },
+        {
+          "at": 403,
+          "purchase": "tool 2",
+          "coins": 365
+        },
+        {
+          "at": 561,
+          "purchase": "scene 1",
+          "coins": 303
+        },
+        {
+          "at": 687,
+          "purchase": "helper 1",
+          "coins": 1410
+        },
+        {
+          "at": 687,
+          "purchase": "soil 2",
+          "coins": 1210
+        },
+        {
+          "at": 687,
+          "purchase": "basket 2",
+          "coins": 1010
+        },
+        {
+          "at": 994,
+          "purchase": "tool 3",
+          "coins": 1234
+        }
+      ]
+    },
+    {
+      "seed": 71231,
+      "firstHarvestSeconds": 5.2,
+      "firstSaleSeconds": 25.6,
+      "firstUpgradeSeconds": 86,
+      "trips": 13,
+      "harvested": 571,
+      "travelMinutes": 6.88,
+      "emptyWaitSeconds": 0,
+      "tools": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenes": [
+        0,
+        1
+      ],
+      "levels": {
+        "soil": 2,
+        "basket": 2,
+        "helper": 1,
+        "sheep": 0,
+        "drone": 0
+      },
+      "purchases": [
+        {
+          "at": 86,
+          "purchase": "tool 1",
+          "coins": 35
+        },
+        {
+          "at": 119,
+          "purchase": "basket 1",
+          "coins": 69
+        },
+        {
+          "at": 194,
+          "purchase": "soil 1",
+          "coins": 240
+        },
+        {
+          "at": 406,
+          "purchase": "tool 2",
+          "coins": 413
+        },
+        {
+          "at": 548,
+          "purchase": "scene 1",
+          "coins": 161
+        },
+        {
+          "at": 641,
+          "purchase": "helper 1",
+          "coins": 1164
+        },
+        {
+          "at": 641,
+          "purchase": "soil 2",
+          "coins": 964
+        },
+        {
+          "at": 641,
+          "purchase": "basket 2",
+          "coins": 764
+        },
+        {
+          "at": 937,
+          "purchase": "tool 3",
+          "coins": 851
+        }
+      ]
+    },
+    {
+      "seed": 91823,
+      "firstHarvestSeconds": 5.2,
+      "firstSaleSeconds": 27.4,
+      "firstUpgradeSeconds": 86,
+      "trips": 13,
+      "harvested": 571,
+      "travelMinutes": 7.05,
+      "emptyWaitSeconds": 0,
+      "tools": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenes": [
+        0,
+        1
+      ],
+      "levels": {
+        "soil": 2,
+        "basket": 2,
+        "helper": 1,
+        "sheep": 0,
+        "drone": 0
+      },
+      "purchases": [
+        {
+          "at": 86,
+          "purchase": "tool 1",
+          "coins": 22
+        },
+        {
+          "at": 118,
+          "purchase": "basket 1",
+          "coins": 57
+        },
+        {
+          "at": 194,
+          "purchase": "soil 1",
+          "coins": 217
+        },
+        {
+          "at": 419,
+          "purchase": "tool 2",
+          "coins": 434
+        },
+        {
+          "at": 588,
+          "purchase": "scene 1",
+          "coins": 437
+        },
+        {
+          "at": 588,
+          "purchase": "helper 1",
+          "coins": 37
+        },
+        {
+          "at": 670,
+          "purchase": "soil 2",
+          "coins": 924
+        },
+        {
+          "at": 670,
+          "purchase": "basket 2",
+          "coins": 724
+        },
+        {
+          "at": 965,
+          "purchase": "tool 3",
+          "coins": 659
+        }
+      ]
+    }
+  ],
+  "regular": [
+    {
+      "seed": 19731,
+      "firstHarvestSeconds": 5.2,
+      "firstSaleSeconds": 62.2,
+      "firstUpgradeSeconds": 120,
+      "trips": 11,
+      "harvested": 550,
+      "travelMinutes": 6.88,
+      "emptyWaitSeconds": 0,
+      "tools": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenes": [
+        0,
+        1
+      ],
+      "levels": {
+        "soil": 2,
+        "basket": 2,
+        "helper": 1,
+        "sheep": 0,
+        "drone": 0
+      },
+      "purchases": [
+        {
+          "at": 120,
+          "purchase": "tool 1",
+          "coins": 104
+        },
+        {
+          "at": 120,
+          "purchase": "basket 1",
+          "coins": 24
+        },
+        {
+          "at": 197,
+          "purchase": "soil 1",
+          "coins": 240
+        },
+        {
+          "at": 405,
+          "purchase": "tool 2",
+          "coins": 560
+        },
+        {
+          "at": 488,
+          "purchase": "scene 1",
+          "coins": 1
+        },
+        {
+          "at": 591,
+          "purchase": "helper 1",
+          "coins": 1080
+        },
+        {
+          "at": 591,
+          "purchase": "soil 2",
+          "coins": 880
+        },
+        {
+          "at": 591,
+          "purchase": "basket 2",
+          "coins": 680
+        },
+        {
+          "at": 890,
+          "purchase": "tool 3",
+          "coins": 1350
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "firstHarvestSeconds": 5.2,
+      "firstSaleSeconds": 59.4,
+      "firstUpgradeSeconds": 120,
+      "trips": 12,
+      "harvested": 564,
+      "travelMinutes": 6.77,
+      "emptyWaitSeconds": 0,
+      "tools": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenes": [
+        0,
+        1
+      ],
+      "levels": {
+        "soil": 2,
+        "basket": 2,
+        "helper": 1,
+        "sheep": 0,
+        "drone": 0
+      },
+      "purchases": [
+        {
+          "at": 120,
+          "purchase": "tool 1",
+          "coins": 134
+        },
+        {
+          "at": 120,
+          "purchase": "basket 1",
+          "coins": 54
+        },
+        {
+          "at": 195,
+          "purchase": "soil 1",
+          "coins": 246
+        },
+        {
+          "at": 400,
+          "purchase": "tool 2",
+          "coins": 422
+        },
+        {
+          "at": 549,
+          "purchase": "scene 1",
+          "coins": 242
+        },
+        {
+          "at": 654,
+          "purchase": "helper 1",
+          "coins": 1273
+        },
+        {
+          "at": 654,
+          "purchase": "soil 2",
+          "coins": 1073
+        },
+        {
+          "at": 654,
+          "purchase": "basket 2",
+          "coins": 873
+        },
+        {
+          "at": 943,
+          "purchase": "tool 3",
+          "coins": 926
+        }
+      ]
+    },
+    {
+      "seed": 104729,
+      "firstHarvestSeconds": 5.2,
+      "firstSaleSeconds": 61,
+      "firstUpgradeSeconds": 120,
+      "trips": 12,
+      "harvested": 552,
+      "travelMinutes": 6.9,
+      "emptyWaitSeconds": 0,
+      "tools": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenes": [
+        0,
+        1
+      ],
+      "levels": {
+        "soil": 2,
+        "basket": 2,
+        "helper": 1,
+        "sheep": 0,
+        "drone": 0
+      },
+      "purchases": [
+        {
+          "at": 120,
+          "purchase": "tool 1",
+          "coins": 109
+        },
+        {
+          "at": 120,
+          "purchase": "basket 1",
+          "coins": 29
+        },
+        {
+          "at": 200,
+          "purchase": "soil 1",
+          "coins": 193
+        },
+        {
+          "at": 404,
+          "purchase": "tool 2",
+          "coins": 352
+        },
+        {
+          "at": 560,
+          "purchase": "scene 1",
+          "coins": 253
+        },
+        {
+          "at": 660,
+          "purchase": "helper 1",
+          "coins": 1331
+        },
+        {
+          "at": 660,
+          "purchase": "soil 2",
+          "coins": 1131
+        },
+        {
+          "at": 660,
+          "purchase": "basket 2",
+          "coins": 931
+        },
+        {
+          "at": 974,
+          "purchase": "tool 3",
+          "coins": 1286
+        }
+      ]
+    },
+    {
+      "seed": 71231,
+      "firstHarvestSeconds": 5.2,
+      "firstSaleSeconds": 62.4,
+      "firstUpgradeSeconds": 121,
+      "trips": 12,
+      "harvested": 557,
+      "travelMinutes": 6.72,
+      "emptyWaitSeconds": 0,
+      "tools": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenes": [
+        0,
+        1
+      ],
+      "levels": {
+        "soil": 2,
+        "basket": 2,
+        "helper": 1,
+        "sheep": 0,
+        "drone": 0
+      },
+      "purchases": [
+        {
+          "at": 121,
+          "purchase": "tool 1",
+          "coins": 133
+        },
+        {
+          "at": 121,
+          "purchase": "basket 1",
+          "coins": 53
+        },
+        {
+          "at": 194,
+          "purchase": "soil 1",
+          "coins": 250
+        },
+        {
+          "at": 398,
+          "purchase": "tool 2",
+          "coins": 515
+        },
+        {
+          "at": 546,
+          "purchase": "scene 1",
+          "coins": 298
+        },
+        {
+          "at": 668,
+          "purchase": "helper 1",
+          "coins": 1236
+        },
+        {
+          "at": 668,
+          "purchase": "soil 2",
+          "coins": 1036
+        },
+        {
+          "at": 668,
+          "purchase": "basket 2",
+          "coins": 836
+        },
+        {
+          "at": 974,
+          "purchase": "tool 3",
+          "coins": 931
+        }
+      ]
+    },
+    {
+      "seed": 91823,
+      "firstHarvestSeconds": 5.2,
+      "firstSaleSeconds": 66,
+      "firstUpgradeSeconds": 124,
+      "trips": 12,
+      "harvested": 586,
+      "travelMinutes": 6.34,
+      "emptyWaitSeconds": 0,
+      "tools": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "scenes": [
+        0,
+        1
+      ],
+      "levels": {
+        "soil": 2,
+        "basket": 2,
+        "helper": 1,
+        "sheep": 0,
+        "drone": 0
+      },
+      "purchases": [
+        {
+          "at": 124,
+          "purchase": "tool 1",
+          "coins": 92
+        },
+        {
+          "at": 124,
+          "purchase": "basket 1",
+          "coins": 12
+        },
+        {
+          "at": 199,
+          "purchase": "soil 1",
+          "coins": 185
+        },
+        {
+          "at": 399,
+          "purchase": "tool 2",
+          "coins": 293
+        },
+        {
+          "at": 551,
+          "purchase": "scene 1",
+          "coins": 237
+        },
+        {
+          "at": 651,
+          "purchase": "helper 1",
+          "coins": 1263
+        },
+        {
+          "at": 651,
+          "purchase": "soil 2",
+          "coins": 1063
+        },
+        {
+          "at": 651,
+          "purchase": "basket 2",
+          "coins": 863
+        },
+        {
+          "at": 917,
+          "purchase": "tool 3",
+          "coins": 517
+        }
+      ]
+    }
+  ]
+}

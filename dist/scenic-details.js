@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {G,M,BOX,BALL,CYL,part,box,ball,rod,batches,seeded} from './model-kit.js?v=6';
+import {G,M,BOX,BALL,CYL,part,box,ball,rod,batches,seeded} from './model-kit.js?v=7';
 // Small handcrafted landmarks keep each map recognisable from a player's height.
 export function scenicDetails(id){const root=new T.Group(),b=batches(root),animated=[],r=seeded(728+id*101);const wood='#ae946c',trim='#d2bf97',stone=id===4?'#73948b':'#babda5';
  function lamp(x,z,night=false){b.add(CYL(),wood,x,.7,z,.045,1.4,.045);b.add(BOX(),stone,x,1.45,z,.42,.12,.42);b.add(BOX(),M(night?'#cedab0':'#e9e2c1',night?{emissive:'#cedb9b',emissiveIntensity:.8}:{}),x,1.68,z,.24,.36,.24);b.add(BOX(),'#82917b',x,1.91,z,.43,.1,.43);for(const dx of [-.14,.14])for(const dz of [-.14,.14])b.add(BOX(),wood,x+dx,1.7,z+dz,.035,.38,.035);}

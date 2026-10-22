@@ -1,1 +1,1 @@
-{"name":"wild-greens-idle","private":true,"type":"module","scripts":{"check":"node scripts/check-syntax.mjs","test":"node --test tests/*.test.js","balance":"node scripts/simulate-balance.mjs","dev":"node server.cjs"}}
+{"name":"wild-greens-idle","private":true,"type":"module","scripts":{"check":"node scripts/check-syntax.mjs","test":"node --test tests/*.test.js","balance":"node scripts/simulate-balance.mjs","onboarding":"node scripts/simulate-onboarding.mjs","dev":"node server.cjs"}}
