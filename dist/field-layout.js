@@ -1,5 +1,5 @@
-import {walkable} from './navigation.js?v=5.3';
-import {PLANT_COUNT,TOOLS} from './engine.js?v=5.3';
+import {walkable} from './navigation.js?v=6';
+import {PLANT_COUNT,TOOLS} from './engine.js?v=6';
 // Overlapping thickets keep empty walking lanes while spreading across the meadow.
 export function fieldLayout(scene=0,season=1,count=PLANT_COUNT){let seed=(83071+scene*7919+season*104729)>>>0;const r=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};const centers=[[-6,9],[-1,10],[-10,4],[-4,3],[2,4],[-16,10],[-18,2],[-21,-5],[-14,-5],[-7,-3],[1,-3],[17,5],[20,12],[12,17],[3,19],[-17,18]].map(([x,z])=>({x:x+(r()-.5)*1.6,z:z+(r()-.5)*1.5}));if(scene===1)centers[13]={x:17.3+(r()-.5),z:18.2+(r()-.5)};const out=[];
  for(let i=0;i<count;i++){let best=null,gap=-1;const cluster=i%centers.length,c=centers[cluster];for(let n=0;n<1600;n++){const a=r()*Math.PI*2,rad=Math.sqrt(r())*(n>900?4.5:3.3),p={id:i,x:c.x+Math.cos(a)*rad,z:c.z+Math.sin(a)*rad*.82,cluster,yaw:r()*Math.PI*2,scale:.86+r()*.3};if(!walkable(scene,p.x,p.z,1.05))continue;const d=Math.min(...out.map(q=>Math.hypot(q.x-p.x,q.z-p.z)),99);if(d>gap){gap=d;best=p;}if(d>=1.05){best=p;break;}}if(!best)throw new Error('No accessible plant location');out.push(best);}return out;}

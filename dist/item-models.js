@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {G,M,part,BOX,BALL,CYL,box,ball,rod} from './model-kit.js?v=5.3';
+import {G,M,part,BOX,BALL,CYL,box,ball,rod} from './model-kit.js?v=6';
 const wood='#a98a5a',steel='#b7c8bc',dark='#536357',rubber='#4c574a';
 function leafGeo(kind){return G('crop-leaf-'+kind,()=>{const points=[],ix=[],rows=16;for(let i=0;i<=rows;i++){const t=i/rows,w=Math.sin(t*Math.PI)*(kind===1?.19:.15)*(kind===0?(i%2?.76:1.16):kind===3?(i%2?.88:1.06):1);for(let j=0;j<3;j++)points.push((j-1)*w,Math.sin(t*Math.PI)*.1+t*(kind===2?.65:.3)+(j===1?.035:0),t*(kind===1?.44:.7));}for(let i=0;i<rows;i++)for(let j=0;j<2;j++){const a=i*3+j;ix.push(a,a+3,a+1,a+1,a+3,a+4);}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(points,3));g.setIndex(ix);g.computeVertexNormals();return g;});}
 export function cropModel(type=0){if(type>4)return woodlandCrop(type);const r=new T.Group(),colors=type===4?['#a6ba51','#d0d76f','#8ea640']:type===3?['#528c75','#71a08c','#41765e']:['#567b3d','#769650','#628845'];const mats=colors.map(c=>M(c,{side:T.DoubleSide,...(type===4?{emissive:'#91a649',emissiveIntensity:.35}:{})}));

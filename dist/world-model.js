@@ -1,4 +1,4 @@
-import {fieldLayout} from './field-layout.js?v=5.3';
+import {fieldLayout} from './field-layout.js?v=6';
 import * as T from 'three';
 import {RoundedBoxGeometry} from './vendor/RoundedBoxGeometry.js';
 let seed=91823;

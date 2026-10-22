@@ -1,5 +1,5 @@
-import {SCENES} from './engine.js?v=5.3';
-import {ellipse,leaf,path,rngFixed as rnd} from './art.js?v=5.3';
+import {SCENES} from './engine.js?v=6';
+import {ellipse,leaf,path,rngFixed as rnd} from './art.js?v=6';
 const mix=(a,b,t)=>{const x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);return '#'+[16,8,0].map(s=>Math.round(((x>>s)&255)*(1-t)+((y>>s)&255)*t).toString(16).padStart(2,'0')).join('');};
 function gradient(c,x,y,h,a,b){const g=c.createLinearGradient(x,y,x,y+h);g.addColorStop(0,a);g.addColorStop(1,b);return g;}
 function ridge(c,w,h,y,amplitude,color,seed){c.fillStyle=color;c.beginPath();c.moveTo(-20,h);c.lineTo(-20,y);for(let i=0;i<=12;i++){const x=i*w/10-w*.1,py=y-rnd(i+seed,0,amplitude);c.quadraticCurveTo(x-w*.05,py-amplitude*.18,x,py);}c.lineTo(w+30,h);c.closePath();c.fill();}
