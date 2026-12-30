@@ -1,85 +1,1025 @@
-import {CROPS,TOOLS,SCENES,UPGRADES,freshState,price,buy,buyTool,unlockScene,toolOf,sceneOf,multiplier,growthSeconds,digSeconds,autoRate,availableCrops,sell,advanceDig,advanceWorker,springReward,prestige,restore,offline,QUALITIES,capacity,bagCount,bagValue,qualityOdds,ensureField,harvestPlant,regrow,tickClock} from './engine.js?v=7';
-import {ellipse,rngFixed} from './art.js?v=7';
-import {createGameView,drawScenePreview,drawItemPreview} from './game-3d.js?v=7';
-import {targetBatch} from './field-layout.js?v=7';
-import {MARKET,SPAWN,walkable,findPath,movePlayer,followPath} from './navigation.js?v=7';
+import {
+  freshState,
+  buy,
+  buyTool,
+  bagCount,
+  offline,
+  prestige,
+  SCENES,
+  TOOLS,
+  CROPS,
+  UPGRADES,
+  capacity,
+  price,
+} from './engine.js';
+import { WILDLIFE, remember } from './wildlife.js';
+import { SUBTITLES } from './ceremony.js';
+import { TRAILS, collectGift, wearGift } from './trails.js';
+import { Expedition } from './expedition.js';
+import {
+  orderStatus,
+  dishStatus,
+  progressFor,
+  claimOrder,
+  cook,
+  RECIPES,
+  openFestival,
+  VILLAGERS,
+  BADGES,
+  SCARVES,
+} from './festival.js';
+import { advanceGuide, journeyGoal } from './progression.js';
+import { saves, readSettings, decode, encode } from './storage.js';
+import { createGameView } from './game-3d.js';
+import { feedback } from './feedback.js';
+import { controller } from './controller.js';
+import { soundscape } from './soundscape.js';
+import { createHUD, $, fmt, art, portrait, toast, titleCard, clock } from './hud.js';
+import { createPanels, button, row } from './panels.js';
 
-import {icon} from './icons.js?v=7';
-import {restoreGuide} from './progression.js?v=7';
-import {createProgressionUI} from './progression-ui.js?v=7';
-import {createHarvestAudio} from './harvest-audio.js?v=7';
-const $=id=>document.getElementById(id),DEBUG=new URLSearchParams(location.search).get('debug')==='1',KEY=DEBUG?'wild-greens-debug-v1':'wild-greens-v1',fmt=n=>Math.floor(n).toLocaleString('en-US');
-let state=freshState(),canSave=true,legacy=false;
-try{const raw=localStorage.getItem(KEY);legacy=raw&&JSON.parse(raw)?.version===1;state=restore(raw);}catch{canSave=false;}
-state.debug=DEBUG;state.guide=restoreGuide(state);
-const offlineReward=offline(state),canvas=$('field'),fx=$('fieldFx'),ctx=fx.getContext('2d');
-let view;try{view=createGameView(canvas);}catch(error){$('renderError').hidden=false;console.error(error);throw error;}
-let W=800,H=500,dpr=1,plants=[],particles=[],floats=[],last=0,lastUI=0,lastSave=0,tab='gear',targets=[],held=false,keyboard=false,hover=null,firstDig=state.cut===0,pointer={x:-100,y:-100,inside:false};
-const foley=createHarvestAudio();
-let shownAvailable=availableCrops(state).join(',');
-const keys=new Set();let route=[],aimId=null,autoCollect=false,returning=false,timeScale=1;
-const progression=createProgressionUI({getState:()=>state,seek:seekCrop,returnHome:returnToMarket,openShop:setTab,openMap:previewScene,modal:openModal,save});
-function startCrop(id){if(bagCount(state)>=capacity(state)){progression.notify('背包已经满了，先回收购站售卖吧');return;}if(plants[id].growth<1){progression.notify(CROPS[plants[id].type].name+'还在生长，约 '+Math.ceil((1-plants[id].growth)*growthSeconds(state,plants[id].type))+' 秒后成熟');return;}stopDig();aimId=id;held=true;autoCollect=true;const p=view.positions[id];if(Math.hypot(p.x-state.player.x,p.z-state.player.z)>toolOf(state).reach*.8){route=findPath(state.scene,state.player,p);progression.notify('正在走近这株野菜，抵达后开始挖取');}acquire();$('harvestHint').classList.add('hidden');}
-function seekCrop(){if(view.mode!=='collect')$('collectMode').click();const p=plants.filter(p=>p.growth>=1).sort((a,b)=>Math.hypot(view.positions[a.id].x-state.player.x,view.positions[a.id].z-state.player.z)-Math.hypot(view.positions[b.id].x-state.player.x,view.positions[b.id].z-state.player.z))[0];if(p){startCrop(p.id);held=false;}else progression.notify('这片野菜正在再生，可以先回去售卖或逛逛其他田野');canvas.focus({preventScroll:true});$('firstBasket').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
-function go(point){stopDig();route=findPath(state.scene,state.player,point);if(!route.length)toast('这里暂时走不过去，换条路试试。');}
-function returnToMarket(){go(MARKET);returning=true;progression.notify('正在返回收购站，抵达后自动售卖');}
-function trySell(){const value=sellHere();if(!value)toast(bagCount(state)?'请先走到山野收购站旁。':'背篓还是空的，去采一些野菜吧。');}
-function sellHere(){const near=Math.hypot(state.player.x-MARKET.x,state.player.z-MARKET.z)<=2.7;if(!near)return 0;const value=sell(state,MARKET);if(!value)return 0;toast('卖出野菜 +'+fmt(value)+' 金币');sound('sale');progression.event('sale');progression.notify('售卖完成 +'+fmt(value)+' 金币');save();updateUI();return value;}
-function toast(msg){const el=document.createElement('div');el.className='toast';el.textContent=msg;while($('toasts').children.length>=2)$('toasts').firstElementChild.remove();$('toasts').append(el);setTimeout(()=>el.remove(),4000);}
-function save(){state.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(state));$('saveStatus').textContent='进度已保存 · 挖取与再生进度也会保留';canSave=true;}catch{canSave=false;$('saveStatus').textContent='浏览器未允许存档，本次进度仅临时保留';}}
-function sound(kind='upgrade'){if(state.sound)foley.chime(kind==='sale'?'sale':'upgrade');}
-function loadField(){plants=ensureField(state);if(!walkable(state.scene,state.player.x,state.player.z))Object.assign(state.player,SPAWN);route=[];returning=false;stopDig();shownAvailable=availableCrops(state).join(',');}
-function position(p){return view.project(p.id);}
-function repaint(){view.load(state.scene,state.season);hover=null;$('fieldWrap').classList.toggle('night-field',state.scene===4);}
-function resize(){const r=canvas.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,1.6);fx.width=Math.round(W*dpr);fx.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);view.resize();repaint();}
-function stopDig(){held=false;keyboard=false;targets=[];autoCollect=false;aimId=null;}
-function acquire(){const nearby=plants.filter(p=>p.growth>=1).sort((a,b)=>Math.hypot(view.positions[a.id].x-state.player.x,view.positions[a.id].z-state.player.z)-Math.hypot(view.positions[b.id].x-state.player.x,view.positions[b.id].z-state.player.z));const anchor=keyboard?nearby[0]?.id:aimId??view.pick(pointer.x,pointer.y);targets=anchor===null||anchor===undefined?[]:targetBatch(plants,view.positions,anchor,state.tool,state.player);}
-function setPointer(e){const r=canvas.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top,inside:true};const id=view.pick(pointer.x,pointer.y);hover=id===null?null:plants[id];if(held&&!keyboard&&hover&&!targets.includes(hover.id))targets=[];}
-canvas.addEventListener('pointermove',setPointer);canvas.addEventListener('pointerdown',e=>{if(e.button!==0||view.mode!=='collect')return;e.preventDefault();setPointer(e);canvas.focus({preventScroll:true});const id=view.pick(pointer.x,pointer.y);if(id===null){const p=view.ground(pointer.x,pointer.y);if(p)go(p);return;}startCrop(id);});
-window.addEventListener('pointerup',()=>{held=false;keyboard=false;});canvas.addEventListener('pointercancel',stopDig);canvas.addEventListener('pointerleave',()=>{pointer.inside=false;hover=null;});
-window.addEventListener('keydown',e=>{if($('modal').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();keys.add(e.code);route=[];stopDig();}if(e.code==='Space'&&view.mode==='collect'&&e.target.tagName!=='BUTTON'){e.preventDefault();held=true;keyboard=true;autoCollect=false;acquire();}if(e.code==='KeyE')trySell();if(e.code==='KeyR')returnToMarket();});window.addEventListener('keyup',e=>{keys.delete(e.code);if(e.code==='Space')stopDig();});window.addEventListener('blur',()=>{keys.clear();stopDig();route=[];});
-
-function cut(p,manual){if(p.growth<1||p.work<1)return;const pos=position(p),type=p.type,quality=p.quality||0,value=harvestPlant(state,plants,p.id,view.positions);if(!value)return;for(let i=0;i<(manual?10:4);i++)particles.push({x:pos.x,y:pos.y-12,vx:rngFixed(i+performance.now(),-40,40),vy:-35-i*5,life:.7,color:CROPS[type].color,size:2+i%3});floats.push({x:pos.x,y:pos.y-30,text:'+1 '+QUALITIES[quality].star+' 入篓',life:1.2});if(type===2)floats.push({x:pos.x,y:pos.y-49,text:"春风播种 +20%",life:1.6});view.harvest(type,p.id,quality);progression.event('harvest');if(manual&&state.sound)foley.dig(state.tool,true,quality);}
-const description={soil:()=>`金星概率 ${Math.round(qualityOdds(state).gold*100)}% → ${Math.round((qualityOdds(state).gold+.023)*100)}% · 再生加快`,basket:()=>state.levels.basket>=UPGRADES.basket.max?'容量 '+capacity(state)+' 株 · 已满级':`容量 ${capacity(state)} → ${capacity({...state,levels:{...state.levels,basket:state.levels.basket+1}})} 株`,helper:()=>'+0.36 挖取效率 · 收获装入背篓',sheep:()=>'+0.75 挖取效率 · 共用背篓容量',drone:()=>'+1.60 挖取效率 · 满篓暂停工作'};
-function renderShop(){let content='';if(tab==='gear'){const current=toolOf(state),next=TOOLS[Math.max(...state.ownedTools)+1];content=`<div class="current-tool"><span class="item-art">${icon(current.icon)}</span><div><small>正在使用</small><strong>${current.name}</strong></div><b>${current.count}<small> 株 / 次</small></b></div>`;content+=TOOLS.map((t,i)=>{const owned=state.ownedTools.includes(i),equipped=state.tool===i,unavailable=!owned&&!state.ownedTools.includes(i-1);return `<article class="tool-row ${equipped?'equipped':''}" data-tool="${i}"><span class="item-art">${icon(t.icon)}</span><div class="tool-row-copy"><strong>${t.name}</strong><p>同时 ${t.count} 株 <span>·</span> 速度 ×${t.speed.toFixed(2)}</p></div><button data-equip="${i}" ${equipped||unavailable?'disabled':''}>${equipped?'使用中':owned?'装备':unavailable?'未解锁':fmt(t.cost)+' ◉'}</button></article>`;}).join('');content+=`<div class="shop-explain">${next?'按顺序购买工具 · 购买后本季拥有，可随时换用。':'你已经拥有全部工具，去更远的田野看看吧。'}</div>`;
-}else{const keys=tab==='land'?['soil','basket']:['helper','sheep','drone'];content=keys.map(key=>`<article class="shop-item" data-item="${key}"><div class="item-top"><span class="item-art">${icon(key)}</span><div class="item-text"><strong>${UPGRADES[key].name}</strong><p>${description[key]()}</p></div><span class="level">Lv.${state.levels[key]}</span></div><button class="buy-btn" data-buy="${key}"><span>${tab==='crew'?'雇佣 / 升级':'升级'}</span><span class="cost"></span></button></article>`).join('');content+=`<div class="shop-explain">${tab==='crew'?'助手处理当前场景，收获共用背篓。离线最多装满一篓，回来走到集市售卖。':'照料田野提高银星与金星概率，并加快再生；更大背篓让每趟走得更远。'}</div>`;}
- $('shopItems').innerHTML=content;document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{if(buy(state,b.dataset.buy)){sound(700);toast(UPGRADES[b.dataset.buy].name+' · 升级成功');progression.event('upgrade');renderShop();updateUI();save();}});document.querySelectorAll('[data-equip]').forEach(b=>b.onclick=()=>{if(buyTool(state,Number(b.dataset.equip))){stopDig();sound(750);toast('已装备 '+toolOf(state).name+' · 同时挖 '+toolOf(state).count+' 株');progression.event('upgrade');renderShop();updateUI();save();}});document.querySelectorAll('[data-tool] .item-art').forEach(el=>{const id=Number(el.closest('[data-tool]').dataset.tool);el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label','查看'+TOOLS[id].name+'模型');el.onclick=()=>openItem('tool',id,TOOLS[id].name);el.onkeydown=e=>{if(e.key==='Enter')el.click();};});document.querySelectorAll('[data-item] .item-art').forEach(el=>{const key=el.closest('[data-item]').dataset.item;if(key==='soil')return;el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label','查看'+UPGRADES[key].name+'模型');el.onclick=()=>openItem(key==='basket'?'basket':'helper',key,UPGRADES[key].name);el.onkeydown=e=>{if(e.key==='Enter')el.click();};});updateShop();}
-function updateShop(){document.querySelectorAll('[data-buy]').forEach(b=>{const p=price(state,b.dataset.buy);b.disabled=!Number.isFinite(p)||state.coins<p;b.querySelector('.cost').textContent=Number.isFinite(p)?fmt(p)+' ◉':'已满级';b.closest('.shop-item').classList.toggle('available',!b.disabled);});document.querySelectorAll('[data-equip]').forEach(b=>{const i=Number(b.dataset.equip),owned=state.ownedTools.includes(i);b.disabled=state.tool===i||(!owned&&(!state.ownedTools.includes(i-1)||state.coins<TOOLS[i].cost));});}
-function setTab(t){tab=t;for(const [id,value] of [['gearTab','gear'],['landTab','land'],['crewTab','crew']]){$(id).classList.toggle('selected',value===t);$(id).setAttribute('aria-selected',String(value===t));}$('shopNote').innerHTML='<svg><use href="#i-leaf"/></svg>慢慢挖，野菜会等你。';renderShop();}
-$('gearTab').onclick=()=>setTab('gear');$('landTab').onclick=()=>setTab('land');$('crewTab').onclick=()=>setTab('crew');
-function changeScene(i){const owned=state.ownedScenes.includes(i);if(!unlockScene(state,i))return;Object.assign(state.player,SPAWN);loadField();repaint();renderScenes();updateUI();save();toast((owned?'来到':'已解锁 ')+SCENES[i].name+' · 售价 ×'+SCENES[i].bonus);}
-function renderScenes(){$('mapCount').textContent='已解锁 '+state.ownedScenes.length+' / 5 片田野';$('sceneCards').innerHTML=SCENES.map((s,i)=>`<article class="scene-card ${i===state.scene?'current':''}"><div class="scene-image"><canvas data-landscape="${i}" width="400" height="230" aria-label="${s.name}风景"></canvas><span class="scene-number">0${i+1}</span><button class="scene-preview" data-preview="${i}" aria-label="预览${s.name}">预览 ↗</button></div><div class="scene-copy"><h3>${s.name}</h3><p>${s.subtitle}</p><span class="scene-benefit">售价 ×${s.bonus.toFixed(1)} · ${s.crops.map(k=>CROPS[k].name).join(' / ')}</span><button data-travel="${i}" ${i===state.scene?'disabled':''}>${i===state.scene?'正在这里':state.ownedScenes.includes(i)?'前往田野 →':'解锁田野 · '+fmt(s.cost)+' ◉'}</button></div></article>`).join('');document.querySelectorAll('[data-landscape]').forEach(c=>drawScenePreview(c,Number(c.dataset.landscape)));document.querySelectorAll('[data-travel]').forEach(b=>b.onclick=()=>changeScene(Number(b.dataset.travel)));document.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>previewScene(Number(b.dataset.preview)));updateScenes();}
-function updateScenes(){document.querySelectorAll('[data-travel]').forEach(b=>{const i=Number(b.dataset.travel);b.disabled=i===state.scene||(!state.ownedScenes.includes(i)&&state.coins<SCENES[i].cost);});}
-function updateUI(){for(const id of ['coins','earned','spring','season'])$(id).textContent=fmt(state[id]);$('rate').textContent=autoRate(state).toFixed(2);$('bonus').textContent='收益 +'+state.spring*10+'%';$('bookCount').textContent=state.found.length+' / '+CROPS.length;$('crewBadge').textContent=state.levels.helper+state.levels.sheep+state.levels.drone;const tool=toolOf(state),scene=sceneOf(state);$('toolName').textContent=tool.name;$('toolIcon').innerHTML=icon(tool.icon);$('toolDesc').textContent=`同时挖 ${tool.count} 株 · 荠菜 ${digSeconds(state,0).toFixed(1)} 秒 / 株 · 售价 ×${multiplier(state).toFixed(2)}`;$('toolNote').textContent=tool.count===1?'一株一株，也很踏实':'好工具，让每一份等待更值得';$('sceneTitle').textContent=scene.name;$('sceneCaption').innerHTML='<span class="location-dot"></span>'+scene.name+' · '+scene.weather;$('sceneWeather').textContent='野菜售价 ×'+scene.bonus.toFixed(1);$('fieldLevel').textContent=state.levels.soil+1;const bcount=bagCount(state),cap=capacity(state);updateBagUI();$('journeyTime').textContent=Math.floor(state.playSeconds/60)+' 分钟';$('qualityLegend').textContent='普通 / ☆银星 ×1.6 / ★金星 ×2.5 · 金星概率 '+Math.round(qualityOdds(state).gold*100)+'%';if(state.completedAt){$('goalTitle').textContent='山野大师 · 全部满级';$('goalDesc').textContent='本季用时 '+Math.floor(state.completedAt/60)+' 分 '+Math.floor(state.completedAt%60)+' 秒';}
- const avail=availableCrops(state).join(',');if(avail!==shownAvailable){shownAvailable=avail;toast('这里有新的野菜开始生长了。');}const next=[...CROPS].sort((a,b)=>a.unlock-b.unlock).find(c=>state.earned<c.unlock);$('nextName').textContent=next?'新的发现：'+next.name:'山野的馈赠 · 全品种已解锁';$('nextDesc').textContent=next?`本季收获 ${fmt(next.unlock)} 金币解锁 · 部分品种需前往新场景`:'发光荠菜出现在落霞梯田与萤火秘境';$('nextProgress').textContent=next?`${fmt(state.earned)} / ${fmt(next.unlock)}`:`已收集 ${state.found.length} / ${CROPS.length}`;$('nextBar').style.width=(next?Math.min(100,state.earned/next.unlock*100):100)+'%';const reward=springReward(state);$('rebirth').classList.toggle('ready',reward>0);$('rebirthDesc').textContent=reward?`换季获得 ${reward} 点春意 · 永久收益 +${reward*10}%`:'本季收获 18,000 金币后开启换季';if(state.completedAt){$('goalTitle').textContent='山野大师 · 全部满级';$('goalDesc').textContent='本季用时 '+Math.floor(state.completedAt/60)+' 分 '+Math.floor(state.completedAt%60)+' 秒';}else if(state.ownedTools.length<2){$('goalTitle').textContent='第一件趁手的工具';$('goalDesc').textContent='攒下 120 金币，换一把能同时挖两株的小铲。';}else if(state.ownedScenes.length<2){$('goalTitle').textContent='沿着小溪，走远一点';$('goalDesc').textContent='攒下 1,200 金币，解锁有薄荷香气的溪畔花甸。';}else{$('goalTitle').textContent='慢慢探索整个山野';$('goalDesc').textContent=`已拥有 ${state.ownedTools.length} / 7 件工具，解锁 ${state.ownedScenes.length} / 5 片田野。`;}$('mature').textContent=plants.filter(p=>p.growth>=1).length+' 株成熟 · 再生 '+Math.round(growthSeconds(state,0))+'–'+Math.round(Math.max(...CROPS.map((_,i)=>growthSeconds(state,i))))+' 秒';if((held||autoCollect)&&targets.length){const p=plants.find(q=>q.id===targets[0]);$('digStatus').textContent=`挖取 ${targets.length} 株 · ${Math.round(p.work*100)}% · 按住继续`;}else if(hover){$('digStatus').textContent=hover.growth>=1?`${CROPS[hover.type].name} · 挖取 ${digSeconds(state,hover.type).toFixed(1)} 秒 · ${Math.round(hover.work*100)}%`:`${CROPS[hover.type].name} · 再生还需 ${Math.ceil((1-hover.growth)*growthSeconds(state,hover.type))} 秒`;}else $('digStatus').textContent=bcount>=cap?'背篓满了 · 按 R 回收购站':route.length?'正在步行前往目的地…':view.mode==='collect'?(W<500?'点空地移动 · 点菜采集 · 下方售卖':'WASD 移动 · 中键转向 · E 售卖 · R 回集市'):'观察模式 · 拖动旋转 · 滚轮缩放';updateShop();updateScenes();progression.update({returning});}
-function openModal(html){keys.clear();route=[];returning=false;stopDig();$('modalContent').innerHTML=html;if(!$('modal').open)$('modal').showModal();}
-$('closeModal').onclick=()=>$('modal').close();$('modal').addEventListener('click',e=>{if(e.target===$('modal')){const r=$('modal').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('modal').close();}});
-function previewScene(i){const s=SCENES[i];openModal(`<span class="modal-eyebrow">A POSTCARD FROM THE WILD</span><h2 class="modal-title">${s.name}</h2><canvas id="scenePostcard" width="900" height="520" class="postcard"></canvas><p class="modal-copy">${s.subtitle}<br>野菜售价 ×${s.bonus} · 挖取难度 ×${s.hardness}<br>可生长：${s.crops.map(k=>CROPS[k].name).join('、')}。<br>新场景只解锁一次，换季后仍然保留；每片田野独立记录再生进度。</p><button class="primary" id="postcardTravel" ${i===state.scene||(!state.ownedScenes.includes(i)&&state.coins<s.cost)?'disabled':''}>${i===state.scene?'已在这里':state.ownedScenes.includes(i)?'前往这片田野':'花费 '+fmt(s.cost)+' 金币解锁'}</button>`);drawScenePreview($('scenePostcard'),i);$('postcardTravel').onclick=()=>{changeScene(i);$('modal').close();};}
-$('help').onclick=()=>openModal('<span class="modal-eyebrow">A SLOW WALK THROUGH SPRING</span><h2 class="modal-title">背上竹篓，走进山野。</h2><div class="modal-copy"><ul><li>WASD / 方向键移动；也可点空地走过去。点野菜会走近并采集一批；按住空格持续挖身边的成熟野菜。中键或右键拖动旋转、滚轮缩放；移动时镜头保持以角色为中心，松开鼠标立即停止旋转。</li><li>采集先装背篓，满篓暂停。按 R 或“回收购站”自动步行回去；站在摊位旁按 E 或“售卖”换金币。助手和离线收获也共用背篓。</li><li>普通、银星、金星三档品质；银星体型 ×1.24、售价 ×1.6，金星体型 ×1.52、售价 ×2.5。照料田野提高优秀品质概率。</li><li>7 件工具逐级购买，同时挖取 1 / 2 / 3 / 5 / 8 / 12 / 18 株。五片田野有独立生长进度，十二种野菜分布其中。</li><li>土地、背篓、三类助手都能升级。普通存档与开发调试存档独立保存。全工具、地图与升级满级后记录本季用时；换季可继续积累春意。</li></ul><p>触屏方向按钮移动，点菜采集。自动保存位置、背篓、品质和挖取进度。</p></div>');
-$('bookTab').onclick=()=>{openModal(`<span class="modal-eyebrow">A FIELD GUIDE TO SMALL JOYS</span><h2 class="modal-title">野菜图鉴 · ${state.found.length} / ${CROPS.length}</h2><div class="collection">${CROPS.map((c,i)=>{const known=state.found.includes(i);return `<article class="crop-card ${known?'':'locked'}"><canvas class="crop-picture" data-crop="${i}" width="200" height="90"></canvas><h3>${known?c.name:'尚未发现'}</h3><span class="latin">${known?c.latin:'A little mystery'}</span><p>${known?c.desc:'本季累计收获 '+fmt(c.unlock)+' 金币后出现。'}</p><div class="count">挖取 ${c.dig} 秒 · 再生 ${c.regen} 秒<br>基础售价 ${c.value} 金币 · 已挖 ${fmt(state.counts[i])} 株</div></article>`;}).join('')}</div>`);document.querySelectorAll('[data-crop]').forEach(c=>{drawItemPreview(c,'crop',Number(c.dataset.crop));});};$('fieldTab').onclick=()=>{if($('modal').open)$('modal').close();canvas.focus();canvas.scrollIntoView({behavior:'auto',block:'center'});};
-function syncSound(){$('sound').classList.toggle('muted',!state.sound);$('sound').setAttribute('aria-pressed',String(state.sound));$('sound').setAttribute('aria-label',state.sound?'关闭音效':'开启音效');}$('sound').onclick=()=>{state.sound=!state.sound;syncSound();if(state.sound){foley.unlock();sound(600);}save();};
-$('rebirth').onclick=()=>{const reward=springReward(state);openModal(`<span class="modal-eyebrow">EVERY END IS A NEW BEGINNING</span><h2 class="modal-title">春风吹又生</h2><div class="spring-big">+${reward} <small>点永久春意</small></div><div class="modal-copy">${reward?`新一季永久收益加成为 +${(state.spring+reward)*10}%。<br>金币、工具与土地 / 助手升级归零。<b>春意、图鉴、已解锁地图保留。</b>`:`再收获 ${fmt(18000-state.earned)} 金币，就能迎接下一季。<br>每点春意永久增加 10% 收益。`}</div><div class="modal-actions"><button class="secondary" id="staySeason">再挖一会儿</button>${reward?'<button class="primary" id="newSeason">迎接下一个春天 ↗</button>':''}</div>`);$('staySeason').onclick=()=>$('modal').close();if(reward)$('newSeason').onclick=()=>{state=prestige(state);state.guide={step:4,hidden:true};loadField();repaint();renderShop();renderScenes();updateUI();save();$('modal').close();toast('新的春天来了，地图和回忆都还在。');};};
-$('reset').onclick=()=>{openModal('<span class="modal-eyebrow">A FRESH START</span><h2 class="modal-title">重新种下一片春天？</h2><p class="modal-copy">这会清除当前设备的金币、工具、图鉴、已解锁场景和春意。然后从徒手挖一株荠菜开始。</p><div class="modal-actions"><button class="secondary" id="cancelReset">保留我的田野</button><button class="primary" id="confirmReset">确认重新开始</button></div>');$('cancelReset').onclick=()=>$('modal').close();$('confirmReset').onclick=()=>{state=freshState();state.debug=DEBUG;state.guide=restoreGuide(state);particles=[];floats=[];firstDig=true;loadField();repaint();setTab('gear');renderScenes();updateUI();syncSound();$('harvestHint').classList.remove('hidden');save();$('modal').close();toast('从一双手开始，慢慢收获。');};};
-function drawWork(p,t){const pos=position(p),active=targets.includes(p.id),isGrowing=p.growth<1;if(!pos.visible)return;if(p.growth>=1&&p.quality){ctx.fillStyle=QUALITIES[p.quality].color;ctx.font="bold 13px sans-serif";ctx.textAlign="center";ctx.fillText(QUALITIES[p.quality].star,pos.x,pos.y-25);}if(!active&&p.work<=0&&hover?.id!==p.id)return;const width=active?30:22,y=pos.y+5;ctx.save();ctx.fillStyle=state.scene===4?'#203c42aa':'#fffdecad';ctx.beginPath();ctx.roundRect(pos.x-width/2,y,width,active?5:3,3);ctx.fill();ctx.fillStyle=isGrowing?'#95aa7280':active?'#d5ab54':'#75975a';ctx.beginPath();ctx.roundRect(pos.x-width/2,y,width*(isGrowing?p.growth:p.work),active?5:3,3);ctx.fill();if(active){ctx.strokeStyle='#fff9dba0';ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();ctx.ellipse(pos.x,pos.y-12,21,29,0,0,Math.PI*2);ctx.stroke();}ctx.restore();}
-function frame(ms){const t=ms/1000,dt=Math.min(.12,last?t-last:0)*(DEBUG?timeScale:1);last=t;if(!document.hidden){regrow(state,dt);if(!$('modal').open){tickClock(state,dt);const dx=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0),dz=(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-(keys.has('KeyW')||keys.has('ArrowUp')?1:0);let moved=0;if(dx||dz){const d=view.direction(dx,dz);moved=movePlayer(state,d.x,d.z,dt);}else if(route.length)moved=followPath(state,route,dt);state.player.moving=moved>.001;if(returning&&!route.length){returning=false;sellHere();}if((held||autoCollect)&&!route.length){targets=targets.filter(id=>plants[id]?.growth>=1&&Math.hypot(view.positions[id].x-state.player.x,view.positions[id].z-state.player.z)<=toolOf(state).reach);if(!targets.length)acquire();if(targets.length&&state.sound&&bagCount(state)<capacity(state))foley.dig(state.tool);const completed=advanceDig(state,plants,targets,dt);for(const id of completed)cut(plants[id],true);if(!held&&targets.every(id=>plants[id].growth<1)){autoCollect=false;targets=[];}}const excluded=held||autoCollect?targets:[];for(const id of advanceWorker(state,plants,excluded,dt))cut(plants[id],false);}else state.player.moving=false;
- ctx.clearRect(0,0,W,H);view.render(t,dt,state,plants,held||autoCollect?targets:[],hover?.id??null);for(const p of plants)drawWork(p,t);
- for(const p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=100*dt;ctx.globalAlpha=Math.max(0,p.life/.7);ellipse(ctx,p.x,p.y,p.size,p.size*.45,p.color);}ctx.globalAlpha=1;particles=particles.filter(p=>p.life>0);for(const f of floats){f.life-=dt;f.y-=dt*21;ctx.globalAlpha=Math.min(1,Math.max(0,f.life*2));ctx.fillStyle=state.scene===4?'#e7e4ac':'#496b3d';ctx.font='600 12px "Segoe UI","Microsoft YaHei",sans-serif';ctx.textAlign='center';ctx.fillText(f.text,f.x,f.y);}ctx.globalAlpha=1;floats=floats.filter(f=>f.life>0);
- if(t-lastUI>.1){updateUI();lastUI=t;}if(t-lastSave>5){save();lastSave=t;}}
- requestAnimationFrame(frame);}
-let hiddenAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){stopDig();hiddenAt=Date.now();save();}else{if(hiddenAt){const reward=offline(state);if(reward)toast('离线收菜 '+fmt(reward)+' 株，已装进背篓。');hiddenAt=0;}last=0;}});window.addEventListener('pagehide',save);loadField();new ResizeObserver(resize).observe(canvas);resize();renderShop();renderScenes();updateUI();syncSound();if(!firstDig)$('harvestHint').classList.add('hidden');requestAnimationFrame(frame);if(legacy)setTimeout(()=>toast('已保留旧版金币和图鉴，旧镰刀升级已退还金币。现在需要按住挖取。'),500);else if(offlineReward)setTimeout(()=>toast('欢迎回来！离线收获 '+fmt(offlineReward)+' 株，去收购站售卖吧。'),500);if(!canSave)$('saveStatus').textContent='浏览器未允许存档，本次进度仅临时保留';
-
-function openItem(kind,id,name){openModal('<span class="modal-eyebrow">A LITTLE HANDMADE COMPANION</span><h2 class="modal-title">'+name+'</h2><canvas id="itemPostcard" class="postcard" width="750" height="480"></canvas><p class="modal-copy">装备工具或雇佣助手后，对应模型会出现在田野里。</p>');drawItemPreview($('itemPostcard'),kind,kind==='basket'?state.levels.basket:id);}
-for(const id of ['collectMode','observeMode'])$(id).onclick=()=>{stopDig();const mode=id==='collectMode'?'collect':'observe';view.setMode(mode);$('collectMode').classList.toggle('selected',mode==='collect');$('observeMode').classList.toggle('selected',mode==='observe');$('collectMode').setAttribute('aria-pressed',String(mode==='collect'));$('observeMode').setAttribute('aria-pressed',String(mode==='observe'));};
-$('resetCamera').onclick=()=>view.reset();$('fullscreenField').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('fieldWrap').requestFullscreen();}catch{toast('此浏览器未允许全屏，仍可旋转与缩放。');}};
-
-$('returnMarket').onclick=returnToMarket;$('sellBag').onclick=trySell;
-document.querySelectorAll('[data-move]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();keys.add(b.dataset.move);route=[];stopDig();b.setPointerCapture(e.pointerId);};for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>keys.delete(b.dataset.move));});
-$('debugMode').onclick=()=>{openModal('<h2 class="modal-title">开发调试模式</h2><p class="modal-copy">调试使用独立存档，可加金币、解锁与加速。普通游戏进度单独保留，调试不记录正常通关。</p><button class="primary" id="enterDebug">'+(DEBUG?'返回普通游戏':'进入独立调试存档')+'</button>');$('enterDebug').onclick=()=>{save();location.href=DEBUG?'./':'?debug=1';};};
-if(DEBUG){document.body.classList.add('debug-game');$('debugPanel').hidden=false;$('debugCoins').onclick=()=>{state.coins+=50000;state.earned+=50000;updateUI();save();};$('debugUnlock').onclick=()=>{state.ownedTools=TOOLS.map((_,i)=>i);state.tool=6;state.ownedScenes=SCENES.map((_,i)=>i);state.earned=Math.max(state.earned,...CROPS.map(c=>c.unlock));for(const k in UPGRADES)state.levels[k]=UPGRADES[k].max;progression.event('upgrade');renderShop();renderScenes();updateUI();save();};$('debugGrow').onclick=()=>{for(const p of plants){p.type=availableCrops(state)[p.id%availableCrops(state).length];p.growth=1;p.work=0;p.quality=2;p.rolled=true;}save();};$('debugSpeed').onclick=()=>{timeScale=timeScale===1?4:1;$('debugSpeed').textContent='时间 ×'+timeScale;};$('debugHome').onclick=()=>{Object.assign(state.player,SPAWN);route=[];view.reset();};}
-
-function updateBagUI(){const used=bagCount(state),cap=capacity(state),fill=used/cap,level=state.levels.basket,max=UPGRADES.basket.max,cost=price(state,'basket'),next=level<max?capacity({...state,levels:{...state.levels,basket:level+1}}):cap,near=Math.hypot(state.player.x-MARKET.x,state.player.z-MARKET.z)<=2.7;
- $('bagCount').textContent=used+' / '+cap+' 株';$('bagPercent').textContent=Math.round(fill*100)+'%';$('bagRemaining').textContent=used>=cap?'背包已满 · 回去售卖吧':'剩余 '+(cap-used)+' 株';$('bagLevel').textContent='Lv.'+level;$('bagValue').textContent=fmt(bagValue(state))+' 金币';$('bagFill').style.width=fill*100+'%';$('bagLiquid').setAttribute('height',fill*46);$('bagLiquid').setAttribute('y',62-fill*46);$('bagMeter').setAttribute('aria-valuenow',used);$('bagMeter').setAttribute('aria-valuemax',cap);$('bagMeter').setAttribute('aria-valuetext','已用 '+used+' 株，总容量 '+cap+' 株');$('bagPanel').classList.toggle('full',used>=cap);$('bagPanel').classList.toggle('nearly-full',fill>=.85&&used<cap);$('sellBag').disabled=!near||!used;$('marketDistance').textContent=near?'已到收购站':Math.ceil(Math.hypot(state.player.x-MARKET.x,state.player.z-MARKET.z))+' 米';$('bagCapacityHint').textContent=used>=cap?'满包暂停采集和助手工作；售卖或扩容后继续':fill>=.85?'背包快满了，可以回去售卖或升级扩容':'采集后装入背包，回收购站售卖';
- $('bagUpgrade').disabled=level>=max||state.coins<cost;$('bagUpgrade').textContent=level>=max?'背包已满级':'升级背包 · '+fmt(cost)+' ◉';$('bagUpgradeHint').textContent=level>=max?'最大容量 '+cap+' 株 · 全部扩容完成':'下一级 '+cap+' → '+next+' 株（增加 '+(next-cap)+' 株）'+(state.coins<cost?' · 还差 '+fmt(cost-state.coins)+' 金币':'');
- const tierKey=String(level);if($('bagTierList').dataset.level!==tierKey){$('bagTierList').dataset.level=tierKey;$('bagTierList').innerHTML=Array.from({length:max+1},(_,i)=>'<span class="'+(i===level?'current':i<level?'owned':'')+'" '+(i===level?'aria-current="step"':'')+'>'+capacity({...state,levels:{...state.levels,basket:i}})+'</span>').join('<b>›</b>');}
+const desktop = window.greensDesktop;
+const storage = desktop || {
+  getItem: (k) => localStorage.getItem(k),
+  setItem: (k, v) => localStorage.setItem(k, v),
+};
+const store = saves(storage),
+  options = readSettings(storage),
+  hud = createHUD(),
+  audio = soundscape(options);
+let film = null;
+let ex = new Expedition(freshState()),
+  view,
+  fx,
+  inputs,
+  playing = false,
+  frameTime = 0,
+  t = 0,
+  lastSave = 0,
+  lastHUD = 0,
+  lastPause = 0;
+let suspended = false,
+  hover = null,
+  stagedImport = null,
+  photoTimer = 0,
+  starting = false,
+  lost = false,
+  paused = false,
+  saveNotice = '',
+  running = false;
+const gallery = SCENES.map((s, i) => './media/scene-' + i + '.webp');
+const panels = createPanels({
+  getRun: () => ex,
+  store,
+  options,
+  images: gallery,
+  resetInputs: () => inputs?.clear(),
+  onPause(value) {
+    paused = value;
+    audio.menu(value);
+    frameTime = 0;
+    hover = null;
+    if (value && playing) {
+      lastPause = performance.now();
+      save();
+    }
+    if (!value) {
+      stagedImport = null;
+      if (playing && view?.mode === 'collect') $('field').focus({ preventScroll: true });
+    }
+  },
+});
+const field = $('field');
+function fail(message) {
+  if (panels.active) panels.close();
+  $('errorText').textContent = message;
+  $('bootError').hidden = false;
+  playing = false;
+  audio.suspend(true);
 }
-$('bagUpgrade').onclick=()=>{const before=capacity(state);if(buy(state,'basket')){sound(750);toast('背包扩容 '+before+' → '+capacity(state)+' 株');progression.event('upgrade');renderShop();updateUI();save();}};
+function save(force = false) {
+  if (!playing) return true;
+  lastSave = performance.now();
+  const ok = store.write(ex.s, force);
+  if (!ok && saveNotice !== store.warning) {
+    saveNotice = store.warning;
+    toast(store.warning);
+  }
+  if (ok) saveNotice = '';
+  return ok;
+}
+function title() {
+  const info = store.info(),
+    s = info.current || info.backup;
+  $('start').disabled = false;
+  $('start').textContent = info.damaged && !s ? '选择存档' : s ? '继续游戏' : '开始游戏';
+  $('continueInfo').textContent = s
+    ? '存档 ' + (store.slot + 1) + ' · 第 ' + s.season + ' 春 · ' + SCENES[s.scene].name
+    : info.damaged
+      ? '当前存档读取异常，原记录已保留。'
+      : '';
+  $('cover').hidden = false;
+  $('hud').hidden = true;
+  $('photo').hidden = true;
+  document.querySelector('.desktop').hidden = !desktop;
+  $('start').focus({ preventScroll: true });
+}
+function resize() {
+  view?.resize();
+  fx?.resize();
+}
+function settings(persist = false) {
+  document.documentElement.style.setProperty('--scale', options.scale / 100);
+  for (const k of ['reduced', 'contrast']) document.body.classList.toggle(k, options[k]);
+  audio.config();
+  if (persist)
+    try {
+      storage.setItem('greens-options', JSON.stringify(options));
+    } catch {
+      toast('无法保存偏好设置');
+    }
+}
+function render(dt = 0) {
+  if (!view || !playing || lost) return;
+  const observing = view.mode === 'observe' || film !== null;
+  const timing = ex.timing;
+  if (timing) $('beat').style.setProperty('--cursor', timing.work * 100 + '%');
+  const batch =
+    hover === null || observing || ex.full
+      ? []
+      : ex.batchFor(hover).slice(0, capacity(ex.s) - bagCount(ex.s));
+  view.render(t, dt, ex.s, ex.field, observing ? [] : ex.active, observing ? null : hover, batch);
+  fx.draw(ex, t, dt, hover, observing);
+  if (view.mode === 'observe') showSubject();
+}
+function switchField() {
+  hover = null;
+  inputs.clear();
+  fx.clear();
+  view.load(ex.s.scene, ex.positions);
+  audio.change(ex.s.scene);
+  hud.update(ex, options, null, inputs.pad, false);
+  frameTime = 0;
+  render();
+}
+function emit(name, d) {
+  const s = ex.s;
+  if (name === 'tip') toast(d.text);
+  else if (name === 'watch') frameSubject();
+  else if (name === 'idle') inputs.stop();
+  else if (name === 'trail') {
+    inputs.clear();
+    audio.chime();
+    save();
+    panels.open('letter', d.id);
+  } else if (name === 'cut') {
+    fx?.reward(d);
+    view?.harvest(d.type, d.id, d.quality);
+    if (d.manual) audio.dig(s.tool, true, d.quality);
+    if (d.first && s.found.length > 1) toast('手记收录了新野菜 · ' + CROPS[d.type].name);
+  } else if (name === 'dig') audio.dig(d.tool);
+  else if (name === 'finesse') {
+    audio.dig(1, true, 1);
+    fx?.spark(d.id);
+  } else if (name === 'sale') {
+    const q = orderStatus(s);
+    if (!ex.hasRoute || (s.fair.tracked && q?.ready)) inputs.stop();
+    audio.chime('sale');
+    toast('售出 ' + d.qty + ' 株　+' + fmt(d.value) + ' 金币' + (q?.ready ? '　·　委托可交付' : ''));
+    if (d.newcomers.length) toast(d.newcomers.map((i) => CROPS[i].name).join('、') + '长出新芽了');
+    save();
+  } else if (name === 'full') {
+    if (!ex.hasRoute || !inputs.auto) inputs.stop();
+    if (!ex.returning) toast(inputs.auto ? '背篓满啦，自动回集市售卖' : '背篓满啦，按 R 返程售卖');
+  } else if (name === 'power') {
+    fx?.flash();
+    audio.chime('upgrade');
+    toast(d.v.skill + '　' + (d.count > 1 ? '惠及 ' + d.count + ' 株' : d.v.effect));
+    save();
+  } else if (name === 'badge') {
+    toast('收获纪念章 · ' + BADGES[d.id][0]);
+  } else if (name === 'scene') {
+    switchField();
+    titleCard(SCENES[d.id].name);
+    save();
+  }
+  lastHUD = 0;
+}
+function start(s, fromFile = true) {
+  if (!view) {
+    view = createGameView(field, options);
+    fx = feedback(view, $('fx'), options);
+  }
+  const away = (Date.now() - s.savedAt) / 1000;
+  const gathered = fromFile ? offline(s) : 0;
+  ex = new Expedition(s, emit);
+  t = 0;
+  playing = true;
+  view.setMode('collect');
+  paused = false;
+  panels.close();
+  hud.expand();
+  $('notice').replaceChildren();
+  $('sceneName').textContent = '';
+  $('cover').hidden = true;
+  $('photo').hidden = true;
+  $('hud').hidden = false;
+  field.focus({ preventScroll: true });
+  switchField();
+  if (store.warning) toast(store.warning);
+  if (away >= 30 && gathered) toast('欢迎回来，帮手已收好 ' + gathered + ' 株野菜。');
+  else if (away >= 30 && s.cut) toast('欢迎回来，田野又长出新芽了。');
+  save();
+}
+async function begin(slot = store.slot) {
+  if (starting || lost) return;
+  if (playing && !save()) {
+    toast('保存失败，请先导出进度');
+    return;
+  }
+  starting = true;
+  if (!playing) {
+    $('start').disabled = true;
+    $('start').textContent = '沿着山路出发…';
+  }
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  // Keep saving the old slot until the new expedition is ready to replace it.
+  let state;
+  try {
+    state = store.select(slot);
+  } catch (e) {
+    starting = false;
+    if (!playing) title();
+    panels.open('slots');
+    toast(e.message);
+    return;
+  }
+  try {
+    start(state);
+  } catch (e) {
+    console.error(e);
+    fail('打开三维场景时遇到了问题。请确认显卡驱动支持 WebGL 2，然后重试。' + e.message);
+  } finally {
+    starting = false;
+  }
+}
+function backToTitle() {
+  if (!save()) {
+    toast('请先导出进度，再返回标题。');
+    return;
+  }
+  playing = false;
+  inputs.clear();
+  panels.close();
+  fx.clear();
+  $('sceneName').textContent = '';
+  $('notice').replaceChildren();
+  audio.change(0);
+  title();
+}
+function confirmBox(title, copy, yes, label = '确认', no = 'back', icon = 0, danger = false) {
+  panels.show(
+    'confirm',
+    `<div class="hero-note">${art(icon)}<p>${copy}</p></div>` +
+      row(button('取消', no, 'secondary'), button(label, yes, danger ? 'danger' : 'primary')),
+    [title, '请确认'],
+    true,
+  );
+}
+function replaceWith(s) {
+  const next = store.replace(encode(s));
+  start(next, false);
+}
+function showReward(q) {
+  const s = ex.s,
+    v = VILLAGERS[q.scene],
+    id = q.index,
+    build = id < 10 && id % 2 === 1;
+  const next =
+    id === 3
+      ? '溪畔茶座开张 · 解锁自动往返和蜜橘黄领巾'
+      : id >= 10
+        ? '这桌也坐满了，街坊们又捎来了新的口信。'
+        : build
+          ? '已建成' + v.stall + ' · 获得' + SCARVES[q.scene + 1] + '领巾'
+          : '学会了' + RECIPES[q.scene].name + '，获赠一份试吃' + (id === 0 ? ' · 解锁山野之力 Q' : '');
+  panels.show(
+    'receipt',
+    `<div class="hero-note">${portrait(q.scene)}<h3>${v.name}</h3><p>${q.done}</p><div class="reward"><b>＋${fmt(q.coins)} 金币</b></div><p>${next}</p></div>` +
+      row(
+        button(build ? '看看老街' : '打开厨房', build ? 'street' : 'kitchen', 'secondary'),
+        button(id === 9 ? '赴春宴' : '下一封信', 'village'),
+      ),
+    [q.title, '委托完成'],
+    true,
+  );
+}
+function makeDish(i, force = false) {
+  const s = ex.s,
+    q = orderStatus(s),
+    dish = RECIPES[i];
+  if (!dish) return;
+  const concerns = [];
+  if (s.fair.meal) concerns.push('会替换正在享用的' + RECIPES[s.fair.meal.id].name + '。');
+  if (dishStatus(s, i).reserved) concerns.push('会动用「' + q.title + '」的食材，需要重新采集。');
+  if (concerns.length && !force) {
+    confirmBox(
+      '做一份' + dish.name,
+      concerns.join('') + '<br>' + dish.effect + '。',
+      'cookNow:' + i,
+      '仍然制作',
+      'kitchen',
+      8 + i,
+    );
+    return;
+  }
+  if (cook(s, i, force)) {
+    audio.chime();
+    panels.close();
+    toast(dish.name + ' · ' + dish.effect);
+    save();
+  } else {
+    panels.open('kitchen');
+    toast('这道菜还没备齐材料');
+  }
+}
+function fetchIngredient(i) {
+  const s = ex.s,
+    missing = progressFor(s, i, RECIPES[i].need).filter((k) => k.missing);
+  if (!s.ownedScenes.includes(i)) return panels.open('map', i);
+  panels.close();
+  inputs.stop();
+  if (ex.full || !missing.length) return ex.home();
+  if (s.scene !== i) ex.travel(i);
+  const id = ex.nearest({ wanted: missing.map((k) => k.type) });
+  if (id !== null) ex.start(id);
+  else toast('还没有成熟的' + missing.map((k) => CROPS[k.type].name).join('、') + '，先收一批别的吧。');
+}
+async function fullscreen() {
+  try {
+    if (desktop) await desktop.fullscreen();
+    else if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  } catch {
+    toast('当前窗口不支持切换全屏');
+  }
+}
+function premiere() {
+  if (film || !ex.s.fair.ending) return false;
+  panels.close();
+  inputs.clear();
+  ex.cancel();
+  hover = null;
+  fx.clear();
+  $('sceneName').textContent = '';
+  $('notice').replaceChildren();
+  $('hud').hidden = true;
+  $('cinema').hidden = false;
+  document.querySelector('#cinema button').focus();
+  film = { age: 0, caption: -1 };
+  view.theater(true);
+  audio.change(4);
+  updateFilm(0);
+  return true;
+}
+function updateFilm(dt) {
+  film.age += dt;
+  const i = SUBTITLES.findLastIndex(([from]) => film.age >= from);
+  if (i !== film.caption) {
+    film.caption = i;
+    const [_, who, line] = SUBTITLES[i];
+    $('cinema').querySelector('strong').textContent = who;
+    $('cinema').querySelector('p').textContent = line;
+  }
+  if (film.age >= 17.4) finish();
+}
+function finish() {
+  if (!film) return;
+  film = null;
+  view.theater(false);
+  $('cinema').hidden = true;
+  $('hud').hidden = false;
+  audio.change(ex.s.scene);
+  render();
+  panels.open('ending');
+}
+function photoHint() {
+  if (view?.mode !== 'observe') return;
+  $('photo').classList.remove('dim');
+  clearTimeout(photoTimer);
+  if (!options.reduced && !view.framing) photoTimer = setTimeout(() => $('photo').classList.add('dim'), 4100);
+}
+function photo() {
+  if (!view) return;
+  const on = view.mode !== 'observe';
+  panels.close();
+  inputs.clear();
+  hover = null;
+  view.setMode(on ? 'observe' : 'collect');
+  $('hud').hidden = on;
+  $('photo').hidden = !on;
+  $('notice').replaceChildren();
+  $('sceneName').textContent = '';
+  if (on) {
+    photoHint();
+    toast('拖动旋转，滚轮缩放 · 回车保存原图 · P 返回');
+    save();
+  }
+  frameTime = 0;
+  render();
+}
+function showSubject() {
+  const a = view.wildlifeFrame(),
+    name = WILDLIFE[ex.s.scene].name;
+  const el = $('finder'),
+    btn = $('remember'),
+    again = ex.s.fair.album[ex.s.scene];
+  btn.disabled = !a?.ready;
+  const focus = $('focusAnimal');
+  focus.hidden = !a?.close && !view.framing;
+  const txt = view.framing ? '人物入镜' : '对焦动物';
+  if (focus.textContent !== txt) focus.textContent = txt;
+  const caption = again ? '重拍相片' : '拍进手记';
+  if (btn.textContent !== caption) btn.textContent = caption;
+  const line = a?.ready
+    ? '已入镜 · ' + name
+    : !a?.close
+      ? '靠近' + name + ' · ' + Math.ceil(a?.distance ?? 0) + ' 米'
+      : !a.centred
+        ? '转动镜头，寻找' + name
+        : '拉近镜头，拍清' + name;
+  if (el.textContent !== line) el.textContent = line;
+  el.classList.toggle('lock', !!a?.ready);
+}
+function watch(id) {
+  const q = WILDLIFE[id],
+    s = ex.s;
+  if (!q || !s.ownedScenes.includes(id)) return panels.open('map', id);
+  panels.close();
+  inputs.clear();
+  if (s.scene !== id) ex.travel(id);
+  const [x, z] = q.watch;
+  if (ex.to({ x, z })) {
+    ex.watching = true;
+    toast('出发寻找' + q.name + ' · 抵达后自动取景');
+  }
+}
+function frameSubject() {
+  if (view.mode !== 'observe') photo();
+  view.frameWildlife();
+  render();
+  showSubject();
+  photoHint();
+}
+function record() {
+  if (view?.mode !== 'observe' || !view.wildlifeFrame()?.ready) return;
+  render();
+  const thumb = document.createElement('canvas'),
+    ctx = thumb.getContext('2d');
+  thumb.width = 352;
+  thumb.height = 198;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  const ratio = Math.min(field.width / 352, field.height / 198),
+    w = 352 * ratio,
+    h = 198 * ratio;
+  const a = view.wildlifeFrame(),
+    b = field.getBoundingClientRect(),
+    ox = (a.x * field.width) / b.width,
+    oy = (a.y * field.height) / b.height;
+  const sx = Math.min(field.width - w, Math.max(0, ox - w / 2)),
+    sy = Math.min(field.height - h, Math.max(0, oy - h / 2));
+  ctx.drawImage(field, sx, sy, w, h, 0, 0, 352, 198);
+  if (!remember(ex.s, thumb.toDataURL('image/webp', 0.83))) return toast('相片保存失败，可试试保存原图。');
+  ex.checkAwards();
+  const ok = save();
+  audio.chime();
+  photo();
+  panels.open('album');
+  if (ok) toast(WILDLIFE[ex.s.scene].name + '已收进手记。');
+}
+function download(blob, name) {
+  const href = URL.createObjectURL(blob),
+    a = document.createElement('a');
+  a.href = href;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(href), 60000);
+}
+async function snap() {
+  if (view?.mode !== 'observe') return;
+  render();
+  const blob = await new Promise((resolve) => field.toBlob(resolve, 'image/png'));
+  if (!blob) return toast('保存画面失败');
+  if (desktop) {
+    if (await desktop.picture(new Uint8Array(await blob.arrayBuffer()))) toast('画面已保存');
+  } else download(blob, '春山-' + SCENES[ex.s.scene].short + '-' + Date.now() + '.png');
+}
+async function exportSave() {
+  const data = playing ? ex.s : store.get();
+  if (playing) save();
+  const raw = encode(data);
+  if (desktop) {
+    if (await desktop.export(raw)) toast('已导出存档 ' + (store.slot + 1));
+  } else
+    download(
+      new Blob([raw], { type: 'application/json' }),
+      '春山-存档' + (store.slot + 1) + '-' + Date.now() + '.json',
+    );
+}
+function importPreview(raw) {
+  const s = decode(raw);
+  stagedImport = raw;
+  confirmBox(
+    '导入存档',
+    '第 ' +
+      s.season +
+      ' 春　·　' +
+      SCENES[s.scene].name +
+      '<br>' +
+      fmt(s.coins) +
+      ' 金币　·　已玩 ' +
+      clock(s.playSeconds) +
+      '<br>将替换存档 ' +
+      (store.slot + 1) +
+      '，保留当前进度的备份。',
+    'confirmImport',
+    '导入并继续',
+    'slots',
+    13,
+  );
+}
+async function importSave() {
+  if (desktop) {
+    const raw = await desktop.import();
+    if (raw) importPreview(raw);
+  } else $('file').click();
+}
+$('file').addEventListener('change', async () => {
+  const f = $('file').files[0];
+  $('file').value = '';
+  if (!f) return;
+  try {
+    if (f.size > 1024 * 1024) throw Error('文件过大');
+    importPreview(await f.text());
+  } catch (e) {
+    toast(e.message);
+  }
+});
+async function perform(code) {
+  const [key, raw, extra] = code.split(':'),
+    arg = raw !== undefined && /^\d+$/.test(raw) ? Number(raw) : raw,
+    id = extra !== undefined && /^\d+$/.test(extra) ? Number(extra) : extra;
+  const s = ex.s,
+    f = s.fair;
+  if (starting || (film && key !== 'finish' && key !== 'fullscreen')) return;
+  switch (key) {
+    case 'retry':
+      location.reload();
+      break;
+    case 'start':
+      return begin();
+    case 'slot':
+      return begin(arg);
+    case 'close':
+      panels.close();
+      break;
+    case 'back':
+      panels.back();
+      break;
+    case 'sound':
+      options.muted = !options.muted;
+      settings(true);
+      audio.unlock();
+      break;
+    case 'fullscreen':
+      return fullscreen();
+    case 'title':
+      backToTitle();
+      break;
+    case 'quit':
+      if (!save()) return toast('保存失败，请先导出存档。');
+      return desktop?.quit();
+    case 'escape':
+      if (view.mode === 'observe') photo();
+      else if (inputs.auto || ex.returning || ex.exploring || ex.watching) {
+        inputs.stop();
+        ex.cancel();
+      } else panels.open('pause');
+      break;
+    case 'auto':
+      inputs.toggle();
+      break;
+    case 'stop':
+      inputs.stop();
+      ex.cancel();
+      break;
+    case 'observe':
+      photo();
+      break;
+    case 'snap':
+      return snap();
+    case 'record':
+      return record();
+    case 'focusAnimal':
+      if (view.framing) {
+        view.reset();
+        render();
+      } else if (view.wildlifeFrame()?.close) frameSubject();
+      break;
+    case 'watch':
+      return watch(arg);
+    case 'shutter':
+      return view?.wildlifeFrame()?.ready ? record() : snap();
+    case 'resetView':
+      view.reset();
+      break;
+    case 'fold':
+      hud.fold();
+      break;
+    case 'skip':
+      s.guide.hidden = true;
+      save();
+      break;
+    case 'review':
+      s.guide = { step: 0, hidden: false };
+      hud.expand();
+      panels.close();
+      save();
+      break;
+    case 'home':
+      panels.close();
+      inputs.stop();
+      if (ex.returning) ex.cancel();
+      else if (ex.near && !bagCount(s)) panels.open('village');
+      else ex.home();
+      break;
+    case 'sell':
+      inputs.stop();
+      ex.sell();
+      break;
+    case 'market':
+      if (ex.near && !bagCount(s)) panels.open('village');
+      else {
+        inputs.stop();
+        ex.home();
+      }
+      break;
+    case 'seek':
+    case 'seekOrder':
+      if (key === 'seek' && ex.active.length) {
+        ex.assist();
+        break;
+      }
+      panels.close();
+      inputs.stop();
+      ex.seek(key === 'seekOrder');
+      break;
+    case 'power':
+      ex.power();
+      break;
+    case 'explore':
+      if (!s.ownedScenes.includes(arg)) return panels.open('map', arg);
+      panels.close();
+      inputs.clear();
+      if (s.scene !== arg) ex.travel(arg);
+      if (!ex.explore() && s.fair.trails.records[arg].open) panels.open('letter', arg);
+      break;
+    case 'gift':
+      if (collectGift(s, arg)) {
+        ex.checkAwards();
+        save();
+        audio.chime();
+        panels.open('letter', arg);
+        toast('已佩戴' + TRAILS[arg].gift);
+      }
+      break;
+    case 'wear':
+      if (wearGift(s, Number(arg))) {
+        audio.chime();
+        panels.open('trails');
+        save();
+      }
+      break;
+    case 'firstShop':
+      panels.open(s.coins >= TOOLS[1].cost ? 'shop' : 'land');
+      break;
+    case 'journey': {
+      const j = journeyGoal(s);
+      if (j)
+        panels.open(
+          j.kind === 'scene'
+            ? 'map'
+            : j.kind === 'tool'
+              ? 'shop'
+              : ['soil', 'basket'].includes(j.kind)
+                ? 'land'
+                : 'crew',
+          j.id,
+        );
+      else panels.open('stats');
+      break;
+    }
+    case 'travel':
+    case 'visit':
+    case 'goOrder': {
+      const destination = key === 'goOrder' ? orderStatus(s)?.scene : key === 'visit' ? 0 : arg;
+      if (!SCENES[destination]) return;
+      if (
+        s.scene !== destination &&
+        !s.ownedScenes.includes(destination) &&
+        s.coins < SCENES[destination].cost
+      )
+        return panels.open('map', destination);
+      panels.close();
+      inputs.clear();
+      if (s.scene !== destination) ex.travel(destination);
+      if (key === 'visit' && !ex.near) ex.home();
+      else if (key === 'goOrder' && !ex.full) ex.seek(true);
+      break;
+    }
+    case 'equip':
+    case 'upgrade': {
+      const page = panels.page,
+        tool = key === 'equip',
+        owned = tool && s.ownedTools.includes(arg);
+      if (!(tool ? buyTool(s, arg) : buy(s, arg))) return toast('暂时无法购买，请检查金币和前置条件');
+      if (tool) ex.cancel();
+      advanceGuide(s, 'upgrade');
+      audio.chime();
+      ex.checkAwards();
+      save();
+      panels.open(page);
+      toast(
+        tool
+          ? (owned ? '换上了' : '买到了') + TOOLS[arg].name
+          : arg === 'basket'
+            ? '背篓能装下 ' + capacity(s) + ' 株了'
+            : UPGRADES[arg].name + ' 升到 ' + s.levels[arg] + ' 级',
+      );
+      break;
+    }
+    case 'track':
+      f.tracked = !f.tracked;
+      panels.open('village');
+      save();
+      break;
+    case 'claim': {
+      const q = claimOrder(s, arg);
+      if (!q) {
+        panels.open('village');
+        return;
+      }
+      audio.chime();
+      ex.checkAwards();
+      save();
+      showReward(q);
+      break;
+    }
+    case 'cook':
+    case 'cookNow':
+      makeDish(arg, key === 'cookNow');
+      break;
+    case 'ingredient':
+      fetchIngredient(arg);
+      break;
+    case 'forage':
+      panels.close();
+      inputs.clear();
+      ex.forage(arg);
+      break;
+    case 'scarf':
+      if (arg <= Math.floor(f.step / 2) && SCARVES[arg]) {
+        f.scarf = arg;
+        panels.open('street');
+        save();
+      }
+      break;
+    case 'finish':
+      finish();
+      break;
+    case 'ending':
+      premiere();
+      break;
+    case 'fest':
+      if (openFestival(s, ex.near)) {
+        ex.cancel();
+        audio.chime();
+        ex.checkAwards();
+        save();
+        premiere();
+      }
+      break;
+    case 'prestige': {
+      const next = prestige(s);
+      if (next && save()) {
+        replaceWith(next);
+        titleCard('第 ' + next.season + ' 春');
+      }
+      break;
+    }
+    case 'import':
+      return importSave();
+    case 'confirmImport':
+      if (stagedImport) {
+        const state = store.replace(stagedImport);
+        start(state, false);
+        toast('存档导入成功');
+      }
+      break;
+    case 'export':
+      return exportSave();
+    case 'restore':
+      confirmBox(
+        '恢复前一份进度',
+        '将把存档 ' + (store.slot + 1) + ' 与上一次备份交换。',
+        'confirmRestore',
+        '恢复备份',
+        'slots',
+        3,
+      );
+      break;
+    case 'confirmRestore':
+      start(store.back(), false);
+      toast('已恢复自动备份');
+      break;
+    case 'reset':
+      confirmBox(
+        '重新开始',
+        '这会覆盖存档 ' + (store.slot + 1) + '。建议先导出进度，原进度将暂存为自动备份。',
+        'confirmReset',
+        '重新开始',
+        'slots',
+        0,
+        true,
+      );
+      break;
+    case 'confirmReset':
+      replaceWith(freshState());
+      break;
+    case 'slots':
+      if (playing && !panels.active) save();
+      panels.open('slots');
+      break;
+    default:
+      panels.open(key, arg, id);
+      break;
+  }
+  lastHUD = 0;
+}
+function act(code) {
+  if (!code) return;
+  audio.unlock();
+  perform(code).catch((e) => {
+    console.error(e);
+    toast(e.message || '暂时无法完成这项操作。');
+  });
+}
+document.addEventListener(
+  'keydown',
+  (e) => {
+    if (film) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      if (!e.repeat && ['Escape', 'Space', 'Enter'].includes(e.code)) finish();
+    }
+  },
+  { capture: true },
+);
+inputs = controller({
+  getRun: () => ex,
+  getView: () => view,
+  panels,
+  playing: () => playing,
+  action: act,
+  options,
+});
+document.addEventListener('click', (e) => {
+  const button = e.target.closest('[data-do]');
+  if (button && !button.disabled) act(button.dataset.do);
+});
+document.addEventListener('input', (e) => {
+  const el = e.target,
+    k = el.dataset.key;
+  if (!Object.hasOwn(options, k)) return;
+  options[k] =
+    el.type === 'checkbox' ? el.checked : typeof options[k] === 'number' ? Number(el.value) : el.value;
+  if (el.type === 'range') el.nextElementSibling.textContent = options[k] + '%';
+  settings(true);
+  if (['quality', 'sensitivity'].includes(k)) {
+    view?.configure(options);
+    render();
+  }
+});
+document.addEventListener('pointermove', photoHint);
+document.addEventListener(
+  'keydown',
+  (e) => {
+    if (!e.repeat) audio.unlock();
+  },
+  { once: true },
+);
+document.addEventListener('pointerdown', () => audio.unlock(), { once: true });
+window.addEventListener('resize', () => {
+  resize();
+  render();
+});
+window.addEventListener('beforeunload', (e) => {
+  if (!save()) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+window.addEventListener('pagehide', () => {
+  audio.suspend(true);
+});
+window.addEventListener('pageshow', () => {
+  audio.suspend(false);
+  frameTime = 0;
+});
+window.addEventListener('blur', () => {
+  inputs.clear();
+  if (!playing) return;
+  if (options.autoPause && !paused && view.mode === 'collect' && !film) panels.open('pause');
+  else save();
+});
+document.addEventListener('visibilitychange', () => {
+  suspended = document.hidden;
+  audio.suspend(suspended);
+  frameTime = 0;
+  if (suspended) {
+    inputs.clear();
+    save();
+  } else if (playing && !paused && view.mode === 'collect' && !film) {
+    const count = offline(ex.s);
+    if (count) toast('帮手收好了 ' + count + ' 株菜。');
+    save();
+  }
+});
+field.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  lost = true;
+  save();
+  fail('图形设备连接中断。游戏已尝试保存，重新载入后可以继续。');
+});
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (suspended || lost || starting) return;
+  const target = !playing ? 30 : paused ? 30 : options.fps;
+  const elapsed = now - frameTime;
+  if (elapsed < 1000 / target - 0.86) return;
+  const dt = frameTime ? Math.min(0.24, elapsed * 0.001) : 0;
+  frameTime = now;
+  if (film) {
+    t += dt;
+    updateFilm(dt);
+    if (film) render(dt);
+    return;
+  }
+  const controls = inputs.sample(dt);
+  if (!playing || paused || starting) return;
+  const observe = view.mode === 'observe';
+  if (!observe) {
+    for (let left = dt; left > 0 && !paused && view.mode === 'collect'; left -= 0.05)
+      ex.advance(Math.min(0.05, left), controls);
+    if (paused || view.mode !== 'collect') return;
+    if (now - lastSave > 5000) save();
+    if (!lastHUD || now - lastHUD >= 80) {
+      hover = inputs.hover();
+      field.style.cursor = hover !== null ? 'pointer' : 'default';
+      ex.checkAwards();
+      hud.update(ex, options, hover, inputs.pad, inputs.auto);
+      lastHUD = now;
+    }
+  }
+  t += dt;
+  render(dt);
+}
+settings();
+title();
+requestAnimationFrame(frame);
+export const game = {
+  get run() {
+    return ex;
+  },
+  get view() {
+    return view;
+  },
+  get t() {
+    return t;
+  },
+  get festival() {
+    return film?.age ?? null;
+  },
+  get playing() {
+    return playing;
+  },
+  get paused() {
+    return paused;
+  },
+  get settings() {
+    return options;
+  },
+  get page() {
+    return panels.active ? panels.page : null;
+  },
+};

@@ -1,0 +1,14 @@
+{
+  "method": "Isolated desktop entry, production preload and local protocol. Native file dialogs are stubbed only in this external test process.",
+  "checks": [
+    "Local-only protocol, bundled font, sandboxed preload and fixed storage keys",
+    "WebGL startup, manual harvest, pause freezes the simulation",
+    "Native export, validated preview and import to an empty second slot",
+    "Restore exchanges prior and current progress and all three slots remain distinct",
+    "Photo mode creates a PNG and returns to the active save",
+    "Reload resumes the selected profile with harvested inventory",
+    "A truncated primary is repaired from a verified backup",
+    "The bundled soundtrack decodes over the local media protocol"
+  ],
+  "errors": []
+}

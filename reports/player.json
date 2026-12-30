@@ -1,0 +1,273 @@
+{
+  "test": "Real renderer using isolated file storage. Synthetic mouse and keyboard events, standard gamepad stub and controlled progression fixtures. No hardware certification.",
+  "steps": [
+    "Mouse pick walks to the intended plant, hand cuts one",
+    "Shift+F chains harvests and R returns to the market and sells",
+    "First quest and free tasting",
+    "A timed second press boosts harvesting",
+    "Specimen guide selects a matching wild green",
+    "Middle drag orbits and walking preserves eye offset",
+    "Pause freezes the simulation clock",
+    "Standard gamepad stub handles walking, camera, shop, back and auto toggle",
+    "Twenty map visits, stable final geometry and texture counts across repeated loops",
+    "12 HUD layouts fit incl. 120% text, touch controls and quick actions"
+  ],
+  "layout": [
+    {
+      "x": 1366,
+      "y": 768,
+      "scale": 100,
+      "violations": []
+    },
+    {
+      "x": 1280,
+      "y": 800,
+      "scale": 120,
+      "violations": []
+    },
+    {
+      "x": 960,
+      "y": 540,
+      "scale": 100,
+      "violations": []
+    },
+    {
+      "x": 880,
+      "y": 540,
+      "scale": 120,
+      "violations": []
+    },
+    {
+      "x": 844,
+      "y": 390,
+      "scale": 100,
+      "violations": []
+    },
+    {
+      "x": 640,
+      "y": 360,
+      "scale": 100,
+      "violations": []
+    },
+    {
+      "x": 390,
+      "y": 844,
+      "scale": 100,
+      "violations": []
+    },
+    {
+      "x": 320,
+      "y": 640,
+      "scale": 120,
+      "violations": []
+    },
+    {
+      "x": 360,
+      "y": 720,
+      "scale": 120,
+      "violations": []
+    },
+    {
+      "x": 414,
+      "y": 896,
+      "scale": 120,
+      "violations": []
+    },
+    {
+      "x": 768,
+      "y": 1024,
+      "scale": 100,
+      "violations": []
+    },
+    {
+      "x": 1920,
+      "y": 1080,
+      "scale": 100,
+      "violations": []
+    }
+  ],
+  "passes": [
+    [
+      {
+        "scene": 0,
+        "calls": 141,
+        "triangles": 656931,
+        "geometries": 99,
+        "textures": 1
+      },
+      {
+        "scene": 1,
+        "calls": 143,
+        "triangles": 575772,
+        "geometries": 153,
+        "textures": 1
+      },
+      {
+        "scene": 2,
+        "calls": 125,
+        "triangles": 745824,
+        "geometries": 131,
+        "textures": 1
+      },
+      {
+        "scene": 3,
+        "calls": 135,
+        "triangles": 622986,
+        "geometries": 138,
+        "textures": 1
+      },
+      {
+        "scene": 4,
+        "calls": 116,
+        "triangles": 548864,
+        "geometries": 129,
+        "textures": 1
+      }
+    ],
+    [
+      {
+        "scene": 0,
+        "calls": 139,
+        "triangles": 641616,
+        "geometries": 148,
+        "textures": 1
+      },
+      {
+        "scene": 1,
+        "calls": 137,
+        "triangles": 576300,
+        "geometries": 165,
+        "textures": 1
+      },
+      {
+        "scene": 2,
+        "calls": 127,
+        "triangles": 745904,
+        "geometries": 142,
+        "textures": 1
+      },
+      {
+        "scene": 3,
+        "calls": 145,
+        "triangles": 623246,
+        "geometries": 145,
+        "textures": 1
+      },
+      {
+        "scene": 4,
+        "calls": 116,
+        "triangles": 548864,
+        "geometries": 133,
+        "textures": 1
+      }
+    ],
+    [
+      {
+        "scene": 0,
+        "calls": 139,
+        "triangles": 641295,
+        "geometries": 148,
+        "textures": 1
+      },
+      {
+        "scene": 1,
+        "calls": 145,
+        "triangles": 576480,
+        "geometries": 167,
+        "textures": 1
+      },
+      {
+        "scene": 2,
+        "calls": 126,
+        "triangles": 745864,
+        "geometries": 144,
+        "textures": 1
+      },
+      {
+        "scene": 3,
+        "calls": 139,
+        "triangles": 621630,
+        "geometries": 145,
+        "textures": 1
+      },
+      {
+        "scene": 4,
+        "calls": 116,
+        "triangles": 548864,
+        "geometries": 133,
+        "textures": 1
+      }
+    ],
+    [
+      {
+        "scene": 0,
+        "calls": 143,
+        "triangles": 646067,
+        "geometries": 148,
+        "textures": 1
+      },
+      {
+        "scene": 1,
+        "calls": 137,
+        "triangles": 577016,
+        "geometries": 167,
+        "textures": 1
+      },
+      {
+        "scene": 2,
+        "calls": 125,
+        "triangles": 745824,
+        "geometries": 142,
+        "textures": 1
+      },
+      {
+        "scene": 3,
+        "calls": 137,
+        "triangles": 622166,
+        "geometries": 141,
+        "textures": 1
+      },
+      {
+        "scene": 4,
+        "calls": 116,
+        "triangles": 548864,
+        "geometries": 131,
+        "textures": 1
+      }
+    ]
+  ],
+  "device": {
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028A0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "version": "0.9.0",
+  "firstSale": {
+    "coins": 44,
+    "cut": 6,
+    "seconds": 18.399199999999848
+  },
+  "orbit": {
+    "turn": 9.720300925927955,
+    "walk": 3.0748499999999974,
+    "drift": 5.320181320155348e-14
+  },
+  "low": {
+    "medianMs": 16.8,
+    "p95Ms": 18.3,
+    "frames": 42,
+    "width": 1051
+  },
+  "high": {
+    "medianMs": 16.6,
+    "p95Ms": 18.6,
+    "frames": 42,
+    "width": 1366
+  },
+  "normal": {
+    "medianMs": 16.6,
+    "p95Ms": 19,
+    "frames": 42,
+    "width": 1366
+  },
+  "errors": []
+}

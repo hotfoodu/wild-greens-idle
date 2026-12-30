@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>春山赴集 · 商店素材预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f1df;color:#163d32;font:16px/1.75 "Microsoft YaHei",sans-serif}header{background:#16493f;color:#fdf7d6}nav,main,footer,.intro{width:min(1180px,91%);margin:auto}nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:17px 0}b{margin-right:auto;letter-spacing:.1em}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}img,video{display:block;width:100%;height:auto}img,video,figure{border-radius:14px}h1,h2{line-height:1.25;margin:0 0 .7em;font-weight:800}h2{font-size:28px}h1{font-size:clamp(30px,3.5vw,54px);letter-spacing:.04em}p{margin:.3em 0 1em}.intro{display:grid;grid-template-columns:5fr 4fr;gap:5%;padding:42px 0 52px;align-items:center}.intro p{color:#e8efdf}small{letter-spacing:.1em;color:#eabc62}section{margin:46px auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}figure{margin:0;overflow:hidden;background:#fffcf1}figcaption{font-size:14px;padding:9px 16px}figure img{border-radius:0}.art{columns:2;column-gap:22px}.art figure{break-inside:avoid;margin-bottom:22px}footer{padding:26px 0 46px;border-top:1px solid #9bb09e;display:flex;gap:26px;flex-wrap:wrap}.logo{background:#377064}.logo img{padding:28px}.logo figcaption{background:#fffcf1}.play{display:inline-block;padding:8px 22px;background:#ffda81;color:#124339;border-radius:24px;font-weight:bold}@media(max-width:740px){.grid,.intro{display:block}.intro img{margin-bottom:22px}.art{columns:1}figure{margin-bottom:18px}nav{gap:12px;font-size:14px}}
+</style>
+<header><nav><b>春山赴集　/　0.9.0</b><a href="#trailer">实机预告</a><a href="#screens">游戏画面</a><a href="#art">商店图</a></nav>
+<div class="intro"><a href="art/main.png"><img src="art/main.png" alt="野菜割不完 · 春山赴集"></a><div><small>WINDOWS　/　单人 · 中文 · 离线</small><h1>一篓野菜，一桌春天</h1><p>桂婶想包一笼馄饨，请你捎六株荠菜回来。穿过花甸、竹林和梯田，带回十二种野菜，帮村里人重新点亮老街的灯笼。</p><a class="play" href="#trailer">看 50 秒实机预告 ▶</a></div></div></header>
+<main><section id="trailer"><h2>从第一株荠菜到春宴</h2><video controls preload="metadata" poster="trailer-poster.png" playsinline src="trailer.mp4"></video></section>
+<section id="screens"><h2>五地采集与集市生活</h2><p>点击图片查看 1920 × 1080 原图。</p><div class="grid" id="game"></div></section>
+<section id="art"><h2>商店和库图</h2><div id="covers" class="art"></div></section></main>
+<footer><b>发行资料</b><a href="商店文案.md">中文商店文案</a><a href="发行检查.md">Steam 发行检查</a><a href="trailer.mp4">视频原件</a></footer>
+<script>
+function fill(id,dir,list){for(const [file,label] of list){const fig=document.createElement('figure'),link=document.createElement('a'),img=new Image(),caption=document.createElement('figcaption');link.href=dir+'/'+file+'.png';img.alt=label;img.src=link.href;img.onload=()=>caption.textContent=label+'　'+img.naturalWidth+' × '+img.naturalHeight;if(file==='library-logo')fig.className='logo';link.append(img);fig.append(link,caption);document.getElementById(id).append(fig)}}
+fill('game','screenshots',[['08-harvest','徒手采集与巧劲'],['01-south','青山村南坡'],['02-river','溪畔花甸'],['03-bamboo','雾隐竹林'],['04-terrace','落霞梯田'],['05-fireflies','萤火秘境'],['06-tractor','驾驶收割车'],['07-market','集市开张'],['09-orders','村民来信'],['10-tools','田间小铺']]);
+fill('covers','art',[['main','主胶囊'],['header','页头'],['small','小胶囊'],['library-capsule','库封面'],['vertical','竖胶囊'],['library-hero','库横幅'],['library-header','库页头'],['library-logo','透明字标']]);
+</script></html>

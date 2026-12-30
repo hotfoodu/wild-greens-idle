@@ -3,523 +3,34 @@
   "results": [
     {
       "seed": 19731,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 58.6,
+      "tools": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scenes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
       "completed": true,
-      "minutes": 56.43,
+      "minutes": 61.15,
       "trips": 30,
-      "travelMinutes": 21.06,
+      "travelMinutes": 21.87,
       "waitMinutes": 0,
-      "earned": 498276,
-      "harvested": 2704,
+      "earned": 488511,
+      "harvested": 2611,
       "qualityCounts": [
-        1840,
-        585,
-        279
-      ],
-      "levels": {
-        "soil": 5,
-        "basket": 5,
-        "helper": 4,
-        "sheep": 3,
-        "drone": 2
-      },
-      "events": [
-        {
-          "at": 120,
-          "purchase": "tool 1",
-          "coins": 104
-        },
-        {
-          "at": 120,
-          "purchase": "basket 1",
-          "coins": 24
-        },
-        {
-          "at": 197,
-          "purchase": "soil 1",
-          "coins": 240
-        },
-        {
-          "at": 405,
-          "purchase": "tool 2",
-          "coins": 560
-        },
-        {
-          "at": 488,
-          "purchase": "scene 1",
-          "coins": 1
-        },
-        {
-          "at": 591,
-          "purchase": "helper 1",
-          "coins": 1080
-        },
-        {
-          "at": 591,
-          "purchase": "soil 2",
-          "coins": 880
-        },
-        {
-          "at": 591,
-          "purchase": "basket 2",
-          "coins": 680
-        },
-        {
-          "at": 890,
-          "purchase": "tool 3",
-          "coins": 1350
-        },
-        {
-          "at": 1205,
-          "purchase": "scene 2",
-          "coins": 1529
-        },
-        {
-          "at": 1310,
-          "purchase": "sheep 1",
-          "coins": 3741
-        },
-        {
-          "at": 1646,
-          "purchase": "tool 4",
-          "coins": 2188
-        },
-        {
-          "at": 1646,
-          "purchase": "basket 3",
-          "coins": 1688
-        },
-        {
-          "at": 1646,
-          "purchase": "soil 3",
-          "coins": 1288
-        },
-        {
-          "at": 1646,
-          "purchase": "helper 2",
-          "coins": 407
-        },
-        {
-          "at": 1965,
-          "purchase": "scene 3",
-          "coins": 10855
-        },
-        {
-          "at": 1965,
-          "purchase": "drone 1",
-          "coins": 3855
-        },
-        {
-          "at": 1965,
-          "purchase": "basket 4",
-          "coins": 2605
-        },
-        {
-          "at": 1965,
-          "purchase": "soil 4",
-          "coins": 1805
-        },
-        {
-          "at": 2112,
-          "purchase": "helper 3",
-          "coins": 26418
-        },
-        {
-          "at": 2362,
-          "purchase": "tool 5",
-          "coins": 8657
-        },
-        {
-          "at": 2713,
-          "purchase": "scene 4",
-          "coins": 12642
-        },
-        {
-          "at": 2713,
-          "purchase": "basket 5",
-          "coins": 9517
-        },
-        {
-          "at": 2713,
-          "purchase": "soil 5",
-          "coins": 7917
-        },
-        {
-          "at": 2713,
-          "purchase": "sheep 2",
-          "coins": 3597
-        },
-        {
-          "at": 2894,
-          "purchase": "helper 4",
-          "coins": 62060
-        },
-        {
-          "at": 2894,
-          "purchase": "drone 2",
-          "coins": 43860
-        },
-        {
-          "at": 2894,
-          "purchase": "sheep 3",
-          "coins": 33492
-        },
-        {
-          "at": 3385,
-          "purchase": "tool 6",
-          "coins": 27185
-        }
-      ]
-    },
-    {
-      "seed": 31,
-      "completed": true,
-      "minutes": 56.87,
-      "trips": 31,
-      "travelMinutes": 21.27,
-      "waitMinutes": 0,
-      "earned": 505026,
-      "harvested": 2694,
-      "qualityCounts": [
-        1765,
-        623,
-        306
-      ],
-      "levels": {
-        "soil": 5,
-        "basket": 5,
-        "helper": 4,
-        "sheep": 3,
-        "drone": 2
-      },
-      "events": [
-        {
-          "at": 120,
-          "purchase": "tool 1",
-          "coins": 134
-        },
-        {
-          "at": 120,
-          "purchase": "basket 1",
-          "coins": 54
-        },
-        {
-          "at": 195,
-          "purchase": "soil 1",
-          "coins": 246
-        },
-        {
-          "at": 400,
-          "purchase": "tool 2",
-          "coins": 422
-        },
-        {
-          "at": 549,
-          "purchase": "scene 1",
-          "coins": 242
-        },
-        {
-          "at": 654,
-          "purchase": "helper 1",
-          "coins": 1273
-        },
-        {
-          "at": 654,
-          "purchase": "soil 2",
-          "coins": 1073
-        },
-        {
-          "at": 654,
-          "purchase": "basket 2",
-          "coins": 873
-        },
-        {
-          "at": 943,
-          "purchase": "tool 3",
-          "coins": 926
-        },
-        {
-          "at": 1233,
-          "purchase": "scene 2",
-          "coins": 1032
-        },
-        {
-          "at": 1337,
-          "purchase": "sheep 1",
-          "coins": 3971
-        },
-        {
-          "at": 1701,
-          "purchase": "tool 4",
-          "coins": 2070
-        },
-        {
-          "at": 1701,
-          "purchase": "basket 3",
-          "coins": 1570
-        },
-        {
-          "at": 1701,
-          "purchase": "soil 3",
-          "coins": 1170
-        },
-        {
-          "at": 1701,
-          "purchase": "helper 2",
-          "coins": 289
-        },
-        {
-          "at": 1997,
-          "purchase": "scene 3",
-          "coins": 6421
-        },
-        {
-          "at": 2113,
-          "purchase": "drone 1",
-          "coins": 16472
-        },
-        {
-          "at": 2113,
-          "purchase": "basket 4",
-          "coins": 15222
-        },
-        {
-          "at": 2113,
-          "purchase": "soil 4",
-          "coins": 14422
-        },
-        {
-          "at": 2113,
-          "purchase": "helper 3",
-          "coins": 12485
-        },
-        {
-          "at": 2508,
-          "purchase": "tool 5",
-          "coins": 24679
-        },
-        {
-          "at": 2731,
-          "purchase": "scene 4",
-          "coins": 5465
-        },
-        {
-          "at": 2731,
-          "purchase": "basket 5",
-          "coins": 2340
-        },
-        {
-          "at": 2731,
-          "purchase": "soil 5",
-          "coins": 740
-        },
-        {
-          "at": 2917,
-          "purchase": "sheep 2",
-          "coins": 64923
-        },
-        {
-          "at": 2917,
-          "purchase": "helper 4",
-          "coins": 60663
-        },
-        {
-          "at": 2917,
-          "purchase": "drone 2",
-          "coins": 42463
-        },
-        {
-          "at": 2917,
-          "purchase": "sheep 3",
-          "coins": 32095
-        },
-        {
-          "at": 3412,
-          "purchase": "tool 6",
-          "coins": 33935
-        }
-      ]
-    },
-    {
-      "seed": 104729,
-      "completed": true,
-      "minutes": 55.82,
-      "trips": 30,
-      "travelMinutes": 20.48,
-      "waitMinutes": 0,
-      "earned": 507447,
-      "harvested": 2594,
-      "qualityCounts": [
-        1739,
-        565,
-        290
-      ],
-      "levels": {
-        "soil": 5,
-        "basket": 5,
-        "helper": 4,
-        "sheep": 3,
-        "drone": 2
-      },
-      "events": [
-        {
-          "at": 120,
-          "purchase": "tool 1",
-          "coins": 109
-        },
-        {
-          "at": 120,
-          "purchase": "basket 1",
-          "coins": 29
-        },
-        {
-          "at": 200,
-          "purchase": "soil 1",
-          "coins": 193
-        },
-        {
-          "at": 404,
-          "purchase": "tool 2",
-          "coins": 352
-        },
-        {
-          "at": 560,
-          "purchase": "scene 1",
-          "coins": 253
-        },
-        {
-          "at": 660,
-          "purchase": "helper 1",
-          "coins": 1331
-        },
-        {
-          "at": 660,
-          "purchase": "soil 2",
-          "coins": 1131
-        },
-        {
-          "at": 660,
-          "purchase": "basket 2",
-          "coins": 931
-        },
-        {
-          "at": 974,
-          "purchase": "tool 3",
-          "coins": 1286
-        },
-        {
-          "at": 1265,
-          "purchase": "scene 2",
-          "coins": 1375
-        },
-        {
-          "at": 1375,
-          "purchase": "sheep 1",
-          "coins": 4573
-        },
-        {
-          "at": 1738,
-          "purchase": "tool 4",
-          "coins": 6224
-        },
-        {
-          "at": 1738,
-          "purchase": "basket 3",
-          "coins": 5724
-        },
-        {
-          "at": 1738,
-          "purchase": "soil 3",
-          "coins": 5324
-        },
-        {
-          "at": 1738,
-          "purchase": "helper 2",
-          "coins": 4443
-        },
-        {
-          "at": 1943,
-          "purchase": "scene 3",
-          "coins": 2942
-        },
-        {
-          "at": 2066,
-          "purchase": "drone 1",
-          "coins": 12484
-        },
-        {
-          "at": 2066,
-          "purchase": "basket 4",
-          "coins": 11234
-        },
-        {
-          "at": 2066,
-          "purchase": "soil 4",
-          "coins": 10434
-        },
-        {
-          "at": 2066,
-          "purchase": "helper 3",
-          "coins": 8497
-        },
-        {
-          "at": 2457,
-          "purchase": "tool 5",
-          "coins": 24234
-        },
-        {
-          "at": 2681,
-          "purchase": "scene 4",
-          "coins": 9077
-        },
-        {
-          "at": 2681,
-          "purchase": "basket 5",
-          "coins": 5952
-        },
-        {
-          "at": 2681,
-          "purchase": "soil 5",
-          "coins": 4352
-        },
-        {
-          "at": 2681,
-          "purchase": "sheep 2",
-          "coins": 32
-        },
-        {
-          "at": 2869,
-          "purchase": "helper 4",
-          "coins": 64108
-        },
-        {
-          "at": 2869,
-          "purchase": "drone 2",
-          "coins": 45908
-        },
-        {
-          "at": 2869,
-          "purchase": "sheep 3",
-          "coins": 35540
-        },
-        {
-          "at": 3349,
-          "purchase": "tool 6",
-          "coins": 36356
-        }
-      ]
-    },
-    {
-      "seed": 71231,
-      "completed": true,
-      "minutes": 57.28,
-      "trips": 31,
-      "travelMinutes": 21.14,
-      "waitMinutes": 0,
-      "earned": 484797,
-      "harvested": 2701,
-      "qualityCounts": [
-        1871,
-        593,
+        1788,
+        586,
         237
       ],
       "levels": {
@@ -531,165 +42,744 @@
       },
       "events": [
         {
-          "at": 121,
+          "at": 117,
           "purchase": "tool 1",
-          "coins": 133
+          "coins": 104
         },
         {
-          "at": 121,
+          "at": 117,
           "purchase": "basket 1",
-          "coins": 53
+          "coins": 24
         },
         {
-          "at": 194,
+          "at": 203,
           "purchase": "soil 1",
-          "coins": 250
+          "coins": 211
         },
         {
-          "at": 398,
+          "at": 431,
           "purchase": "tool 2",
-          "coins": 515
+          "coins": 407
         },
         {
-          "at": 546,
+          "at": 592,
           "purchase": "scene 1",
-          "coins": 298
+          "coins": 289
         },
         {
-          "at": 668,
+          "at": 717,
           "purchase": "helper 1",
-          "coins": 1236
+          "coins": 1464
         },
         {
-          "at": 668,
+          "at": 717,
           "purchase": "soil 2",
-          "coins": 1036
+          "coins": 1264
         },
         {
-          "at": 668,
+          "at": 717,
           "purchase": "basket 2",
-          "coins": 836
+          "coins": 1064
         },
         {
-          "at": 974,
+          "at": 1022,
           "purchase": "tool 3",
-          "coins": 931
+          "coins": 1009
         },
         {
-          "at": 1252,
+          "at": 1325,
           "purchase": "scene 2",
+          "coins": 1340
+        },
+        {
+          "at": 1450,
+          "purchase": "sheep 1",
+          "coins": 4255
+        },
+        {
+          "at": 1873,
+          "purchase": "tool 4",
+          "coins": 6395
+        },
+        {
+          "at": 1873,
+          "purchase": "basket 3",
+          "coins": 5895
+        },
+        {
+          "at": 1873,
+          "purchase": "soil 3",
+          "coins": 5495
+        },
+        {
+          "at": 1873,
+          "purchase": "helper 2",
+          "coins": 4614
+        },
+        {
+          "at": 2065,
+          "purchase": "scene 3",
+          "coins": 208
+        },
+        {
+          "at": 2184,
+          "purchase": "drone 1",
+          "coins": 12812
+        },
+        {
+          "at": 2184,
+          "purchase": "basket 4",
+          "coins": 11562
+        },
+        {
+          "at": 2184,
+          "purchase": "soil 4",
+          "coins": 10762
+        },
+        {
+          "at": 2184,
+          "purchase": "helper 3",
+          "coins": 8825
+        },
+        {
+          "at": 2589,
+          "purchase": "tool 5",
+          "coins": 22386
+        },
+        {
+          "at": 2894,
+          "purchase": "scene 4",
+          "coins": 7376
+        },
+        {
+          "at": 2894,
+          "purchase": "basket 5",
+          "coins": 4251
+        },
+        {
+          "at": 2894,
+          "purchase": "soil 5",
+          "coins": 2651
+        },
+        {
+          "at": 3122,
+          "purchase": "sheep 2",
+          "coins": 60758
+        },
+        {
+          "at": 3122,
+          "purchase": "helper 4",
+          "coins": 56498
+        },
+        {
+          "at": 3122,
+          "purchase": "drone 2",
+          "coins": 38298
+        },
+        {
+          "at": 3122,
+          "purchase": "sheep 3",
+          "coins": 27930
+        },
+        {
+          "at": 3669,
+          "purchase": "tool 6",
+          "coins": 17420
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 59,
+      "tools": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scenes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "completed": true,
+      "minutes": 61.66,
+      "trips": 31,
+      "travelMinutes": 22.22,
+      "waitMinutes": 0,
+      "earned": 499602,
+      "harvested": 2702,
+      "qualityCounts": [
+        1815,
+        607,
+        280
+      ],
+      "levels": {
+        "soil": 5,
+        "basket": 5,
+        "helper": 4,
+        "sheep": 3,
+        "drone": 2
+      },
+      "events": [
+        {
+          "at": 124,
+          "purchase": "tool 1",
+          "coins": 112
+        },
+        {
+          "at": 124,
+          "purchase": "basket 1",
+          "coins": 32
+        },
+        {
+          "at": 212,
+          "purchase": "soil 1",
+          "coins": 248
+        },
+        {
+          "at": 436,
+          "purchase": "tool 2",
+          "coins": 544
+        },
+        {
+          "at": 617,
+          "purchase": "scene 1",
+          "coins": 447
+        },
+        {
+          "at": 617,
+          "purchase": "helper 1",
+          "coins": 47
+        },
+        {
+          "at": 698,
+          "purchase": "soil 2",
+          "coins": 958
+        },
+        {
+          "at": 698,
+          "purchase": "basket 2",
+          "coins": 758
+        },
+        {
+          "at": 996,
+          "purchase": "tool 3",
+          "coins": 646
+        },
+        {
+          "at": 1289,
+          "purchase": "scene 2",
+          "coins": 742
+        },
+        {
+          "at": 1399,
+          "purchase": "sheep 1",
+          "coins": 3029
+        },
+        {
+          "at": 1809,
+          "purchase": "tool 4",
+          "coins": 1354
+        },
+        {
+          "at": 1809,
+          "purchase": "basket 3",
+          "coins": 854
+        },
+        {
+          "at": 1809,
+          "purchase": "soil 3",
+          "coins": 454
+        },
+        {
+          "at": 1915,
+          "purchase": "helper 2",
+          "coins": 8746
+        },
+        {
+          "at": 2122,
+          "purchase": "scene 3",
+          "coins": 7414
+        },
+        {
+          "at": 2122,
+          "purchase": "drone 1",
+          "coins": 414
+        },
+        {
+          "at": 2223,
+          "purchase": "basket 4",
+          "coins": 17964
+        },
+        {
+          "at": 2223,
+          "purchase": "soil 4",
+          "coins": 17164
+        },
+        {
+          "at": 2223,
+          "purchase": "helper 3",
+          "coins": 15227
+        },
+        {
+          "at": 2480,
+          "purchase": "tool 5",
+          "coins": 163
+        },
+        {
+          "at": 2939,
+          "purchase": "scene 4",
+          "coins": 18129
+        },
+        {
+          "at": 2939,
+          "purchase": "basket 5",
+          "coins": 15004
+        },
+        {
+          "at": 2939,
+          "purchase": "soil 5",
+          "coins": 13404
+        },
+        {
+          "at": 2939,
+          "purchase": "sheep 2",
+          "coins": 9084
+        },
+        {
+          "at": 2939,
+          "purchase": "helper 4",
+          "coins": 4824
+        },
+        {
+          "at": 3149,
+          "purchase": "drone 2",
+          "coins": 46524
+        },
+        {
+          "at": 3149,
+          "purchase": "sheep 3",
+          "coins": 36156
+        },
+        {
+          "at": 3699,
+          "purchase": "tool 6",
+          "coins": 28511
+        }
+      ]
+    },
+    {
+      "seed": 104729,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 57.8,
+      "tools": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scenes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "completed": true,
+      "minutes": 62.73,
+      "trips": 31,
+      "travelMinutes": 22.72,
+      "waitMinutes": 0,
+      "earned": 514885,
+      "harvested": 2749,
+      "qualityCounts": [
+        1876,
+        598,
+        275
+      ],
+      "levels": {
+        "soil": 5,
+        "basket": 5,
+        "helper": 4,
+        "sheep": 3,
+        "drone": 2
+      },
+      "events": [
+        {
+          "at": 122,
+          "purchase": "tool 1",
+          "coins": 96
+        },
+        {
+          "at": 122,
+          "purchase": "basket 1",
+          "coins": 16
+        },
+        {
+          "at": 203,
+          "purchase": "soil 1",
+          "coins": 203
+        },
+        {
+          "at": 418,
+          "purchase": "tool 2",
+          "coins": 327
+        },
+        {
+          "at": 595,
+          "purchase": "scene 1",
+          "coins": 259
+        },
+        {
+          "at": 709,
+          "purchase": "helper 1",
+          "coins": 1511
+        },
+        {
+          "at": 709,
+          "purchase": "soil 2",
+          "coins": 1311
+        },
+        {
+          "at": 709,
+          "purchase": "basket 2",
+          "coins": 1111
+        },
+        {
+          "at": 1001,
+          "purchase": "tool 3",
+          "coins": 735
+        },
+        {
+          "at": 1314,
+          "purchase": "scene 2",
+          "coins": 420
+        },
+        {
+          "at": 1441,
+          "purchase": "sheep 1",
+          "coins": 3281
+        },
+        {
+          "at": 1812,
+          "purchase": "tool 4",
+          "coins": 2178
+        },
+        {
+          "at": 1812,
+          "purchase": "basket 3",
+          "coins": 1678
+        },
+        {
+          "at": 1812,
+          "purchase": "soil 3",
+          "coins": 1278
+        },
+        {
+          "at": 1812,
+          "purchase": "helper 2",
+          "coins": 397
+        },
+        {
+          "at": 2129,
+          "purchase": "scene 3",
+          "coins": 9375
+        },
+        {
+          "at": 2129,
+          "purchase": "drone 1",
+          "coins": 2375
+        },
+        {
+          "at": 2129,
+          "purchase": "basket 4",
+          "coins": 1125
+        },
+        {
+          "at": 2129,
+          "purchase": "soil 4",
+          "coins": 325
+        },
+        {
+          "at": 2267,
+          "purchase": "helper 3",
+          "coins": 24957
+        },
+        {
+          "at": 2526,
+          "purchase": "tool 5",
+          "coins": 9075
+        },
+        {
+          "at": 2987,
+          "purchase": "scene 4",
+          "coins": 23096
+        },
+        {
+          "at": 2987,
+          "purchase": "basket 5",
+          "coins": 19971
+        },
+        {
+          "at": 2987,
+          "purchase": "soil 5",
+          "coins": 18371
+        },
+        {
+          "at": 2987,
+          "purchase": "sheep 2",
+          "coins": 14051
+        },
+        {
+          "at": 2987,
+          "purchase": "helper 4",
+          "coins": 9791
+        },
+        {
+          "at": 3208,
+          "purchase": "drone 2",
+          "coins": 63186
+        },
+        {
+          "at": 3208,
+          "purchase": "sheep 3",
+          "coins": 52818
+        },
+        {
+          "at": 3763,
+          "purchase": "tool 6",
+          "coins": 43794
+        }
+      ]
+    },
+    {
+      "seed": 71231,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 59,
+      "tools": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scenes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "completed": true,
+      "minutes": 60.98,
+      "trips": 31,
+      "travelMinutes": 21.64,
+      "waitMinutes": 0,
+      "earned": 539105,
+      "harvested": 2737,
+      "qualityCounts": [
+        1875,
+        581,
+        281
+      ],
+      "levels": {
+        "soil": 5,
+        "basket": 5,
+        "helper": 4,
+        "sheep": 3,
+        "drone": 2
+      },
+      "events": [
+        {
+          "at": 118,
+          "purchase": "tool 1",
+          "coins": 104
+        },
+        {
+          "at": 118,
+          "purchase": "basket 1",
+          "coins": 24
+        },
+        {
+          "at": 188,
+          "purchase": "soil 1",
+          "coins": 187
+        },
+        {
+          "at": 395,
+          "purchase": "tool 2",
+          "coins": 306
+        },
+        {
+          "at": 550,
+          "purchase": "scene 1",
+          "coins": 283
+        },
+        {
+          "at": 693,
+          "purchase": "helper 1",
+          "coins": 1397
+        },
+        {
+          "at": 693,
+          "purchase": "soil 2",
+          "coins": 1197
+        },
+        {
+          "at": 693,
+          "purchase": "basket 2",
+          "coins": 997
+        },
+        {
+          "at": 985,
+          "purchase": "tool 3",
           "coins": 1228
         },
         {
-          "at": 1359,
+          "at": 1284,
+          "purchase": "scene 2",
+          "coins": 2000
+        },
+        {
+          "at": 1284,
           "purchase": "sheep 1",
-          "coins": 3691
+          "coins": 200
         },
         {
-          "at": 1701,
+          "at": 1768,
           "purchase": "tool 4",
-          "coins": 1420
+          "coins": 6376
         },
         {
-          "at": 1701,
+          "at": 1768,
           "purchase": "basket 3",
-          "coins": 920
+          "coins": 5876
         },
         {
-          "at": 1701,
+          "at": 1768,
           "purchase": "soil 3",
-          "coins": 520
+          "coins": 5476
         },
         {
-          "at": 1804,
+          "at": 1768,
           "purchase": "helper 2",
-          "coins": 6576
+          "coins": 4595
         },
         {
-          "at": 2019,
+          "at": 1964,
           "purchase": "scene 3",
-          "coins": 5273
+          "coins": 178
         },
         {
-          "at": 2139,
+          "at": 2073,
           "purchase": "drone 1",
-          "coins": 17437
+          "coins": 11717
         },
         {
-          "at": 2139,
+          "at": 2073,
           "purchase": "basket 4",
-          "coins": 16187
+          "coins": 10467
         },
         {
-          "at": 2139,
+          "at": 2073,
           "purchase": "soil 4",
-          "coins": 15387
+          "coins": 9667
         },
         {
-          "at": 2139,
+          "at": 2073,
           "purchase": "helper 3",
-          "coins": 13450
+          "coins": 7730
         },
         {
-          "at": 2534,
+          "at": 2450,
           "purchase": "tool 5",
-          "coins": 23115
+          "coins": 21562
         },
         {
-          "at": 2762,
+          "at": 2747,
           "purchase": "scene 4",
-          "coins": 4356
+          "coins": 2493
         },
         {
-          "at": 2762,
+          "at": 2931,
           "purchase": "basket 5",
-          "coins": 1231
+          "coins": 51770
         },
         {
-          "at": 2956,
+          "at": 2931,
           "purchase": "soil 5",
-          "coins": 65382
+          "coins": 50170
         },
         {
-          "at": 2956,
+          "at": 2931,
           "purchase": "sheep 2",
-          "coins": 61062
+          "coins": 45850
         },
         {
-          "at": 2956,
+          "at": 2931,
           "purchase": "helper 4",
-          "coins": 56802
+          "coins": 41590
         },
         {
-          "at": 2956,
+          "at": 2931,
           "purchase": "drone 2",
-          "coins": 38602
+          "coins": 23390
         },
         {
-          "at": 2956,
+          "at": 2931,
           "purchase": "sheep 3",
-          "coins": 28234
+          "coins": 13022
         },
         {
-          "at": 3437,
+          "at": 3658,
           "purchase": "tool 6",
-          "coins": 13706
+          "coins": 68014
         }
       ]
     },
     {
       "seed": 91823,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 59,
+      "tools": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "scenes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
       "completed": true,
-      "minutes": 56.7,
+      "minutes": 62.5,
       "trips": 31,
-      "travelMinutes": 20.64,
+      "travelMinutes": 23.48,
       "waitMinutes": 0,
-      "earned": 494582,
-      "harvested": 2692,
+      "earned": 500937,
+      "harvested": 2705,
       "qualityCounts": [
-        1824,
-        581,
-        287
+        1823,
+        600,
+        282
       ],
       "levels": {
         "soil": 5,
@@ -710,139 +800,139 @@
           "coins": 12
         },
         {
-          "at": 199,
+          "at": 198,
           "purchase": "soil 1",
-          "coins": 185
+          "coins": 182
         },
         {
-          "at": 399,
+          "at": 405,
           "purchase": "tool 2",
-          "coins": 293
+          "coins": 233
         },
         {
-          "at": 551,
+          "at": 582,
           "purchase": "scene 1",
-          "coins": 237
+          "coins": 73
         },
         {
-          "at": 651,
+          "at": 713,
           "purchase": "helper 1",
-          "coins": 1263
+          "coins": 870
         },
         {
-          "at": 651,
+          "at": 713,
           "purchase": "soil 2",
-          "coins": 1063
+          "coins": 670
         },
         {
-          "at": 651,
+          "at": 713,
           "purchase": "basket 2",
-          "coins": 863
+          "coins": 470
         },
         {
-          "at": 917,
+          "at": 1059,
           "purchase": "tool 3",
-          "coins": 517
+          "coins": 631
         },
         {
-          "at": 1204,
+          "at": 1365,
           "purchase": "scene 2",
-          "coins": 807
+          "coins": 431
         },
         {
-          "at": 1315,
+          "at": 1477,
           "purchase": "sheep 1",
-          "coins": 3346
+          "coins": 3131
         },
         {
-          "at": 1649,
+          "at": 1890,
           "purchase": "tool 4",
-          "coins": 751
+          "coins": 1891
         },
         {
-          "at": 1649,
+          "at": 1890,
           "purchase": "basket 3",
-          "coins": 251
+          "coins": 1391
         },
         {
-          "at": 1764,
+          "at": 1890,
           "purchase": "soil 3",
-          "coins": 7883
+          "coins": 991
         },
         {
-          "at": 1764,
+          "at": 1890,
           "purchase": "helper 2",
-          "coins": 7002
+          "coins": 110
         },
         {
-          "at": 1978,
+          "at": 2179,
           "purchase": "scene 3",
-          "coins": 6440
+          "coins": 5049
         },
         {
-          "at": 2105,
+          "at": 2288,
           "purchase": "drone 1",
-          "coins": 17322
+          "coins": 15598
         },
         {
-          "at": 2105,
+          "at": 2288,
           "purchase": "basket 4",
-          "coins": 16072
+          "coins": 14348
         },
         {
-          "at": 2105,
+          "at": 2288,
           "purchase": "soil 4",
-          "coins": 15272
+          "coins": 13548
         },
         {
-          "at": 2105,
+          "at": 2288,
           "purchase": "helper 3",
-          "coins": 13335
+          "coins": 11611
         },
         {
-          "at": 2501,
+          "at": 2670,
           "purchase": "tool 5",
-          "coins": 24184
+          "coins": 22543
         },
         {
-          "at": 2722,
+          "at": 2958,
           "purchase": "scene 4",
-          "coins": 8112
+          "coins": 8753
         },
         {
-          "at": 2722,
+          "at": 2958,
           "purchase": "basket 5",
-          "coins": 4987
+          "coins": 5628
         },
         {
-          "at": 2722,
+          "at": 2958,
           "purchase": "soil 5",
-          "coins": 3387
+          "coins": 4028
         },
         {
-          "at": 2908,
+          "at": 3208,
           "purchase": "sheep 2",
-          "coins": 70303
+          "coins": 73775
         },
         {
-          "at": 2908,
+          "at": 3208,
           "purchase": "helper 4",
-          "coins": 66043
+          "coins": 69515
         },
         {
-          "at": 2908,
+          "at": 3208,
           "purchase": "drone 2",
-          "coins": 47843
+          "coins": 51315
         },
         {
-          "at": 2908,
+          "at": 3208,
           "purchase": "sheep 3",
-          "coins": 37475
+          "coins": 40947
         },
         {
-          "at": 3402,
+          "at": 3750,
           "purchase": "tool 6",
-          "coins": 23491
+          "coins": 29846
         }
       ]
     }

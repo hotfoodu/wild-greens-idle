@@ -3,12 +3,12 @@
   "guided": [
     {
       "seed": 19731,
-      "firstHarvestSeconds": 5.2,
-      "firstSaleSeconds": 25.8,
-      "firstUpgradeSeconds": 84,
-      "trips": 13,
-      "harvested": 550,
-      "travelMinutes": 6.96,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 21.4,
+      "firstUpgradeSeconds": 81,
+      "trips": 12,
+      "harvested": 511,
+      "travelMinutes": 6.82,
       "emptyWaitSeconds": 0,
       "tools": [
         0,
@@ -29,60 +29,60 @@
       },
       "purchases": [
         {
-          "at": 84,
+          "at": 81,
           "purchase": "tool 1",
-          "coins": 50
+          "coins": 34
         },
         {
-          "at": 116,
+          "at": 114,
           "purchase": "basket 1",
-          "coins": 80
+          "coins": 68
         },
         {
-          "at": 192,
+          "at": 193,
           "purchase": "soil 1",
-          "coins": 253
+          "coins": 263
         },
         {
-          "at": 406,
+          "at": 409,
           "purchase": "tool 2",
-          "coins": 408
+          "coins": 562
         },
         {
-          "at": 565,
+          "at": 587,
           "purchase": "scene 1",
-          "coins": 362
+          "coins": 348
         },
         {
-          "at": 664,
+          "at": 723,
           "purchase": "helper 1",
-          "coins": 1340
+          "coins": 1195
         },
         {
-          "at": 664,
+          "at": 723,
           "purchase": "soil 2",
-          "coins": 1140
+          "coins": 995
         },
         {
-          "at": 664,
+          "at": 723,
           "purchase": "basket 2",
-          "coins": 940
+          "coins": 795
         },
         {
-          "at": 965,
+          "at": 1047,
           "purchase": "tool 3",
-          "coins": 1267
+          "coins": 1037
         }
       ]
     },
     {
       "seed": 31,
-      "firstHarvestSeconds": 5.2,
-      "firstSaleSeconds": 25.4,
-      "firstUpgradeSeconds": 84,
-      "trips": 13,
-      "harvested": 570,
-      "travelMinutes": 6.91,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 21.8,
+      "firstUpgradeSeconds": 81,
+      "trips": 12,
+      "harvested": 504,
+      "travelMinutes": 6.53,
       "emptyWaitSeconds": 0,
       "tools": [
         0,
@@ -103,60 +103,60 @@
       },
       "purchases": [
         {
-          "at": 84,
+          "at": 81,
           "purchase": "tool 1",
-          "coins": 47
+          "coins": 34
         },
         {
-          "at": 116,
+          "at": 114,
           "purchase": "basket 1",
-          "coins": 90
+          "coins": 60
         },
         {
-          "at": 191,
+          "at": 192,
           "purchase": "soil 1",
-          "coins": 276
+          "coins": 267
         },
         {
-          "at": 391,
+          "at": 409,
           "purchase": "tool 2",
-          "coins": 441
+          "coins": 475
         },
         {
-          "at": 542,
+          "at": 585,
           "purchase": "scene 1",
-          "coins": 351
+          "coins": 279
         },
         {
-          "at": 644,
+          "at": 705,
           "purchase": "helper 1",
-          "coins": 1349
+          "coins": 1367
         },
         {
-          "at": 644,
+          "at": 705,
           "purchase": "soil 2",
-          "coins": 1149
+          "coins": 1167
         },
         {
-          "at": 644,
+          "at": 705,
           "purchase": "basket 2",
-          "coins": 949
+          "coins": 967
         },
         {
-          "at": 939,
+          "at": 1049,
           "purchase": "tool 3",
-          "coins": 1010
+          "coins": 589
         }
       ]
     },
     {
       "seed": 104729,
-      "firstHarvestSeconds": 5.2,
-      "firstSaleSeconds": 24.8,
-      "firstUpgradeSeconds": 86,
-      "trips": 13,
-      "harvested": 541,
-      "travelMinutes": 7.12,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 21.4,
+      "firstUpgradeSeconds": 81,
+      "trips": 12,
+      "harvested": 526,
+      "travelMinutes": 6.64,
       "emptyWaitSeconds": 0,
       "tools": [
         0,
@@ -177,60 +177,60 @@
       },
       "purchases": [
         {
-          "at": 86,
+          "at": 81,
           "purchase": "tool 1",
-          "coins": 43
+          "coins": 26
         },
         {
-          "at": 118,
+          "at": 114,
           "purchase": "basket 1",
-          "coins": 77
+          "coins": 52
         },
         {
-          "at": 196,
+          "at": 191,
           "purchase": "soil 1",
-          "coins": 263
+          "coins": 232
         },
         {
-          "at": 403,
+          "at": 412,
           "purchase": "tool 2",
-          "coins": 365
+          "coins": 503
         },
         {
-          "at": 561,
+          "at": 584,
           "purchase": "scene 1",
-          "coins": 303
+          "coins": 320
         },
         {
-          "at": 687,
+          "at": 696,
           "purchase": "helper 1",
-          "coins": 1410
+          "coins": 1325
         },
         {
-          "at": 687,
+          "at": 696,
           "purchase": "soil 2",
-          "coins": 1210
+          "coins": 1125
         },
         {
-          "at": 687,
+          "at": 696,
           "purchase": "basket 2",
-          "coins": 1010
+          "coins": 925
         },
         {
-          "at": 994,
+          "at": 1012,
           "purchase": "tool 3",
-          "coins": 1234
+          "coins": 701
         }
       ]
     },
     {
       "seed": 71231,
-      "firstHarvestSeconds": 5.2,
-      "firstSaleSeconds": 25.6,
-      "firstUpgradeSeconds": 86,
-      "trips": 13,
-      "harvested": 571,
-      "travelMinutes": 6.88,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 21.4,
+      "firstUpgradeSeconds": 81,
+      "trips": 12,
+      "harvested": 503,
+      "travelMinutes": 6.6,
       "emptyWaitSeconds": 0,
       "tools": [
         0,
@@ -251,60 +251,60 @@
       },
       "purchases": [
         {
-          "at": 86,
+          "at": 81,
           "purchase": "tool 1",
-          "coins": 35
+          "coins": 34
         },
         {
-          "at": 119,
+          "at": 115,
           "purchase": "basket 1",
-          "coins": 69
+          "coins": 68
         },
         {
           "at": 194,
           "purchase": "soil 1",
-          "coins": 240
+          "coins": 243
         },
         {
-          "at": 406,
+          "at": 417,
           "purchase": "tool 2",
-          "coins": 413
+          "coins": 460
         },
         {
-          "at": 548,
+          "at": 604,
           "purchase": "scene 1",
-          "coins": 161
+          "coins": 319
         },
         {
-          "at": 641,
+          "at": 727,
           "purchase": "helper 1",
-          "coins": 1164
+          "coins": 1413
         },
         {
-          "at": 641,
+          "at": 727,
           "purchase": "soil 2",
-          "coins": 964
+          "coins": 1213
         },
         {
-          "at": 641,
+          "at": 727,
           "purchase": "basket 2",
-          "coins": 764
+          "coins": 1013
         },
         {
-          "at": 937,
+          "at": 1054,
           "purchase": "tool 3",
-          "coins": 851
+          "coins": 939
         }
       ]
     },
     {
       "seed": 91823,
-      "firstHarvestSeconds": 5.2,
-      "firstSaleSeconds": 27.4,
-      "firstUpgradeSeconds": 86,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 21.8,
+      "firstUpgradeSeconds": 81,
       "trips": 13,
-      "harvested": 571,
-      "travelMinutes": 7.05,
+      "harvested": 549,
+      "travelMinutes": 6.66,
       "emptyWaitSeconds": 0,
       "tools": [
         0,
@@ -325,49 +325,49 @@
       },
       "purchases": [
         {
-          "at": 86,
+          "at": 81,
           "purchase": "tool 1",
-          "coins": 22
+          "coins": 26
         },
         {
-          "at": 118,
+          "at": 114,
           "purchase": "basket 1",
           "coins": 57
         },
         {
-          "at": 194,
+          "at": 190,
           "purchase": "soil 1",
-          "coins": 217
+          "coins": 227
         },
         {
-          "at": 419,
+          "at": 413,
           "purchase": "tool 2",
-          "coins": 434
+          "coins": 507
         },
         {
-          "at": 588,
+          "at": 571,
           "purchase": "scene 1",
-          "coins": 437
+          "coins": 204
         },
         {
-          "at": 588,
+          "at": 671,
           "purchase": "helper 1",
-          "coins": 37
+          "coins": 1275
         },
         {
-          "at": 670,
+          "at": 671,
           "purchase": "soil 2",
-          "coins": 924
+          "coins": 1075
         },
         {
-          "at": 670,
+          "at": 671,
           "purchase": "basket 2",
-          "coins": 724
+          "coins": 875
         },
         {
-          "at": 965,
+          "at": 997,
           "purchase": "tool 3",
-          "coins": 659
+          "coins": 937
         }
       ]
     }
@@ -375,12 +375,12 @@
   "regular": [
     {
       "seed": 19731,
-      "firstHarvestSeconds": 5.2,
-      "firstSaleSeconds": 62.2,
-      "firstUpgradeSeconds": 120,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 58.6,
+      "firstUpgradeSeconds": 117,
       "trips": 11,
-      "harvested": 550,
-      "travelMinutes": 6.88,
+      "harvested": 509,
+      "travelMinutes": 6.3,
       "emptyWaitSeconds": 0,
       "tools": [
         0,
@@ -401,60 +401,60 @@
       },
       "purchases": [
         {
-          "at": 120,
+          "at": 117,
           "purchase": "tool 1",
           "coins": 104
         },
         {
-          "at": 120,
+          "at": 117,
           "purchase": "basket 1",
           "coins": 24
         },
         {
-          "at": 197,
+          "at": 203,
           "purchase": "soil 1",
-          "coins": 240
+          "coins": 211
         },
         {
-          "at": 405,
+          "at": 431,
           "purchase": "tool 2",
-          "coins": 560
+          "coins": 407
         },
         {
-          "at": 488,
+          "at": 592,
           "purchase": "scene 1",
-          "coins": 1
+          "coins": 289
         },
         {
-          "at": 591,
+          "at": 717,
           "purchase": "helper 1",
-          "coins": 1080
+          "coins": 1464
         },
         {
-          "at": 591,
+          "at": 717,
           "purchase": "soil 2",
-          "coins": 880
+          "coins": 1264
         },
         {
-          "at": 591,
+          "at": 717,
           "purchase": "basket 2",
-          "coins": 680
+          "coins": 1064
         },
         {
-          "at": 890,
+          "at": 1022,
           "purchase": "tool 3",
-          "coins": 1350
+          "coins": 1009
         }
       ]
     },
     {
       "seed": 31,
-      "firstHarvestSeconds": 5.2,
-      "firstSaleSeconds": 59.4,
-      "firstUpgradeSeconds": 120,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 59,
+      "firstUpgradeSeconds": 124,
       "trips": 12,
-      "harvested": 564,
-      "travelMinutes": 6.77,
+      "harvested": 530,
+      "travelMinutes": 6.37,
       "emptyWaitSeconds": 0,
       "tools": [
         0,
@@ -475,60 +475,60 @@
       },
       "purchases": [
         {
-          "at": 120,
+          "at": 124,
           "purchase": "tool 1",
-          "coins": 134
+          "coins": 112
         },
         {
-          "at": 120,
+          "at": 124,
           "purchase": "basket 1",
-          "coins": 54
+          "coins": 32
         },
         {
-          "at": 195,
+          "at": 212,
           "purchase": "soil 1",
-          "coins": 246
+          "coins": 248
         },
         {
-          "at": 400,
+          "at": 436,
           "purchase": "tool 2",
-          "coins": 422
+          "coins": 544
         },
         {
-          "at": 549,
+          "at": 617,
           "purchase": "scene 1",
-          "coins": 242
+          "coins": 447
         },
         {
-          "at": 654,
+          "at": 617,
           "purchase": "helper 1",
-          "coins": 1273
+          "coins": 47
         },
         {
-          "at": 654,
+          "at": 698,
           "purchase": "soil 2",
-          "coins": 1073
+          "coins": 958
         },
         {
-          "at": 654,
+          "at": 698,
           "purchase": "basket 2",
-          "coins": 873
+          "coins": 758
         },
         {
-          "at": 943,
+          "at": 996,
           "purchase": "tool 3",
-          "coins": 926
+          "coins": 646
         }
       ]
     },
     {
       "seed": 104729,
-      "firstHarvestSeconds": 5.2,
-      "firstSaleSeconds": 61,
-      "firstUpgradeSeconds": 120,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 57.8,
+      "firstUpgradeSeconds": 122,
       "trips": 12,
-      "harvested": 552,
-      "travelMinutes": 6.9,
+      "harvested": 524,
+      "travelMinutes": 6.47,
       "emptyWaitSeconds": 0,
       "tools": [
         0,
@@ -549,60 +549,60 @@
       },
       "purchases": [
         {
-          "at": 120,
+          "at": 122,
           "purchase": "tool 1",
-          "coins": 109
+          "coins": 96
         },
         {
-          "at": 120,
+          "at": 122,
           "purchase": "basket 1",
-          "coins": 29
+          "coins": 16
         },
         {
-          "at": 200,
+          "at": 203,
           "purchase": "soil 1",
-          "coins": 193
+          "coins": 203
         },
         {
-          "at": 404,
+          "at": 418,
           "purchase": "tool 2",
-          "coins": 352
+          "coins": 327
         },
         {
-          "at": 560,
+          "at": 595,
           "purchase": "scene 1",
-          "coins": 253
+          "coins": 259
         },
         {
-          "at": 660,
+          "at": 709,
           "purchase": "helper 1",
-          "coins": 1331
+          "coins": 1511
         },
         {
-          "at": 660,
+          "at": 709,
           "purchase": "soil 2",
-          "coins": 1131
+          "coins": 1311
         },
         {
-          "at": 660,
+          "at": 709,
           "purchase": "basket 2",
-          "coins": 931
+          "coins": 1111
         },
         {
-          "at": 974,
+          "at": 1001,
           "purchase": "tool 3",
-          "coins": 1286
+          "coins": 735
         }
       ]
     },
     {
       "seed": 71231,
-      "firstHarvestSeconds": 5.2,
-      "firstSaleSeconds": 62.4,
-      "firstUpgradeSeconds": 121,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 59,
+      "firstUpgradeSeconds": 118,
       "trips": 12,
-      "harvested": 557,
-      "travelMinutes": 6.72,
+      "harvested": 524,
+      "travelMinutes": 6.33,
       "emptyWaitSeconds": 0,
       "tools": [
         0,
@@ -623,60 +623,60 @@
       },
       "purchases": [
         {
-          "at": 121,
+          "at": 118,
           "purchase": "tool 1",
-          "coins": 133
+          "coins": 104
         },
         {
-          "at": 121,
+          "at": 118,
           "purchase": "basket 1",
-          "coins": 53
+          "coins": 24
         },
         {
-          "at": 194,
+          "at": 188,
           "purchase": "soil 1",
-          "coins": 250
+          "coins": 187
         },
         {
-          "at": 398,
+          "at": 395,
           "purchase": "tool 2",
-          "coins": 515
+          "coins": 306
         },
         {
-          "at": 546,
+          "at": 550,
           "purchase": "scene 1",
-          "coins": 298
+          "coins": 283
         },
         {
-          "at": 668,
+          "at": 693,
           "purchase": "helper 1",
-          "coins": 1236
+          "coins": 1397
         },
         {
-          "at": 668,
+          "at": 693,
           "purchase": "soil 2",
-          "coins": 1036
+          "coins": 1197
         },
         {
-          "at": 668,
+          "at": 693,
           "purchase": "basket 2",
-          "coins": 836
+          "coins": 997
         },
         {
-          "at": 974,
+          "at": 985,
           "purchase": "tool 3",
-          "coins": 931
+          "coins": 1228
         }
       ]
     },
     {
       "seed": 91823,
-      "firstHarvestSeconds": 5.2,
-      "firstSaleSeconds": 66,
+      "firstHarvestSeconds": 2.6,
+      "firstSaleSeconds": 59,
       "firstUpgradeSeconds": 124,
-      "trips": 12,
-      "harvested": 586,
-      "travelMinutes": 6.34,
+      "trips": 11,
+      "harvested": 486,
+      "travelMinutes": 7.37,
       "emptyWaitSeconds": 0,
       "tools": [
         0,
@@ -707,39 +707,39 @@
           "coins": 12
         },
         {
-          "at": 199,
+          "at": 198,
           "purchase": "soil 1",
-          "coins": 185
+          "coins": 182
         },
         {
-          "at": 399,
+          "at": 405,
           "purchase": "tool 2",
-          "coins": 293
+          "coins": 233
         },
         {
-          "at": 551,
+          "at": 582,
           "purchase": "scene 1",
-          "coins": 237
+          "coins": 73
         },
         {
-          "at": 651,
+          "at": 713,
           "purchase": "helper 1",
-          "coins": 1263
+          "coins": 870
         },
         {
-          "at": 651,
+          "at": 713,
           "purchase": "soil 2",
-          "coins": 1063
+          "coins": 670
         },
         {
-          "at": 651,
+          "at": 713,
           "purchase": "basket 2",
-          "coins": 863
+          "coins": 470
         },
         {
-          "at": 917,
+          "at": 1059,
           "purchase": "tool 3",
-          "coins": 517
+          "coins": 631
         }
       ]
     }

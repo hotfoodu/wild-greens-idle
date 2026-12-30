@@ -1,0 +1,4540 @@
+{
+  "method": "Game Expedition, 0.2 s timestep. Start with empty basket and 0 coins. Walk to mature plants, collect, carry back, sell, turn in quests, unlock each map, finish festival and max all equipment. No debug mode, offline earnings or prestige. Guided tracks orders, cooks surplus food and times a boost on every third batch. Basic picks nearest without food, timing or powers. Casual tracks orders, uses dishes and adds 1.6 s between batches. Timers exclude menus. Measures simulations only.",
+  "results": [
+    {
+      "seed": 19731,
+      "style": "guided",
+      "minutes": 50.45,
+      "endingMinutes": 44,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 17.6,
+      "firstBuy": 48,
+      "trips": 31,
+      "actions": 735,
+      "batches": 735,
+      "walking": 552,
+      "waiting": 0,
+      "thinking": 80,
+      "stamps": 12,
+      "step": 10,
+      "harvests": 2320,
+      "manual": 1604,
+      "earned": 547488,
+      "powers": [
+        20,
+        10,
+        13,
+        13,
+        6
+      ],
+      "recipes": [
+        7,
+        3,
+        4,
+        4,
+        2
+      ],
+      "finesse": 239,
+      "current": 4,
+      "events": [
+        {
+          "at": 18,
+          "event": "尝一口春天",
+          "coins": 56
+        },
+        {
+          "at": 18,
+          "event": "taste 0",
+          "coins": 56
+        },
+        {
+          "at": 48,
+          "event": "tool 1",
+          "coins": 0
+        },
+        {
+          "at": 74,
+          "event": "basket 1",
+          "coins": 23
+        },
+        {
+          "at": 74,
+          "event": "给菜摊扎个花环",
+          "coins": 91
+        },
+        {
+          "at": 74,
+          "event": "cook 0",
+          "coins": 91
+        },
+        {
+          "at": 140,
+          "event": "soil 1",
+          "coins": 273
+        },
+        {
+          "at": 140,
+          "event": "cook 0",
+          "coins": 273
+        },
+        {
+          "at": 219,
+          "event": "helper 1",
+          "coins": 331
+        },
+        {
+          "at": 219,
+          "event": "cook 0",
+          "coins": 331
+        },
+        {
+          "at": 293,
+          "event": "tool 2",
+          "coins": 15
+        },
+        {
+          "at": 293,
+          "event": "cook 0",
+          "coins": 15
+        },
+        {
+          "at": 360,
+          "event": "cook 0",
+          "coins": 499
+        },
+        {
+          "at": 425,
+          "event": "cook 0",
+          "coins": 1075
+        },
+        {
+          "at": 497,
+          "event": "scene 1",
+          "coins": 505
+        },
+        {
+          "at": 497,
+          "event": "soil 2",
+          "coins": 305
+        },
+        {
+          "at": 497,
+          "event": "basket 2",
+          "coins": 105
+        },
+        {
+          "at": 557,
+          "event": "水车旁的清茶",
+          "coins": 1033
+        },
+        {
+          "at": 557,
+          "event": "taste 1",
+          "coins": 1033
+        },
+        {
+          "at": 625,
+          "event": "再添一张茶桌",
+          "coins": 2684
+        },
+        {
+          "at": 747,
+          "event": "cook 1",
+          "coins": 4351
+        },
+        {
+          "at": 883,
+          "event": "tool 3",
+          "coins": 2043
+        },
+        {
+          "at": 941,
+          "event": "cook 1",
+          "coins": 3818
+        },
+        {
+          "at": 1030,
+          "event": "scene 2",
+          "coins": 58
+        },
+        {
+          "at": 1084,
+          "event": "sheep 1",
+          "coins": 583
+        },
+        {
+          "at": 1084,
+          "event": "basket 3",
+          "coins": 83
+        },
+        {
+          "at": 1084,
+          "event": "雾里的新芽",
+          "coins": 1133
+        },
+        {
+          "at": 1084,
+          "event": "soil 3",
+          "coins": 733
+        },
+        {
+          "at": 1198,
+          "event": "helper 2",
+          "coins": 5634
+        },
+        {
+          "at": 1198,
+          "event": "装得下满山的篮子",
+          "coins": 7484
+        },
+        {
+          "at": 1198,
+          "event": "taste 2",
+          "coins": 7484
+        },
+        {
+          "at": 1320,
+          "event": "cook 2",
+          "coins": 15610
+        },
+        {
+          "at": 1465,
+          "event": "tool 4",
+          "coins": 6786
+        },
+        {
+          "at": 1465,
+          "event": "cook 2",
+          "coins": 6786
+        },
+        {
+          "at": 1580,
+          "event": "scene 3",
+          "coins": 891
+        },
+        {
+          "at": 1694,
+          "event": "drone 1",
+          "coins": 15932
+        },
+        {
+          "at": 1694,
+          "event": "basket 4",
+          "coins": 14682
+        },
+        {
+          "at": 1694,
+          "event": "soil 4",
+          "coins": 13882
+        },
+        {
+          "at": 1694,
+          "event": "helper 3",
+          "coins": 11945
+        },
+        {
+          "at": 1694,
+          "event": "霞光拌饭",
+          "coins": 15545
+        },
+        {
+          "at": 1694,
+          "event": "taste 3",
+          "coins": 15545
+        },
+        {
+          "at": 1819,
+          "event": "cook 2",
+          "coins": 50705
+        },
+        {
+          "at": 1839,
+          "event": "长桌的另一头",
+          "coins": 62558
+        },
+        {
+          "at": 2011,
+          "event": "tool 5",
+          "coins": 27113
+        },
+        {
+          "at": 2011,
+          "event": "cook 3",
+          "coins": 27113
+        },
+        {
+          "at": 2162,
+          "event": "cook 3",
+          "coins": 61005
+        },
+        {
+          "at": 2289,
+          "event": "scene 4",
+          "coins": 26194
+        },
+        {
+          "at": 2289,
+          "event": "basket 5",
+          "coins": 23069
+        },
+        {
+          "at": 2289,
+          "event": "soil 5",
+          "coins": 21469
+        },
+        {
+          "at": 2289,
+          "event": "sheep 2",
+          "coins": 17149
+        },
+        {
+          "at": 2289,
+          "event": "helper 4",
+          "coins": 12889
+        },
+        {
+          "at": 2423,
+          "event": "drone 2",
+          "coins": 38334
+        },
+        {
+          "at": 2423,
+          "event": "sheep 3",
+          "coins": 27966
+        },
+        {
+          "at": 2423,
+          "event": "一碗星星",
+          "coins": 40466
+        },
+        {
+          "at": 2423,
+          "event": "taste 4",
+          "coins": 40466
+        },
+        {
+          "at": 2607,
+          "event": "cook 3",
+          "coins": 111160
+        },
+        {
+          "at": 2638,
+          "event": "等一盏回家的灯",
+          "coins": 146687
+        },
+        {
+          "at": 2640,
+          "event": "开席",
+          "coins": 146687
+        },
+        {
+          "at": 2836,
+          "event": "cook 4",
+          "coins": 219430
+        },
+        {
+          "at": 3027,
+          "event": "tool 6",
+          "coins": 76397
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "style": "guided",
+      "minutes": 48.09,
+      "endingMinutes": 45.02,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 17.6,
+      "firstBuy": 47.6,
+      "trips": 30,
+      "actions": 700,
+      "batches": 700,
+      "walking": 524,
+      "waiting": 0,
+      "thinking": 78,
+      "stamps": 13,
+      "step": 10,
+      "harvests": 2237,
+      "manual": 1574,
+      "earned": 478848,
+      "powers": [
+        20,
+        10,
+        16,
+        11,
+        5
+      ],
+      "recipes": [
+        7,
+        3,
+        4,
+        4,
+        1
+      ],
+      "finesse": 224,
+      "current": 4,
+      "events": [
+        {
+          "at": 18,
+          "event": "尝一口春天",
+          "coins": 52
+        },
+        {
+          "at": 18,
+          "event": "taste 0",
+          "coins": 52
+        },
+        {
+          "at": 48,
+          "event": "tool 1",
+          "coins": 0
+        },
+        {
+          "at": 71,
+          "event": "basket 1",
+          "coins": 17
+        },
+        {
+          "at": 71,
+          "event": "给菜摊扎个花环",
+          "coins": 85
+        },
+        {
+          "at": 71,
+          "event": "cook 0",
+          "coins": 85
+        },
+        {
+          "at": 138,
+          "event": "soil 1",
+          "coins": 270
+        },
+        {
+          "at": 138,
+          "event": "cook 0",
+          "coins": 270
+        },
+        {
+          "at": 213,
+          "event": "helper 1",
+          "coins": 261
+        },
+        {
+          "at": 213,
+          "event": "cook 0",
+          "coins": 261
+        },
+        {
+          "at": 279,
+          "event": "cook 0",
+          "coins": 844
+        },
+        {
+          "at": 349,
+          "event": "tool 2",
+          "coins": 599
+        },
+        {
+          "at": 349,
+          "event": "cook 0",
+          "coins": 599
+        },
+        {
+          "at": 410,
+          "event": "cook 0",
+          "coins": 1099
+        },
+        {
+          "at": 471,
+          "event": "scene 1",
+          "coins": 483
+        },
+        {
+          "at": 471,
+          "event": "soil 2",
+          "coins": 283
+        },
+        {
+          "at": 471,
+          "event": "basket 2",
+          "coins": 83
+        },
+        {
+          "at": 525,
+          "event": "水车旁的清茶",
+          "coins": 1065
+        },
+        {
+          "at": 525,
+          "event": "taste 1",
+          "coins": 1065
+        },
+        {
+          "at": 609,
+          "event": "再添一张茶桌",
+          "coins": 3038
+        },
+        {
+          "at": 733,
+          "event": "tool 3",
+          "coins": 475
+        },
+        {
+          "at": 733,
+          "event": "cook 1",
+          "coins": 475
+        },
+        {
+          "at": 947,
+          "event": "scene 2",
+          "coins": 351
+        },
+        {
+          "at": 1002,
+          "event": "sheep 1",
+          "coins": 735
+        },
+        {
+          "at": 1002,
+          "event": "basket 3",
+          "coins": 235
+        },
+        {
+          "at": 1002,
+          "event": "雾里的新芽",
+          "coins": 1285
+        },
+        {
+          "at": 1002,
+          "event": "taste 2",
+          "coins": 1285
+        },
+        {
+          "at": 1002,
+          "event": "soil 3",
+          "coins": 885
+        },
+        {
+          "at": 1002,
+          "event": "helper 2",
+          "coins": 4
+        },
+        {
+          "at": 1127,
+          "event": "装得下满山的篮子",
+          "coins": 8794
+        },
+        {
+          "at": 1127,
+          "event": "cook 1",
+          "coins": 8794
+        },
+        {
+          "at": 1400,
+          "event": "tool 4",
+          "coins": 6550
+        },
+        {
+          "at": 1400,
+          "event": "cook 2",
+          "coins": 6550
+        },
+        {
+          "at": 1513,
+          "event": "cook 2",
+          "coins": 19838
+        },
+        {
+          "at": 1652,
+          "event": "scene 3",
+          "coins": 9355
+        },
+        {
+          "at": 1652,
+          "event": "drone 1",
+          "coins": 2355
+        },
+        {
+          "at": 1652,
+          "event": "basket 4",
+          "coins": 1105
+        },
+        {
+          "at": 1652,
+          "event": "soil 4",
+          "coins": 305
+        },
+        {
+          "at": 1754,
+          "event": "helper 3",
+          "coins": 15381
+        },
+        {
+          "at": 1754,
+          "event": "霞光拌饭",
+          "coins": 18981
+        },
+        {
+          "at": 1754,
+          "event": "taste 3",
+          "coins": 18981
+        },
+        {
+          "at": 1875,
+          "event": "长桌的另一头",
+          "coins": 57509
+        },
+        {
+          "at": 1875,
+          "event": "cook 2",
+          "coins": 57509
+        },
+        {
+          "at": 2041,
+          "event": "tool 5",
+          "coins": 26737
+        },
+        {
+          "at": 2041,
+          "event": "cook 3",
+          "coins": 26737
+        },
+        {
+          "at": 2205,
+          "event": "cook 3",
+          "coins": 61404
+        },
+        {
+          "at": 2353,
+          "event": "scene 4",
+          "coins": 27104
+        },
+        {
+          "at": 2353,
+          "event": "basket 5",
+          "coins": 23979
+        },
+        {
+          "at": 2353,
+          "event": "soil 5",
+          "coins": 22379
+        },
+        {
+          "at": 2353,
+          "event": "sheep 2",
+          "coins": 18059
+        },
+        {
+          "at": 2353,
+          "event": "helper 4",
+          "coins": 13799
+        },
+        {
+          "at": 2490,
+          "event": "drone 2",
+          "coins": 41550
+        },
+        {
+          "at": 2490,
+          "event": "sheep 3",
+          "coins": 31182
+        },
+        {
+          "at": 2490,
+          "event": "一碗星星",
+          "coins": 43682
+        },
+        {
+          "at": 2490,
+          "event": "taste 4",
+          "coins": 43682
+        },
+        {
+          "at": 2667,
+          "event": "cook 3",
+          "coins": 119181
+        },
+        {
+          "at": 2699,
+          "event": "等一盏回家的灯",
+          "coins": 156709
+        },
+        {
+          "at": 2701,
+          "event": "开席",
+          "coins": 156709
+        },
+        {
+          "at": 2885,
+          "event": "tool 6",
+          "coins": 7757
+        }
+      ]
+    },
+    {
+      "seed": 104729,
+      "style": "guided",
+      "minutes": 48.52,
+      "endingMinutes": 42.37,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 17.6,
+      "firstBuy": 52,
+      "trips": 30,
+      "actions": 683,
+      "batches": 683,
+      "walking": 524,
+      "waiting": 0,
+      "thinking": 78,
+      "stamps": 12,
+      "step": 10,
+      "harvests": 2259,
+      "manual": 1558,
+      "earned": 534077,
+      "powers": [
+        20,
+        10,
+        16,
+        9,
+        6
+      ],
+      "recipes": [
+        7,
+        3,
+        4,
+        3,
+        2
+      ],
+      "finesse": 222,
+      "current": 4,
+      "events": [
+        {
+          "at": 18,
+          "event": "尝一口春天",
+          "coins": 48
+        },
+        {
+          "at": 18,
+          "event": "taste 0",
+          "coins": 48
+        },
+        {
+          "at": 52,
+          "event": "tool 1",
+          "coins": 4
+        },
+        {
+          "at": 77,
+          "event": "basket 1",
+          "coins": 28
+        },
+        {
+          "at": 77,
+          "event": "给菜摊扎个花环",
+          "coins": 96
+        },
+        {
+          "at": 77,
+          "event": "cook 0",
+          "coins": 96
+        },
+        {
+          "at": 142,
+          "event": "soil 1",
+          "coins": 315
+        },
+        {
+          "at": 142,
+          "event": "cook 0",
+          "coins": 315
+        },
+        {
+          "at": 208,
+          "event": "helper 1",
+          "coins": 249
+        },
+        {
+          "at": 208,
+          "event": "cook 0",
+          "coins": 249
+        },
+        {
+          "at": 275,
+          "event": "cook 0",
+          "coins": 635
+        },
+        {
+          "at": 351,
+          "event": "tool 2",
+          "coins": 368
+        },
+        {
+          "at": 351,
+          "event": "cook 0",
+          "coins": 368
+        },
+        {
+          "at": 411,
+          "event": "cook 0",
+          "coins": 921
+        },
+        {
+          "at": 479,
+          "event": "scene 1",
+          "coins": 271
+        },
+        {
+          "at": 479,
+          "event": "soil 2",
+          "coins": 71
+        },
+        {
+          "at": 530,
+          "event": "basket 2",
+          "coins": 577
+        },
+        {
+          "at": 530,
+          "event": "水车旁的清茶",
+          "coins": 837
+        },
+        {
+          "at": 530,
+          "event": "taste 1",
+          "coins": 837
+        },
+        {
+          "at": 595,
+          "event": "再添一张茶桌",
+          "coins": 2559
+        },
+        {
+          "at": 728,
+          "event": "tool 3",
+          "coins": 195
+        },
+        {
+          "at": 728,
+          "event": "cook 1",
+          "coins": 195
+        },
+        {
+          "at": 973,
+          "event": "scene 2",
+          "coins": 551
+        },
+        {
+          "at": 1044,
+          "event": "sheep 1",
+          "coins": 1489
+        },
+        {
+          "at": 1044,
+          "event": "basket 3",
+          "coins": 989
+        },
+        {
+          "at": 1044,
+          "event": "soil 3",
+          "coins": 589
+        },
+        {
+          "at": 1044,
+          "event": "雾里的新芽",
+          "coins": 1639
+        },
+        {
+          "at": 1044,
+          "event": "taste 2",
+          "coins": 1639
+        },
+        {
+          "at": 1044,
+          "event": "helper 2",
+          "coins": 758
+        },
+        {
+          "at": 1137,
+          "event": "装得下满山的篮子",
+          "coins": 9134
+        },
+        {
+          "at": 1137,
+          "event": "cook 1",
+          "coins": 9134
+        },
+        {
+          "at": 1405,
+          "event": "tool 4",
+          "coins": 8303
+        },
+        {
+          "at": 1405,
+          "event": "cook 2",
+          "coins": 8303
+        },
+        {
+          "at": 1528,
+          "event": "cook 2",
+          "coins": 21839
+        },
+        {
+          "at": 1644,
+          "event": "scene 3",
+          "coins": 13629
+        },
+        {
+          "at": 1644,
+          "event": "drone 1",
+          "coins": 6629
+        },
+        {
+          "at": 1644,
+          "event": "basket 4",
+          "coins": 5379
+        },
+        {
+          "at": 1644,
+          "event": "soil 4",
+          "coins": 4579
+        },
+        {
+          "at": 1644,
+          "event": "helper 3",
+          "coins": 2642
+        },
+        {
+          "at": 1740,
+          "event": "霞光拌饭",
+          "coins": 23710
+        },
+        {
+          "at": 1740,
+          "event": "taste 3",
+          "coins": 23710
+        },
+        {
+          "at": 1865,
+          "event": "长桌的另一头",
+          "coins": 65068
+        },
+        {
+          "at": 1865,
+          "event": "cook 2",
+          "coins": 65068
+        },
+        {
+          "at": 2029,
+          "event": "tool 5",
+          "coins": 37020
+        },
+        {
+          "at": 2029,
+          "event": "cook 3",
+          "coins": 37020
+        },
+        {
+          "at": 2170,
+          "event": "scene 4",
+          "coins": 7398
+        },
+        {
+          "at": 2170,
+          "event": "basket 5",
+          "coins": 4273
+        },
+        {
+          "at": 2170,
+          "event": "soil 5",
+          "coins": 2673
+        },
+        {
+          "at": 2336,
+          "event": "sheep 2",
+          "coins": 46896
+        },
+        {
+          "at": 2336,
+          "event": "helper 4",
+          "coins": 42636
+        },
+        {
+          "at": 2336,
+          "event": "drone 2",
+          "coins": 24436
+        },
+        {
+          "at": 2336,
+          "event": "sheep 3",
+          "coins": 14068
+        },
+        {
+          "at": 2336,
+          "event": "一碗星星",
+          "coins": 26568
+        },
+        {
+          "at": 2336,
+          "event": "taste 4",
+          "coins": 26568
+        },
+        {
+          "at": 2520,
+          "event": "cook 3",
+          "coins": 107220
+        },
+        {
+          "at": 2540,
+          "event": "等一盏回家的灯",
+          "coins": 136801
+        },
+        {
+          "at": 2542,
+          "event": "开席",
+          "coins": 136801
+        },
+        {
+          "at": 2719,
+          "event": "cook 4",
+          "coins": 205421
+        },
+        {
+          "at": 2911,
+          "event": "tool 6",
+          "coins": 62986
+        }
+      ]
+    },
+    {
+      "seed": 71231,
+      "style": "guided",
+      "minutes": 45.99,
+      "endingMinutes": 42.95,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 17.6,
+      "firstBuy": 50.2,
+      "trips": 29,
+      "actions": 674,
+      "batches": 674,
+      "walking": 466,
+      "waiting": 0,
+      "thinking": 77,
+      "stamps": 12,
+      "step": 10,
+      "harvests": 2128,
+      "manual": 1499,
+      "earned": 472465,
+      "powers": [
+        20,
+        9,
+        13,
+        12,
+        5
+      ],
+      "recipes": [
+        7,
+        3,
+        3,
+        4,
+        1
+      ],
+      "finesse": 208,
+      "current": 4,
+      "events": [
+        {
+          "at": 18,
+          "event": "尝一口春天",
+          "coins": 48
+        },
+        {
+          "at": 18,
+          "event": "taste 0",
+          "coins": 48
+        },
+        {
+          "at": 50,
+          "event": "tool 1",
+          "coins": 2
+        },
+        {
+          "at": 74,
+          "event": "basket 1",
+          "coins": 15
+        },
+        {
+          "at": 74,
+          "event": "给菜摊扎个花环",
+          "coins": 83
+        },
+        {
+          "at": 74,
+          "event": "cook 0",
+          "coins": 83
+        },
+        {
+          "at": 138,
+          "event": "soil 1",
+          "coins": 306
+        },
+        {
+          "at": 138,
+          "event": "cook 0",
+          "coins": 306
+        },
+        {
+          "at": 209,
+          "event": "helper 1",
+          "coins": 273
+        },
+        {
+          "at": 209,
+          "event": "cook 0",
+          "coins": 273
+        },
+        {
+          "at": 276,
+          "event": "cook 0",
+          "coins": 816
+        },
+        {
+          "at": 344,
+          "event": "tool 2",
+          "coins": 494
+        },
+        {
+          "at": 344,
+          "event": "cook 0",
+          "coins": 494
+        },
+        {
+          "at": 408,
+          "event": "cook 0",
+          "coins": 985
+        },
+        {
+          "at": 484,
+          "event": "scene 1",
+          "coins": 439
+        },
+        {
+          "at": 484,
+          "event": "soil 2",
+          "coins": 239
+        },
+        {
+          "at": 484,
+          "event": "basket 2",
+          "coins": 39
+        },
+        {
+          "at": 533,
+          "event": "水车旁的清茶",
+          "coins": 973
+        },
+        {
+          "at": 533,
+          "event": "taste 1",
+          "coins": 973
+        },
+        {
+          "at": 618,
+          "event": "再添一张茶桌",
+          "coins": 3282
+        },
+        {
+          "at": 737,
+          "event": "tool 3",
+          "coins": 866
+        },
+        {
+          "at": 737,
+          "event": "cook 1",
+          "coins": 866
+        },
+        {
+          "at": 952,
+          "event": "scene 2",
+          "coins": 944
+        },
+        {
+          "at": 1016,
+          "event": "sheep 1",
+          "coins": 1557
+        },
+        {
+          "at": 1016,
+          "event": "basket 3",
+          "coins": 1057
+        },
+        {
+          "at": 1016,
+          "event": "soil 3",
+          "coins": 657
+        },
+        {
+          "at": 1016,
+          "event": "雾里的新芽",
+          "coins": 1707
+        },
+        {
+          "at": 1016,
+          "event": "taste 2",
+          "coins": 1707
+        },
+        {
+          "at": 1016,
+          "event": "helper 2",
+          "coins": 826
+        },
+        {
+          "at": 1113,
+          "event": "装得下满山的篮子",
+          "coins": 8938
+        },
+        {
+          "at": 1113,
+          "event": "cook 1",
+          "coins": 8938
+        },
+        {
+          "at": 1399,
+          "event": "tool 4",
+          "coins": 8398
+        },
+        {
+          "at": 1399,
+          "event": "cook 2",
+          "coins": 8398
+        },
+        {
+          "at": 1510,
+          "event": "scene 3",
+          "coins": 217
+        },
+        {
+          "at": 1609,
+          "event": "drone 1",
+          "coins": 9175
+        },
+        {
+          "at": 1609,
+          "event": "basket 4",
+          "coins": 7925
+        },
+        {
+          "at": 1609,
+          "event": "soil 4",
+          "coins": 7125
+        },
+        {
+          "at": 1609,
+          "event": "helper 3",
+          "coins": 5188
+        },
+        {
+          "at": 1609,
+          "event": "霞光拌饭",
+          "coins": 8788
+        },
+        {
+          "at": 1609,
+          "event": "taste 3",
+          "coins": 8788
+        },
+        {
+          "at": 1726,
+          "event": "长桌的另一头",
+          "coins": 48056
+        },
+        {
+          "at": 1726,
+          "event": "cook 2",
+          "coins": 48056
+        },
+        {
+          "at": 1905,
+          "event": "tool 5",
+          "coins": 15273
+        },
+        {
+          "at": 1905,
+          "event": "cook 3",
+          "coins": 15273
+        },
+        {
+          "at": 2052,
+          "event": "cook 3",
+          "coins": 49389
+        },
+        {
+          "at": 2209,
+          "event": "scene 4",
+          "coins": 16295
+        },
+        {
+          "at": 2209,
+          "event": "basket 5",
+          "coins": 13170
+        },
+        {
+          "at": 2209,
+          "event": "soil 5",
+          "coins": 11570
+        },
+        {
+          "at": 2209,
+          "event": "sheep 2",
+          "coins": 7250
+        },
+        {
+          "at": 2209,
+          "event": "helper 4",
+          "coins": 2990
+        },
+        {
+          "at": 2375,
+          "event": "drone 2",
+          "coins": 45025
+        },
+        {
+          "at": 2375,
+          "event": "sheep 3",
+          "coins": 34657
+        },
+        {
+          "at": 2375,
+          "event": "一碗星星",
+          "coins": 47157
+        },
+        {
+          "at": 2375,
+          "event": "taste 4",
+          "coins": 47157
+        },
+        {
+          "at": 2553,
+          "event": "cook 3",
+          "coins": 121947
+        },
+        {
+          "at": 2575,
+          "event": "等一盏回家的灯",
+          "coins": 150695
+        },
+        {
+          "at": 2577,
+          "event": "开席",
+          "coins": 150695
+        },
+        {
+          "at": 2759,
+          "event": "tool 6",
+          "coins": 1374
+        }
+      ]
+    },
+    {
+      "seed": 91823,
+      "style": "guided",
+      "minutes": 48.51,
+      "endingMinutes": 45.32,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 17.6,
+      "firstBuy": 52,
+      "trips": 30,
+      "actions": 709,
+      "batches": 709,
+      "walking": 535,
+      "waiting": 0,
+      "thinking": 78,
+      "stamps": 12,
+      "step": 10,
+      "harvests": 2228,
+      "manual": 1549,
+      "earned": 485974,
+      "powers": [
+        20,
+        10,
+        15,
+        11,
+        5
+      ],
+      "recipes": [
+        7,
+        3,
+        4,
+        4,
+        1
+      ],
+      "finesse": 227,
+      "current": 4,
+      "events": [
+        {
+          "at": 18,
+          "event": "尝一口春天",
+          "coins": 48
+        },
+        {
+          "at": 18,
+          "event": "taste 0",
+          "coins": 48
+        },
+        {
+          "at": 52,
+          "event": "tool 1",
+          "coins": 4
+        },
+        {
+          "at": 77,
+          "event": "basket 1",
+          "coins": 25
+        },
+        {
+          "at": 77,
+          "event": "给菜摊扎个花环",
+          "coins": 93
+        },
+        {
+          "at": 77,
+          "event": "cook 0",
+          "coins": 93
+        },
+        {
+          "at": 143,
+          "event": "soil 1",
+          "coins": 304
+        },
+        {
+          "at": 143,
+          "event": "cook 0",
+          "coins": 304
+        },
+        {
+          "at": 221,
+          "event": "helper 1",
+          "coins": 413
+        },
+        {
+          "at": 221,
+          "event": "cook 0",
+          "coins": 413
+        },
+        {
+          "at": 288,
+          "event": "tool 2",
+          "coins": 12
+        },
+        {
+          "at": 288,
+          "event": "cook 0",
+          "coins": 12
+        },
+        {
+          "at": 362,
+          "event": "cook 0",
+          "coins": 595
+        },
+        {
+          "at": 425,
+          "event": "cook 0",
+          "coins": 1130
+        },
+        {
+          "at": 491,
+          "event": "scene 1",
+          "coins": 448
+        },
+        {
+          "at": 491,
+          "event": "soil 2",
+          "coins": 248
+        },
+        {
+          "at": 491,
+          "event": "basket 2",
+          "coins": 48
+        },
+        {
+          "at": 546,
+          "event": "水车旁的清茶",
+          "coins": 1007
+        },
+        {
+          "at": 546,
+          "event": "taste 1",
+          "coins": 1007
+        },
+        {
+          "at": 618,
+          "event": "再添一张茶桌",
+          "coins": 2879
+        },
+        {
+          "at": 749,
+          "event": "tool 3",
+          "coins": 426
+        },
+        {
+          "at": 749,
+          "event": "cook 1",
+          "coins": 426
+        },
+        {
+          "at": 985,
+          "event": "scene 2",
+          "coins": 205
+        },
+        {
+          "at": 1049,
+          "event": "sheep 1",
+          "coins": 667
+        },
+        {
+          "at": 1049,
+          "event": "basket 3",
+          "coins": 167
+        },
+        {
+          "at": 1049,
+          "event": "雾里的新芽",
+          "coins": 1217
+        },
+        {
+          "at": 1049,
+          "event": "taste 2",
+          "coins": 1217
+        },
+        {
+          "at": 1049,
+          "event": "soil 3",
+          "coins": 817
+        },
+        {
+          "at": 1151,
+          "event": "helper 2",
+          "coins": 5884
+        },
+        {
+          "at": 1151,
+          "event": "装得下满山的篮子",
+          "coins": 7734
+        },
+        {
+          "at": 1151,
+          "event": "cook 1",
+          "coins": 7734
+        },
+        {
+          "at": 1438,
+          "event": "tool 4",
+          "coins": 4818
+        },
+        {
+          "at": 1438,
+          "event": "cook 2",
+          "coins": 4818
+        },
+        {
+          "at": 1558,
+          "event": "cook 2",
+          "coins": 18477
+        },
+        {
+          "at": 1662,
+          "event": "scene 3",
+          "coins": 8577
+        },
+        {
+          "at": 1662,
+          "event": "drone 1",
+          "coins": 1577
+        },
+        {
+          "at": 1662,
+          "event": "basket 4",
+          "coins": 327
+        },
+        {
+          "at": 1777,
+          "event": "soil 4",
+          "coins": 20646
+        },
+        {
+          "at": 1777,
+          "event": "helper 3",
+          "coins": 18709
+        },
+        {
+          "at": 1777,
+          "event": "霞光拌饭",
+          "coins": 22309
+        },
+        {
+          "at": 1777,
+          "event": "taste 3",
+          "coins": 22309
+        },
+        {
+          "at": 1898,
+          "event": "长桌的另一头",
+          "coins": 55543
+        },
+        {
+          "at": 1898,
+          "event": "cook 2",
+          "coins": 55543
+        },
+        {
+          "at": 2070,
+          "event": "tool 5",
+          "coins": 24100
+        },
+        {
+          "at": 2070,
+          "event": "cook 3",
+          "coins": 24100
+        },
+        {
+          "at": 2204,
+          "event": "cook 3",
+          "coins": 58599
+        },
+        {
+          "at": 2340,
+          "event": "scene 4",
+          "coins": 24258
+        },
+        {
+          "at": 2340,
+          "event": "basket 5",
+          "coins": 21133
+        },
+        {
+          "at": 2340,
+          "event": "soil 5",
+          "coins": 19533
+        },
+        {
+          "at": 2340,
+          "event": "sheep 2",
+          "coins": 15213
+        },
+        {
+          "at": 2340,
+          "event": "helper 4",
+          "coins": 10953
+        },
+        {
+          "at": 2459,
+          "event": "drone 2",
+          "coins": 34992
+        },
+        {
+          "at": 2459,
+          "event": "sheep 3",
+          "coins": 24624
+        },
+        {
+          "at": 2459,
+          "event": "一碗星星",
+          "coins": 37124
+        },
+        {
+          "at": 2459,
+          "event": "taste 4",
+          "coins": 37124
+        },
+        {
+          "at": 2653,
+          "event": "cook 3",
+          "coins": 113117
+        },
+        {
+          "at": 2717,
+          "event": "等一盏回家的灯",
+          "coins": 164240
+        },
+        {
+          "at": 2719,
+          "event": "开席",
+          "coins": 164240
+        },
+        {
+          "at": 2911,
+          "event": "tool 6",
+          "coins": 14883
+        }
+      ]
+    },
+    {
+      "seed": 19731,
+      "style": "casual",
+      "minutes": 62.67,
+      "endingMinutes": 59.17,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 28.6,
+      "firstBuy": 86,
+      "trips": 30,
+      "actions": 607,
+      "batches": 607,
+      "walking": 449,
+      "waiting": 0,
+      "thinking": 1227,
+      "stamps": 11,
+      "step": 10,
+      "harvests": 2239,
+      "manual": 1428,
+      "earned": 480659,
+      "powers": [
+        19,
+        13,
+        15,
+        10,
+        4
+      ],
+      "recipes": [
+        6,
+        4,
+        4,
+        4,
+        1
+      ],
+      "finesse": 0,
+      "current": 4,
+      "events": [
+        {
+          "at": 29,
+          "event": "尝一口春天",
+          "coins": 52
+        },
+        {
+          "at": 29,
+          "event": "taste 0",
+          "coins": 52
+        },
+        {
+          "at": 86,
+          "event": "tool 1",
+          "coins": 2
+        },
+        {
+          "at": 119,
+          "event": "basket 1",
+          "coins": 14
+        },
+        {
+          "at": 119,
+          "event": "给菜摊扎个花环",
+          "coins": 82
+        },
+        {
+          "at": 239,
+          "event": "soil 1",
+          "coins": 256
+        },
+        {
+          "at": 239,
+          "event": "cook 0",
+          "coins": 256
+        },
+        {
+          "at": 367,
+          "event": "helper 1",
+          "coins": 322
+        },
+        {
+          "at": 367,
+          "event": "cook 0",
+          "coins": 322
+        },
+        {
+          "at": 480,
+          "event": "tool 2",
+          "coins": 101
+        },
+        {
+          "at": 480,
+          "event": "cook 0",
+          "coins": 101
+        },
+        {
+          "at": 581,
+          "event": "cook 0",
+          "coins": 612
+        },
+        {
+          "at": 680,
+          "event": "cook 0",
+          "coins": 1165
+        },
+        {
+          "at": 782,
+          "event": "scene 1",
+          "coins": 253
+        },
+        {
+          "at": 782,
+          "event": "soil 2",
+          "coins": 53
+        },
+        {
+          "at": 839,
+          "event": "basket 2",
+          "coins": 521
+        },
+        {
+          "at": 839,
+          "event": "水车旁的清茶",
+          "coins": 781
+        },
+        {
+          "at": 839,
+          "event": "taste 1",
+          "coins": 781
+        },
+        {
+          "at": 967,
+          "event": "再添一张茶桌",
+          "coins": 3003
+        },
+        {
+          "at": 1171,
+          "event": "tool 3",
+          "coins": 514
+        },
+        {
+          "at": 1171,
+          "event": "cook 1",
+          "coins": 514
+        },
+        {
+          "at": 1377,
+          "event": "cook 1",
+          "coins": 4099
+        },
+        {
+          "at": 1490,
+          "event": "scene 2",
+          "coins": 145
+        },
+        {
+          "at": 1571,
+          "event": "sheep 1",
+          "coins": 716
+        },
+        {
+          "at": 1571,
+          "event": "basket 3",
+          "coins": 216
+        },
+        {
+          "at": 1571,
+          "event": "雾里的新芽",
+          "coins": 1266
+        },
+        {
+          "at": 1571,
+          "event": "taste 2",
+          "coins": 1266
+        },
+        {
+          "at": 1571,
+          "event": "soil 3",
+          "coins": 866
+        },
+        {
+          "at": 1705,
+          "event": "helper 2",
+          "coins": 7099
+        },
+        {
+          "at": 1705,
+          "event": "装得下满山的篮子",
+          "coins": 8949
+        },
+        {
+          "at": 1705,
+          "event": "cook 1",
+          "coins": 8949
+        },
+        {
+          "at": 2032,
+          "event": "tool 4",
+          "coins": 10406
+        },
+        {
+          "at": 2032,
+          "event": "cook 2",
+          "coins": 10406
+        },
+        {
+          "at": 2171,
+          "event": "cook 2",
+          "coins": 21114
+        },
+        {
+          "at": 2340,
+          "event": "scene 3",
+          "coins": 10744
+        },
+        {
+          "at": 2340,
+          "event": "drone 1",
+          "coins": 3744
+        },
+        {
+          "at": 2340,
+          "event": "basket 4",
+          "coins": 2494
+        },
+        {
+          "at": 2340,
+          "event": "soil 4",
+          "coins": 1694
+        },
+        {
+          "at": 2474,
+          "event": "helper 3",
+          "coins": 18498
+        },
+        {
+          "at": 2474,
+          "event": "霞光拌饭",
+          "coins": 22098
+        },
+        {
+          "at": 2474,
+          "event": "taste 3",
+          "coins": 22098
+        },
+        {
+          "at": 2616,
+          "event": "长桌的另一头",
+          "coins": 57553
+        },
+        {
+          "at": 2616,
+          "event": "cook 2",
+          "coins": 57553
+        },
+        {
+          "at": 2799,
+          "event": "tool 5",
+          "coins": 30031
+        },
+        {
+          "at": 2799,
+          "event": "cook 3",
+          "coins": 30031
+        },
+        {
+          "at": 2977,
+          "event": "cook 3",
+          "coins": 63562
+        },
+        {
+          "at": 3147,
+          "event": "scene 4",
+          "coins": 27481
+        },
+        {
+          "at": 3147,
+          "event": "basket 5",
+          "coins": 24356
+        },
+        {
+          "at": 3147,
+          "event": "soil 5",
+          "coins": 22756
+        },
+        {
+          "at": 3147,
+          "event": "sheep 2",
+          "coins": 18436
+        },
+        {
+          "at": 3147,
+          "event": "helper 4",
+          "coins": 14176
+        },
+        {
+          "at": 3351,
+          "event": "drone 2",
+          "coins": 58880
+        },
+        {
+          "at": 3351,
+          "event": "sheep 3",
+          "coins": 48512
+        },
+        {
+          "at": 3351,
+          "event": "一碗星星",
+          "coins": 61012
+        },
+        {
+          "at": 3351,
+          "event": "taste 4",
+          "coins": 61012
+        },
+        {
+          "at": 3538,
+          "event": "cook 3",
+          "coins": 134007
+        },
+        {
+          "at": 3548,
+          "event": "等一盏回家的灯",
+          "coins": 158346
+        },
+        {
+          "at": 3550,
+          "event": "开席",
+          "coins": 158346
+        },
+        {
+          "at": 3760,
+          "event": "tool 6",
+          "coins": 9568
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "style": "casual",
+      "minutes": 64.77,
+      "endingMinutes": 61.28,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 28.4,
+      "firstBuy": 82.8,
+      "trips": 31,
+      "actions": 642,
+      "batches": 642,
+      "walking": 463,
+      "waiting": 0,
+      "thinking": 1291,
+      "stamps": 12,
+      "step": 10,
+      "harvests": 2250,
+      "manual": 1409,
+      "earned": 480752,
+      "powers": [
+        20,
+        12,
+        14,
+        10,
+        4
+      ],
+      "recipes": [
+        6,
+        4,
+        4,
+        4,
+        1
+      ],
+      "finesse": 0,
+      "current": 4,
+      "events": [
+        {
+          "at": 28,
+          "event": "尝一口春天",
+          "coins": 52
+        },
+        {
+          "at": 28,
+          "event": "taste 0",
+          "coins": 52
+        },
+        {
+          "at": 83,
+          "event": "tool 1",
+          "coins": 0
+        },
+        {
+          "at": 117,
+          "event": "basket 1",
+          "coins": 11
+        },
+        {
+          "at": 117,
+          "event": "给菜摊扎个花环",
+          "coins": 79
+        },
+        {
+          "at": 248,
+          "event": "soil 1",
+          "coins": 352
+        },
+        {
+          "at": 248,
+          "event": "cook 0",
+          "coins": 352
+        },
+        {
+          "at": 371,
+          "event": "helper 1",
+          "coins": 357
+        },
+        {
+          "at": 371,
+          "event": "cook 0",
+          "coins": 357
+        },
+        {
+          "at": 475,
+          "event": "tool 2",
+          "coins": 77
+        },
+        {
+          "at": 475,
+          "event": "cook 0",
+          "coins": 77
+        },
+        {
+          "at": 585,
+          "event": "cook 0",
+          "coins": 733
+        },
+        {
+          "at": 679,
+          "event": "cook 0",
+          "coins": 1030
+        },
+        {
+          "at": 791,
+          "event": "scene 1",
+          "coins": 499
+        },
+        {
+          "at": 791,
+          "event": "soil 2",
+          "coins": 299
+        },
+        {
+          "at": 791,
+          "event": "basket 2",
+          "coins": 99
+        },
+        {
+          "at": 860,
+          "event": "水车旁的清茶",
+          "coins": 1161
+        },
+        {
+          "at": 860,
+          "event": "taste 1",
+          "coins": 1161
+        },
+        {
+          "at": 1012,
+          "event": "再添一张茶桌",
+          "coins": 3028
+        },
+        {
+          "at": 1216,
+          "event": "tool 3",
+          "coins": 90
+        },
+        {
+          "at": 1216,
+          "event": "cook 1",
+          "coins": 90
+        },
+        {
+          "at": 1427,
+          "event": "cook 1",
+          "coins": 4438
+        },
+        {
+          "at": 1541,
+          "event": "scene 2",
+          "coins": 646
+        },
+        {
+          "at": 1627,
+          "event": "sheep 1",
+          "coins": 889
+        },
+        {
+          "at": 1627,
+          "event": "basket 3",
+          "coins": 389
+        },
+        {
+          "at": 1627,
+          "event": "雾里的新芽",
+          "coins": 1439
+        },
+        {
+          "at": 1627,
+          "event": "taste 2",
+          "coins": 1439
+        },
+        {
+          "at": 1627,
+          "event": "soil 3",
+          "coins": 1039
+        },
+        {
+          "at": 1627,
+          "event": "helper 2",
+          "coins": 158
+        },
+        {
+          "at": 1748,
+          "event": "装得下满山的篮子",
+          "coins": 7929
+        },
+        {
+          "at": 1748,
+          "event": "cook 1",
+          "coins": 7929
+        },
+        {
+          "at": 2080,
+          "event": "tool 4",
+          "coins": 5823
+        },
+        {
+          "at": 2080,
+          "event": "cook 2",
+          "coins": 5823
+        },
+        {
+          "at": 2221,
+          "event": "cook 2",
+          "coins": 16028
+        },
+        {
+          "at": 2384,
+          "event": "scene 3",
+          "coins": 4998
+        },
+        {
+          "at": 2535,
+          "event": "drone 1",
+          "coins": 17285
+        },
+        {
+          "at": 2535,
+          "event": "basket 4",
+          "coins": 16035
+        },
+        {
+          "at": 2535,
+          "event": "soil 4",
+          "coins": 15235
+        },
+        {
+          "at": 2535,
+          "event": "helper 3",
+          "coins": 13298
+        },
+        {
+          "at": 2535,
+          "event": "霞光拌饭",
+          "coins": 16898
+        },
+        {
+          "at": 2535,
+          "event": "taste 3",
+          "coins": 16898
+        },
+        {
+          "at": 2683,
+          "event": "cook 2",
+          "coins": 51402
+        },
+        {
+          "at": 2694,
+          "event": "长桌的另一头",
+          "coins": 61350
+        },
+        {
+          "at": 2896,
+          "event": "tool 5",
+          "coins": 27147
+        },
+        {
+          "at": 2896,
+          "event": "cook 3",
+          "coins": 27147
+        },
+        {
+          "at": 3087,
+          "event": "cook 3",
+          "coins": 62238
+        },
+        {
+          "at": 3272,
+          "event": "scene 4",
+          "coins": 27433
+        },
+        {
+          "at": 3272,
+          "event": "basket 5",
+          "coins": 24308
+        },
+        {
+          "at": 3272,
+          "event": "soil 5",
+          "coins": 22708
+        },
+        {
+          "at": 3272,
+          "event": "sheep 2",
+          "coins": 18388
+        },
+        {
+          "at": 3272,
+          "event": "helper 4",
+          "coins": 14128
+        },
+        {
+          "at": 3432,
+          "event": "drone 2",
+          "coins": 42802
+        },
+        {
+          "at": 3432,
+          "event": "sheep 3",
+          "coins": 32434
+        },
+        {
+          "at": 3432,
+          "event": "一碗星星",
+          "coins": 44934
+        },
+        {
+          "at": 3432,
+          "event": "taste 4",
+          "coins": 44934
+        },
+        {
+          "at": 3640,
+          "event": "cook 3",
+          "coins": 127029
+        },
+        {
+          "at": 3675,
+          "event": "等一盏回家的灯",
+          "coins": 162511
+        },
+        {
+          "at": 3677,
+          "event": "开席",
+          "coins": 162511
+        },
+        {
+          "at": 3886,
+          "event": "tool 6",
+          "coins": 9661
+        }
+      ]
+    },
+    {
+      "seed": 104729,
+      "style": "casual",
+      "minutes": 63.46,
+      "endingMinutes": 60.12,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 29.2,
+      "firstBuy": 88.4,
+      "trips": 29,
+      "actions": 615,
+      "batches": 615,
+      "walking": 444,
+      "waiting": 0,
+      "thinking": 1241,
+      "stamps": 11,
+      "step": 10,
+      "harvests": 2218,
+      "manual": 1383,
+      "earned": 494969,
+      "powers": [
+        16,
+        13,
+        14,
+        10,
+        4
+      ],
+      "recipes": [
+        5,
+        4,
+        4,
+        4,
+        1
+      ],
+      "finesse": 0,
+      "current": 4,
+      "events": [
+        {
+          "at": 29,
+          "event": "尝一口春天",
+          "coins": 48
+        },
+        {
+          "at": 29,
+          "event": "taste 0",
+          "coins": 48
+        },
+        {
+          "at": 88,
+          "event": "tool 1",
+          "coins": 7
+        },
+        {
+          "at": 123,
+          "event": "basket 1",
+          "coins": 33
+        },
+        {
+          "at": 123,
+          "event": "给菜摊扎个花环",
+          "coins": 101
+        },
+        {
+          "at": 123,
+          "event": "soil 1",
+          "coins": 1
+        },
+        {
+          "at": 242,
+          "event": "cook 0",
+          "coins": 318
+        },
+        {
+          "at": 367,
+          "event": "helper 1",
+          "coins": 425
+        },
+        {
+          "at": 367,
+          "event": "cook 0",
+          "coins": 425
+        },
+        {
+          "at": 475,
+          "event": "tool 2",
+          "coins": 95
+        },
+        {
+          "at": 475,
+          "event": "cook 0",
+          "coins": 95
+        },
+        {
+          "at": 586,
+          "event": "cook 0",
+          "coins": 683
+        },
+        {
+          "at": 681,
+          "event": "scene 1",
+          "coins": 14
+        },
+        {
+          "at": 736,
+          "event": "soil 2",
+          "coins": 356
+        },
+        {
+          "at": 736,
+          "event": "basket 2",
+          "coins": 156
+        },
+        {
+          "at": 736,
+          "event": "水车旁的清茶",
+          "coins": 416
+        },
+        {
+          "at": 736,
+          "event": "taste 1",
+          "coins": 416
+        },
+        {
+          "at": 862,
+          "event": "再添一张茶桌",
+          "coins": 2439
+        },
+        {
+          "at": 1071,
+          "event": "cook 1",
+          "coins": 4390
+        },
+        {
+          "at": 1271,
+          "event": "tool 3",
+          "coins": 1880
+        },
+        {
+          "at": 1271,
+          "event": "cook 1",
+          "coins": 1880
+        },
+        {
+          "at": 1471,
+          "event": "scene 2",
+          "coins": 365
+        },
+        {
+          "at": 1559,
+          "event": "sheep 1",
+          "coins": 964
+        },
+        {
+          "at": 1559,
+          "event": "basket 3",
+          "coins": 464
+        },
+        {
+          "at": 1559,
+          "event": "soil 3",
+          "coins": 64
+        },
+        {
+          "at": 1559,
+          "event": "雾里的新芽",
+          "coins": 1114
+        },
+        {
+          "at": 1559,
+          "event": "taste 2",
+          "coins": 1114
+        },
+        {
+          "at": 1559,
+          "event": "helper 2",
+          "coins": 233
+        },
+        {
+          "at": 1683,
+          "event": "装得下满山的篮子",
+          "coins": 8535
+        },
+        {
+          "at": 1683,
+          "event": "cook 1",
+          "coins": 8535
+        },
+        {
+          "at": 2018,
+          "event": "tool 4",
+          "coins": 6136
+        },
+        {
+          "at": 2018,
+          "event": "cook 2",
+          "coins": 6136
+        },
+        {
+          "at": 2157,
+          "event": "cook 2",
+          "coins": 19776
+        },
+        {
+          "at": 2338,
+          "event": "scene 3",
+          "coins": 11056
+        },
+        {
+          "at": 2338,
+          "event": "drone 1",
+          "coins": 4056
+        },
+        {
+          "at": 2338,
+          "event": "basket 4",
+          "coins": 2806
+        },
+        {
+          "at": 2338,
+          "event": "soil 4",
+          "coins": 2006
+        },
+        {
+          "at": 2338,
+          "event": "helper 3",
+          "coins": 69
+        },
+        {
+          "at": 2452,
+          "event": "霞光拌饭",
+          "coins": 20755
+        },
+        {
+          "at": 2452,
+          "event": "taste 3",
+          "coins": 20755
+        },
+        {
+          "at": 2598,
+          "event": "长桌的另一头",
+          "coins": 61432
+        },
+        {
+          "at": 2598,
+          "event": "cook 2",
+          "coins": 61432
+        },
+        {
+          "at": 2792,
+          "event": "tool 5",
+          "coins": 32398
+        },
+        {
+          "at": 2792,
+          "event": "cook 3",
+          "coins": 32398
+        },
+        {
+          "at": 2961,
+          "event": "cook 3",
+          "coins": 66324
+        },
+        {
+          "at": 3165,
+          "event": "scene 4",
+          "coins": 30249
+        },
+        {
+          "at": 3165,
+          "event": "basket 5",
+          "coins": 27124
+        },
+        {
+          "at": 3165,
+          "event": "soil 5",
+          "coins": 25524
+        },
+        {
+          "at": 3165,
+          "event": "sheep 2",
+          "coins": 21204
+        },
+        {
+          "at": 3165,
+          "event": "helper 4",
+          "coins": 16944
+        },
+        {
+          "at": 3353,
+          "event": "drone 2",
+          "coins": 64591
+        },
+        {
+          "at": 3353,
+          "event": "sheep 3",
+          "coins": 54223
+        },
+        {
+          "at": 3353,
+          "event": "一碗星星",
+          "coins": 66723
+        },
+        {
+          "at": 3353,
+          "event": "taste 4",
+          "coins": 66723
+        },
+        {
+          "at": 3550,
+          "event": "cook 3",
+          "coins": 137393
+        },
+        {
+          "at": 3605,
+          "event": "等一盏回家的灯",
+          "coins": 178393
+        },
+        {
+          "at": 3607,
+          "event": "开席",
+          "coins": 178393
+        },
+        {
+          "at": 3808,
+          "event": "tool 6",
+          "coins": 23878
+        }
+      ]
+    },
+    {
+      "seed": 71231,
+      "style": "casual",
+      "minutes": 64.32,
+      "endingMinutes": 60.78,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 28.4,
+      "firstBuy": 91.2,
+      "trips": 30,
+      "actions": 622,
+      "batches": 622,
+      "walking": 466,
+      "waiting": 0,
+      "thinking": 1254,
+      "stamps": 11,
+      "step": 10,
+      "harvests": 2307,
+      "manual": 1453,
+      "earned": 499514,
+      "powers": [
+        19,
+        14,
+        15,
+        10,
+        4
+      ],
+      "recipes": [
+        6,
+        4,
+        4,
+        4,
+        1
+      ],
+      "finesse": 0,
+      "current": 4,
+      "events": [
+        {
+          "at": 28,
+          "event": "尝一口春天",
+          "coins": 48
+        },
+        {
+          "at": 28,
+          "event": "taste 0",
+          "coins": 48
+        },
+        {
+          "at": 91,
+          "event": "tool 1",
+          "coins": 0
+        },
+        {
+          "at": 126,
+          "event": "给菜摊扎个花环",
+          "coins": 143
+        },
+        {
+          "at": 126,
+          "event": "basket 1",
+          "coins": 63
+        },
+        {
+          "at": 246,
+          "event": "soil 1",
+          "coins": 246
+        },
+        {
+          "at": 246,
+          "event": "cook 0",
+          "coins": 246
+        },
+        {
+          "at": 368,
+          "event": "helper 1",
+          "coins": 343
+        },
+        {
+          "at": 368,
+          "event": "cook 0",
+          "coins": 343
+        },
+        {
+          "at": 473,
+          "event": "cook 0",
+          "coins": 776
+        },
+        {
+          "at": 573,
+          "event": "tool 2",
+          "coins": 491
+        },
+        {
+          "at": 573,
+          "event": "cook 0",
+          "coins": 491
+        },
+        {
+          "at": 683,
+          "event": "cook 0",
+          "coins": 1010
+        },
+        {
+          "at": 789,
+          "event": "scene 1",
+          "coins": 445
+        },
+        {
+          "at": 789,
+          "event": "soil 2",
+          "coins": 245
+        },
+        {
+          "at": 789,
+          "event": "basket 2",
+          "coins": 45
+        },
+        {
+          "at": 854,
+          "event": "水车旁的清茶",
+          "coins": 1046
+        },
+        {
+          "at": 854,
+          "event": "taste 1",
+          "coins": 1046
+        },
+        {
+          "at": 989,
+          "event": "再添一张茶桌",
+          "coins": 3344
+        },
+        {
+          "at": 1188,
+          "event": "tool 3",
+          "coins": 950
+        },
+        {
+          "at": 1188,
+          "event": "cook 1",
+          "coins": 950
+        },
+        {
+          "at": 1417,
+          "event": "cook 1",
+          "coins": 5198
+        },
+        {
+          "at": 1532,
+          "event": "scene 2",
+          "coins": 1029
+        },
+        {
+          "at": 1625,
+          "event": "sheep 1",
+          "coins": 2065
+        },
+        {
+          "at": 1625,
+          "event": "basket 3",
+          "coins": 1565
+        },
+        {
+          "at": 1625,
+          "event": "soil 3",
+          "coins": 1165
+        },
+        {
+          "at": 1625,
+          "event": "helper 2",
+          "coins": 284
+        },
+        {
+          "at": 1625,
+          "event": "雾里的新芽",
+          "coins": 1334
+        },
+        {
+          "at": 1625,
+          "event": "taste 2",
+          "coins": 1334
+        },
+        {
+          "at": 1743,
+          "event": "装得下满山的篮子",
+          "coins": 9613
+        },
+        {
+          "at": 1743,
+          "event": "cook 1",
+          "coins": 9613
+        },
+        {
+          "at": 2094,
+          "event": "tool 4",
+          "coins": 9812
+        },
+        {
+          "at": 2094,
+          "event": "cook 2",
+          "coins": 9812
+        },
+        {
+          "at": 2234,
+          "event": "cook 2",
+          "coins": 21100
+        },
+        {
+          "at": 2380,
+          "event": "scene 3",
+          "coins": 14516
+        },
+        {
+          "at": 2380,
+          "event": "drone 1",
+          "coins": 7516
+        },
+        {
+          "at": 2380,
+          "event": "basket 4",
+          "coins": 6266
+        },
+        {
+          "at": 2380,
+          "event": "soil 4",
+          "coins": 5466
+        },
+        {
+          "at": 2380,
+          "event": "helper 3",
+          "coins": 3529
+        },
+        {
+          "at": 2496,
+          "event": "霞光拌饭",
+          "coins": 27629
+        },
+        {
+          "at": 2496,
+          "event": "taste 3",
+          "coins": 27629
+        },
+        {
+          "at": 2660,
+          "event": "长桌的另一头",
+          "coins": 67951
+        },
+        {
+          "at": 2660,
+          "event": "cook 2",
+          "coins": 67951
+        },
+        {
+          "at": 2838,
+          "event": "tool 5",
+          "coins": 37240
+        },
+        {
+          "at": 2838,
+          "event": "cook 3",
+          "coins": 37240
+        },
+        {
+          "at": 3033,
+          "event": "cook 3",
+          "coins": 67490
+        },
+        {
+          "at": 3211,
+          "event": "scene 4",
+          "coins": 27949
+        },
+        {
+          "at": 3211,
+          "event": "basket 5",
+          "coins": 24824
+        },
+        {
+          "at": 3211,
+          "event": "soil 5",
+          "coins": 23224
+        },
+        {
+          "at": 3211,
+          "event": "sheep 2",
+          "coins": 18904
+        },
+        {
+          "at": 3211,
+          "event": "helper 4",
+          "coins": 14644
+        },
+        {
+          "at": 3395,
+          "event": "drone 2",
+          "coins": 50330
+        },
+        {
+          "at": 3395,
+          "event": "sheep 3",
+          "coins": 39962
+        },
+        {
+          "at": 3395,
+          "event": "一碗星星",
+          "coins": 52462
+        },
+        {
+          "at": 3395,
+          "event": "taste 4",
+          "coins": 52462
+        },
+        {
+          "at": 3587,
+          "event": "cook 3",
+          "coins": 126205
+        },
+        {
+          "at": 3645,
+          "event": "等一盏回家的灯",
+          "coins": 169912
+        },
+        {
+          "at": 3646,
+          "event": "开席",
+          "coins": 169912
+        },
+        {
+          "at": 3859,
+          "event": "tool 6",
+          "coins": 28423
+        }
+      ]
+    },
+    {
+      "seed": 91823,
+      "style": "casual",
+      "minutes": 66.13,
+      "endingMinutes": 59.18,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 28.4,
+      "firstBuy": 87.2,
+      "trips": 31,
+      "actions": 650,
+      "batches": 650,
+      "walking": 466,
+      "waiting": 0,
+      "thinking": 1306,
+      "stamps": 11,
+      "step": 10,
+      "harvests": 2399,
+      "manual": 1454,
+      "earned": 547373,
+      "powers": [
+        20,
+        12,
+        14,
+        9,
+        5
+      ],
+      "recipes": [
+        6,
+        3,
+        5,
+        4,
+        2
+      ],
+      "finesse": 0,
+      "current": 4,
+      "events": [
+        {
+          "at": 28,
+          "event": "尝一口春天",
+          "coins": 48
+        },
+        {
+          "at": 28,
+          "event": "taste 0",
+          "coins": 48
+        },
+        {
+          "at": 87,
+          "event": "tool 1",
+          "coins": 2
+        },
+        {
+          "at": 118,
+          "event": "basket 1",
+          "coins": 1
+        },
+        {
+          "at": 118,
+          "event": "给菜摊扎个花环",
+          "coins": 69
+        },
+        {
+          "at": 245,
+          "event": "soil 1",
+          "coins": 320
+        },
+        {
+          "at": 245,
+          "event": "cook 0",
+          "coins": 320
+        },
+        {
+          "at": 357,
+          "event": "helper 1",
+          "coins": 388
+        },
+        {
+          "at": 357,
+          "event": "cook 0",
+          "coins": 388
+        },
+        {
+          "at": 458,
+          "event": "tool 2",
+          "coins": 27
+        },
+        {
+          "at": 458,
+          "event": "cook 0",
+          "coins": 27
+        },
+        {
+          "at": 558,
+          "event": "cook 0",
+          "coins": 484
+        },
+        {
+          "at": 663,
+          "event": "cook 0",
+          "coins": 1047
+        },
+        {
+          "at": 773,
+          "event": "scene 1",
+          "coins": 402
+        },
+        {
+          "at": 773,
+          "event": "soil 2",
+          "coins": 202
+        },
+        {
+          "at": 773,
+          "event": "basket 2",
+          "coins": 2
+        },
+        {
+          "at": 845,
+          "event": "水车旁的清茶",
+          "coins": 1000
+        },
+        {
+          "at": 845,
+          "event": "taste 1",
+          "coins": 1000
+        },
+        {
+          "at": 964,
+          "event": "再添一张茶桌",
+          "coins": 3098
+        },
+        {
+          "at": 1166,
+          "event": "tool 3",
+          "coins": 564
+        },
+        {
+          "at": 1166,
+          "event": "cook 1",
+          "coins": 564
+        },
+        {
+          "at": 1367,
+          "event": "cook 1",
+          "coins": 4805
+        },
+        {
+          "at": 1463,
+          "event": "scene 2",
+          "coins": 755
+        },
+        {
+          "at": 1568,
+          "event": "sheep 1",
+          "coins": 2070
+        },
+        {
+          "at": 1568,
+          "event": "basket 3",
+          "coins": 1570
+        },
+        {
+          "at": 1568,
+          "event": "soil 3",
+          "coins": 1170
+        },
+        {
+          "at": 1568,
+          "event": "helper 2",
+          "coins": 289
+        },
+        {
+          "at": 1568,
+          "event": "雾里的新芽",
+          "coins": 1339
+        },
+        {
+          "at": 1568,
+          "event": "taste 2",
+          "coins": 1339
+        },
+        {
+          "at": 1664,
+          "event": "装得下满山的篮子",
+          "coins": 8509
+        },
+        {
+          "at": 1843,
+          "event": "cook 2",
+          "coins": 16139
+        },
+        {
+          "at": 2011,
+          "event": "tool 4",
+          "coins": 6681
+        },
+        {
+          "at": 2011,
+          "event": "cook 2",
+          "coins": 6681
+        },
+        {
+          "at": 2140,
+          "event": "cook 2",
+          "coins": 18230
+        },
+        {
+          "at": 2303,
+          "event": "scene 3",
+          "coins": 9139
+        },
+        {
+          "at": 2303,
+          "event": "drone 1",
+          "coins": 2139
+        },
+        {
+          "at": 2303,
+          "event": "basket 4",
+          "coins": 889
+        },
+        {
+          "at": 2303,
+          "event": "soil 4",
+          "coins": 89
+        },
+        {
+          "at": 2407,
+          "event": "helper 3",
+          "coins": 12484
+        },
+        {
+          "at": 2407,
+          "event": "霞光拌饭",
+          "coins": 16084
+        },
+        {
+          "at": 2407,
+          "event": "taste 3",
+          "coins": 16084
+        },
+        {
+          "at": 2552,
+          "event": "长桌的另一头",
+          "coins": 56215
+        },
+        {
+          "at": 2552,
+          "event": "cook 2",
+          "coins": 56215
+        },
+        {
+          "at": 2763,
+          "event": "tool 5",
+          "coins": 23876
+        },
+        {
+          "at": 2763,
+          "event": "cook 3",
+          "coins": 23876
+        },
+        {
+          "at": 2943,
+          "event": "cook 3",
+          "coins": 60779
+        },
+        {
+          "at": 3139,
+          "event": "scene 4",
+          "coins": 20807
+        },
+        {
+          "at": 3139,
+          "event": "basket 5",
+          "coins": 17682
+        },
+        {
+          "at": 3139,
+          "event": "soil 5",
+          "coins": 16082
+        },
+        {
+          "at": 3139,
+          "event": "sheep 2",
+          "coins": 11762
+        },
+        {
+          "at": 3139,
+          "event": "helper 4",
+          "coins": 7502
+        },
+        {
+          "at": 3304,
+          "event": "drone 2",
+          "coins": 35433
+        },
+        {
+          "at": 3304,
+          "event": "sheep 3",
+          "coins": 25065
+        },
+        {
+          "at": 3304,
+          "event": "一碗星星",
+          "coins": 37565
+        },
+        {
+          "at": 3304,
+          "event": "taste 4",
+          "coins": 37565
+        },
+        {
+          "at": 3507,
+          "event": "cook 3",
+          "coins": 108570
+        },
+        {
+          "at": 3549,
+          "event": "等一盏回家的灯",
+          "coins": 144789
+        },
+        {
+          "at": 3551,
+          "event": "开席",
+          "coins": 144789
+        },
+        {
+          "at": 3756,
+          "event": "cook 4",
+          "coins": 218545
+        },
+        {
+          "at": 3968,
+          "event": "tool 6",
+          "coins": 76282
+        }
+      ]
+    },
+    {
+      "seed": 19731,
+      "style": "basic",
+      "minutes": 66.91,
+      "endingMinutes": 60.22,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 20,
+      "firstBuy": 62.4,
+      "trips": 34,
+      "actions": 816,
+      "batches": 816,
+      "walking": 607,
+      "waiting": 0,
+      "thinking": 394,
+      "stamps": 9,
+      "step": 10,
+      "harvests": 2617,
+      "manual": 1701,
+      "earned": 536264,
+      "powers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "recipes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finesse": 0,
+      "current": 4,
+      "events": [
+        {
+          "at": 20,
+          "event": "尝一口春天",
+          "coins": 56
+        },
+        {
+          "at": 62,
+          "event": "tool 1",
+          "coins": 2
+        },
+        {
+          "at": 102,
+          "event": "basket 1",
+          "coins": 40
+        },
+        {
+          "at": 138,
+          "event": "soil 1",
+          "coins": 54
+        },
+        {
+          "at": 138,
+          "event": "给菜摊扎个花环",
+          "coins": 122
+        },
+        {
+          "at": 230,
+          "event": "helper 1",
+          "coins": 2
+        },
+        {
+          "at": 397,
+          "event": "tool 2",
+          "coins": 52
+        },
+        {
+          "at": 657,
+          "event": "scene 1",
+          "coins": 551
+        },
+        {
+          "at": 657,
+          "event": "soil 2",
+          "coins": 351
+        },
+        {
+          "at": 657,
+          "event": "basket 2",
+          "coins": 151
+        },
+        {
+          "at": 803,
+          "event": "水车旁的清茶",
+          "coins": 2012
+        },
+        {
+          "at": 915,
+          "event": "再添一张茶桌",
+          "coins": 3856
+        },
+        {
+          "at": 1089,
+          "event": "tool 3",
+          "coins": 1546
+        },
+        {
+          "at": 1400,
+          "event": "scene 2",
+          "coins": 2288
+        },
+        {
+          "at": 1400,
+          "event": "sheep 1",
+          "coins": 488
+        },
+        {
+          "at": 1525,
+          "event": "basket 3",
+          "coins": 3780
+        },
+        {
+          "at": 1525,
+          "event": "soil 3",
+          "coins": 3380
+        },
+        {
+          "at": 1525,
+          "event": "helper 2",
+          "coins": 2499
+        },
+        {
+          "at": 1537,
+          "event": "雾里的新芽",
+          "coins": 4029
+        },
+        {
+          "at": 1644,
+          "event": "装得下满山的篮子",
+          "coins": 10615
+        },
+        {
+          "at": 1933,
+          "event": "tool 4",
+          "coins": 5757
+        },
+        {
+          "at": 2212,
+          "event": "scene 3",
+          "coins": 11194
+        },
+        {
+          "at": 2212,
+          "event": "drone 1",
+          "coins": 4194
+        },
+        {
+          "at": 2212,
+          "event": "basket 4",
+          "coins": 2944
+        },
+        {
+          "at": 2212,
+          "event": "soil 4",
+          "coins": 2144
+        },
+        {
+          "at": 2212,
+          "event": "helper 3",
+          "coins": 207
+        },
+        {
+          "at": 2328,
+          "event": "霞光拌饭",
+          "coins": 21752
+        },
+        {
+          "at": 2604,
+          "event": "长桌的另一头",
+          "coins": 69960
+        },
+        {
+          "at": 2786,
+          "event": "tool 5",
+          "coins": 29889
+        },
+        {
+          "at": 3127,
+          "event": "scene 4",
+          "coins": 13265
+        },
+        {
+          "at": 3127,
+          "event": "basket 5",
+          "coins": 10140
+        },
+        {
+          "at": 3127,
+          "event": "soil 5",
+          "coins": 8540
+        },
+        {
+          "at": 3127,
+          "event": "sheep 2",
+          "coins": 4220
+        },
+        {
+          "at": 3385,
+          "event": "helper 4",
+          "coins": 59892
+        },
+        {
+          "at": 3385,
+          "event": "drone 2",
+          "coins": 41692
+        },
+        {
+          "at": 3385,
+          "event": "sheep 3",
+          "coins": 31324
+        },
+        {
+          "at": 3385,
+          "event": "一碗星星",
+          "coins": 43824
+        },
+        {
+          "at": 3611,
+          "event": "等一盏回家的灯",
+          "coins": 143324
+        },
+        {
+          "at": 3612,
+          "event": "开席",
+          "coins": 143324
+        },
+        {
+          "at": 4015,
+          "event": "tool 6",
+          "coins": 65173
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "style": "basic",
+      "minutes": 67.02,
+      "endingMinutes": 60.28,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 20,
+      "firstBuy": 58.4,
+      "trips": 35,
+      "actions": 823,
+      "batches": 823,
+      "walking": 591,
+      "waiting": 0,
+      "thinking": 398,
+      "stamps": 9,
+      "step": 10,
+      "harvests": 2622,
+      "manual": 1744,
+      "earned": 537497,
+      "powers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "recipes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finesse": 0,
+      "current": 4,
+      "events": [
+        {
+          "at": 20,
+          "event": "尝一口春天",
+          "coins": 52
+        },
+        {
+          "at": 58,
+          "event": "tool 1",
+          "coins": 0
+        },
+        {
+          "at": 103,
+          "event": "basket 1",
+          "coins": 49
+        },
+        {
+          "at": 181,
+          "event": "soil 1",
+          "coins": 208
+        },
+        {
+          "at": 200,
+          "event": "给菜摊扎个花环",
+          "coins": 343
+        },
+        {
+          "at": 305,
+          "event": "helper 1",
+          "coins": 447
+        },
+        {
+          "at": 468,
+          "event": "tool 2",
+          "coins": 404
+        },
+        {
+          "at": 638,
+          "event": "scene 1",
+          "coins": 326
+        },
+        {
+          "at": 638,
+          "event": "soil 2",
+          "coins": 126
+        },
+        {
+          "at": 739,
+          "event": "basket 2",
+          "coins": 1163
+        },
+        {
+          "at": 783,
+          "event": "水车旁的清茶",
+          "coins": 1884
+        },
+        {
+          "at": 834,
+          "event": "再添一张茶桌",
+          "coins": 3093
+        },
+        {
+          "at": 1000,
+          "event": "tool 3",
+          "coins": 261
+        },
+        {
+          "at": 1303,
+          "event": "scene 2",
+          "coins": 481
+        },
+        {
+          "at": 1446,
+          "event": "sheep 1",
+          "coins": 2582
+        },
+        {
+          "at": 1446,
+          "event": "basket 3",
+          "coins": 2082
+        },
+        {
+          "at": 1446,
+          "event": "soil 3",
+          "coins": 1682
+        },
+        {
+          "at": 1446,
+          "event": "helper 2",
+          "coins": 801
+        },
+        {
+          "at": 1459,
+          "event": "雾里的新芽",
+          "coins": 2205
+        },
+        {
+          "at": 1599,
+          "event": "装得下满山的篮子",
+          "coins": 10073
+        },
+        {
+          "at": 1928,
+          "event": "tool 4",
+          "coins": 9541
+        },
+        {
+          "at": 2184,
+          "event": "scene 3",
+          "coins": 5330
+        },
+        {
+          "at": 2348,
+          "event": "drone 1",
+          "coins": 17094
+        },
+        {
+          "at": 2348,
+          "event": "basket 4",
+          "coins": 15844
+        },
+        {
+          "at": 2348,
+          "event": "soil 4",
+          "coins": 15044
+        },
+        {
+          "at": 2348,
+          "event": "helper 3",
+          "coins": 13107
+        },
+        {
+          "at": 2371,
+          "event": "霞光拌饭",
+          "coins": 19988
+        },
+        {
+          "at": 2515,
+          "event": "长桌的另一头",
+          "coins": 50591
+        },
+        {
+          "at": 2684,
+          "event": "tool 5",
+          "coins": 9376
+        },
+        {
+          "at": 3201,
+          "event": "scene 4",
+          "coins": 20114
+        },
+        {
+          "at": 3201,
+          "event": "basket 5",
+          "coins": 16989
+        },
+        {
+          "at": 3201,
+          "event": "soil 5",
+          "coins": 15389
+        },
+        {
+          "at": 3201,
+          "event": "sheep 2",
+          "coins": 11069
+        },
+        {
+          "at": 3201,
+          "event": "helper 4",
+          "coins": 6809
+        },
+        {
+          "at": 3415,
+          "event": "drone 2",
+          "coins": 46010
+        },
+        {
+          "at": 3415,
+          "event": "sheep 3",
+          "coins": 35642
+        },
+        {
+          "at": 3415,
+          "event": "一碗星星",
+          "coins": 48142
+        },
+        {
+          "at": 3615,
+          "event": "等一盏回家的灯",
+          "coins": 144346
+        },
+        {
+          "at": 3616,
+          "event": "开席",
+          "coins": 144346
+        },
+        {
+          "at": 4021,
+          "event": "tool 6",
+          "coins": 66406
+        }
+      ]
+    },
+    {
+      "seed": 104729,
+      "style": "basic",
+      "minutes": 67.66,
+      "endingMinutes": 60.78,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 20,
+      "firstBuy": 64.8,
+      "trips": 33,
+      "actions": 832,
+      "batches": 832,
+      "walking": 606,
+      "waiting": 0,
+      "thinking": 400,
+      "stamps": 10,
+      "step": 10,
+      "harvests": 2662,
+      "manual": 1702,
+      "earned": 531465,
+      "powers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "recipes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finesse": 0,
+      "current": 4,
+      "events": [
+        {
+          "at": 20,
+          "event": "尝一口春天",
+          "coins": 48
+        },
+        {
+          "at": 65,
+          "event": "tool 1",
+          "coins": 4
+        },
+        {
+          "at": 100,
+          "event": "basket 1",
+          "coins": 32
+        },
+        {
+          "at": 185,
+          "event": "soil 1",
+          "coins": 172
+        },
+        {
+          "at": 196,
+          "event": "给菜摊扎个花环",
+          "coins": 267
+        },
+        {
+          "at": 281,
+          "event": "helper 1",
+          "coins": 165
+        },
+        {
+          "at": 449,
+          "event": "tool 2",
+          "coins": 194
+        },
+        {
+          "at": 607,
+          "event": "scene 1",
+          "coins": 71
+        },
+        {
+          "at": 681,
+          "event": "soil 2",
+          "coins": 712
+        },
+        {
+          "at": 681,
+          "event": "basket 2",
+          "coins": 512
+        },
+        {
+          "at": 681,
+          "event": "水车旁的清茶",
+          "coins": 772
+        },
+        {
+          "at": 824,
+          "event": "再添一张茶桌",
+          "coins": 2765
+        },
+        {
+          "at": 1005,
+          "event": "tool 3",
+          "coins": 507
+        },
+        {
+          "at": 1320,
+          "event": "scene 2",
+          "coins": 1288
+        },
+        {
+          "at": 1420,
+          "event": "sheep 1",
+          "coins": 2940
+        },
+        {
+          "at": 1420,
+          "event": "basket 3",
+          "coins": 2440
+        },
+        {
+          "at": 1420,
+          "event": "soil 3",
+          "coins": 2040
+        },
+        {
+          "at": 1420,
+          "event": "helper 2",
+          "coins": 1159
+        },
+        {
+          "at": 1420,
+          "event": "雾里的新芽",
+          "coins": 2209
+        },
+        {
+          "at": 1503,
+          "event": "装得下满山的篮子",
+          "coins": 7304
+        },
+        {
+          "at": 1805,
+          "event": "tool 4",
+          "coins": 3482
+        },
+        {
+          "at": 2202,
+          "event": "scene 3",
+          "coins": 10177
+        },
+        {
+          "at": 2202,
+          "event": "drone 1",
+          "coins": 3177
+        },
+        {
+          "at": 2202,
+          "event": "basket 4",
+          "coins": 1927
+        },
+        {
+          "at": 2202,
+          "event": "soil 4",
+          "coins": 1127
+        },
+        {
+          "at": 2362,
+          "event": "helper 3",
+          "coins": 19079
+        },
+        {
+          "at": 2362,
+          "event": "霞光拌饭",
+          "coins": 22679
+        },
+        {
+          "at": 2533,
+          "event": "长桌的另一头",
+          "coins": 54738
+        },
+        {
+          "at": 2701,
+          "event": "tool 5",
+          "coins": 11611
+        },
+        {
+          "at": 3223,
+          "event": "scene 4",
+          "coins": 18772
+        },
+        {
+          "at": 3223,
+          "event": "basket 5",
+          "coins": 15647
+        },
+        {
+          "at": 3223,
+          "event": "soil 5",
+          "coins": 14047
+        },
+        {
+          "at": 3223,
+          "event": "sheep 2",
+          "coins": 9727
+        },
+        {
+          "at": 3223,
+          "event": "helper 4",
+          "coins": 5467
+        },
+        {
+          "at": 3456,
+          "event": "drone 2",
+          "coins": 43469
+        },
+        {
+          "at": 3456,
+          "event": "sheep 3",
+          "coins": 33101
+        },
+        {
+          "at": 3456,
+          "event": "一碗星星",
+          "coins": 45601
+        },
+        {
+          "at": 3645,
+          "event": "等一盏回家的灯",
+          "coins": 137108
+        },
+        {
+          "at": 3646,
+          "event": "开席",
+          "coins": 137108
+        },
+        {
+          "at": 4060,
+          "event": "tool 6",
+          "coins": 60374
+        }
+      ]
+    },
+    {
+      "seed": 71231,
+      "style": "basic",
+      "minutes": 65.31,
+      "endingMinutes": 58.52,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 20,
+      "firstBuy": 62,
+      "trips": 32,
+      "actions": 781,
+      "batches": 781,
+      "walking": 566,
+      "waiting": 0,
+      "thinking": 379,
+      "stamps": 9,
+      "step": 10,
+      "harvests": 2564,
+      "manual": 1655,
+      "earned": 530156,
+      "powers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "recipes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finesse": 0,
+      "current": 4,
+      "events": [
+        {
+          "at": 20,
+          "event": "尝一口春天",
+          "coins": 48
+        },
+        {
+          "at": 62,
+          "event": "tool 1",
+          "coins": 2
+        },
+        {
+          "at": 99,
+          "event": "basket 1",
+          "coins": 37
+        },
+        {
+          "at": 180,
+          "event": "soil 1",
+          "coins": 228
+        },
+        {
+          "at": 196,
+          "event": "给菜摊扎个花环",
+          "coins": 346
+        },
+        {
+          "at": 300,
+          "event": "helper 1",
+          "coins": 485
+        },
+        {
+          "at": 378,
+          "event": "tool 2",
+          "coins": 96
+        },
+        {
+          "at": 545,
+          "event": "scene 1",
+          "coins": 8
+        },
+        {
+          "at": 626,
+          "event": "soil 2",
+          "coins": 596
+        },
+        {
+          "at": 626,
+          "event": "basket 2",
+          "coins": 396
+        },
+        {
+          "at": 626,
+          "event": "水车旁的清茶",
+          "coins": 656
+        },
+        {
+          "at": 742,
+          "event": "再添一张茶桌",
+          "coins": 2534
+        },
+        {
+          "at": 910,
+          "event": "tool 3",
+          "coins": 144
+        },
+        {
+          "at": 1194,
+          "event": "scene 2",
+          "coins": 460
+        },
+        {
+          "at": 1303,
+          "event": "sheep 1",
+          "coins": 1997
+        },
+        {
+          "at": 1303,
+          "event": "basket 3",
+          "coins": 1497
+        },
+        {
+          "at": 1303,
+          "event": "soil 3",
+          "coins": 1097
+        },
+        {
+          "at": 1303,
+          "event": "helper 2",
+          "coins": 216
+        },
+        {
+          "at": 1303,
+          "event": "雾里的新芽",
+          "coins": 1266
+        },
+        {
+          "at": 1422,
+          "event": "装得下满山的篮子",
+          "coins": 8497
+        },
+        {
+          "at": 1713,
+          "event": "tool 4",
+          "coins": 5279
+        },
+        {
+          "at": 2005,
+          "event": "scene 3",
+          "coins": 5168
+        },
+        {
+          "at": 2197,
+          "event": "drone 1",
+          "coins": 16916
+        },
+        {
+          "at": 2197,
+          "event": "basket 4",
+          "coins": 15666
+        },
+        {
+          "at": 2197,
+          "event": "soil 4",
+          "coins": 14866
+        },
+        {
+          "at": 2197,
+          "event": "helper 3",
+          "coins": 12929
+        },
+        {
+          "at": 2221,
+          "event": "霞光拌饭",
+          "coins": 19496
+        },
+        {
+          "at": 2407,
+          "event": "长桌的另一头",
+          "coins": 51607
+        },
+        {
+          "at": 2562,
+          "event": "tool 5",
+          "coins": 9394
+        },
+        {
+          "at": 3097,
+          "event": "scene 4",
+          "coins": 21859
+        },
+        {
+          "at": 3097,
+          "event": "basket 5",
+          "coins": 18734
+        },
+        {
+          "at": 3097,
+          "event": "soil 5",
+          "coins": 17134
+        },
+        {
+          "at": 3097,
+          "event": "sheep 2",
+          "coins": 12814
+        },
+        {
+          "at": 3097,
+          "event": "helper 4",
+          "coins": 8554
+        },
+        {
+          "at": 3302,
+          "event": "drone 2",
+          "coins": 42051
+        },
+        {
+          "at": 3302,
+          "event": "sheep 3",
+          "coins": 31683
+        },
+        {
+          "at": 3302,
+          "event": "一碗星星",
+          "coins": 44183
+        },
+        {
+          "at": 3509,
+          "event": "等一盏回家的灯",
+          "coins": 139117
+        },
+        {
+          "at": 3510,
+          "event": "开席",
+          "coins": 139117
+        },
+        {
+          "at": 3919,
+          "event": "tool 6",
+          "coins": 59065
+        }
+      ]
+    },
+    {
+      "seed": 91823,
+      "style": "basic",
+      "minutes": 67.57,
+      "endingMinutes": 60.75,
+      "complete": true,
+      "first": 2.4,
+      "firstSale": 20,
+      "firstBuy": 65,
+      "trips": 34,
+      "actions": 833,
+      "batches": 833,
+      "walking": 570,
+      "waiting": 0,
+      "thinking": 401,
+      "stamps": 9,
+      "step": 10,
+      "harvests": 2635,
+      "manual": 1690,
+      "earned": 531234,
+      "powers": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "recipes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "finesse": 0,
+      "current": 4,
+      "events": [
+        {
+          "at": 20,
+          "event": "尝一口春天",
+          "coins": 48
+        },
+        {
+          "at": 65,
+          "event": "tool 1",
+          "coins": 8
+        },
+        {
+          "at": 104,
+          "event": "basket 1",
+          "coins": 44
+        },
+        {
+          "at": 188,
+          "event": "soil 1",
+          "coins": 176
+        },
+        {
+          "at": 206,
+          "event": "给菜摊扎个花环",
+          "coins": 300
+        },
+        {
+          "at": 288,
+          "event": "helper 1",
+          "coins": 184
+        },
+        {
+          "at": 483,
+          "event": "tool 2",
+          "coins": 502
+        },
+        {
+          "at": 652,
+          "event": "scene 1",
+          "coins": 408
+        },
+        {
+          "at": 652,
+          "event": "soil 2",
+          "coins": 208
+        },
+        {
+          "at": 652,
+          "event": "basket 2",
+          "coins": 8
+        },
+        {
+          "at": 775,
+          "event": "水车旁的清茶",
+          "coins": 1542
+        },
+        {
+          "at": 958,
+          "event": "再添一张茶桌",
+          "coins": 4300
+        },
+        {
+          "at": 1124,
+          "event": "tool 3",
+          "coins": 2101
+        },
+        {
+          "at": 1317,
+          "event": "scene 2",
+          "coins": 52
+        },
+        {
+          "at": 1456,
+          "event": "sheep 1",
+          "coins": 1942
+        },
+        {
+          "at": 1456,
+          "event": "basket 3",
+          "coins": 1442
+        },
+        {
+          "at": 1456,
+          "event": "soil 3",
+          "coins": 1042
+        },
+        {
+          "at": 1456,
+          "event": "helper 2",
+          "coins": 161
+        },
+        {
+          "at": 1456,
+          "event": "雾里的新芽",
+          "coins": 1211
+        },
+        {
+          "at": 1576,
+          "event": "装得下满山的篮子",
+          "coins": 8354
+        },
+        {
+          "at": 1878,
+          "event": "tool 4",
+          "coins": 3839
+        },
+        {
+          "at": 2118,
+          "event": "scene 3",
+          "coins": 1802
+        },
+        {
+          "at": 2272,
+          "event": "drone 1",
+          "coins": 10687
+        },
+        {
+          "at": 2272,
+          "event": "basket 4",
+          "coins": 9437
+        },
+        {
+          "at": 2272,
+          "event": "soil 4",
+          "coins": 8637
+        },
+        {
+          "at": 2272,
+          "event": "helper 3",
+          "coins": 6700
+        },
+        {
+          "at": 2272,
+          "event": "霞光拌饭",
+          "coins": 10300
+        },
+        {
+          "at": 2485,
+          "event": "长桌的另一头",
+          "coins": 48166
+        },
+        {
+          "at": 2669,
+          "event": "tool 5",
+          "coins": 4222
+        },
+        {
+          "at": 3194,
+          "event": "scene 4",
+          "coins": 16525
+        },
+        {
+          "at": 3194,
+          "event": "basket 5",
+          "coins": 13400
+        },
+        {
+          "at": 3194,
+          "event": "soil 5",
+          "coins": 11800
+        },
+        {
+          "at": 3194,
+          "event": "sheep 2",
+          "coins": 7480
+        },
+        {
+          "at": 3194,
+          "event": "helper 4",
+          "coins": 3220
+        },
+        {
+          "at": 3390,
+          "event": "drone 2",
+          "coins": 34255
+        },
+        {
+          "at": 3390,
+          "event": "sheep 3",
+          "coins": 23887
+        },
+        {
+          "at": 3390,
+          "event": "一碗星星",
+          "coins": 36387
+        },
+        {
+          "at": 3643,
+          "event": "等一盏回家的灯",
+          "coins": 144139
+        },
+        {
+          "at": 3645,
+          "event": "开席",
+          "coins": 144139
+        },
+        {
+          "at": 4054,
+          "event": "tool 6",
+          "coins": 60143
+        }
+      ]
+    }
+  ]
+}

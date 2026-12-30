@@ -1,1 +1,28 @@
-{"name":"wild-greens-idle","private":true,"type":"module","scripts":{"check":"node scripts/check-syntax.mjs","test":"node --test tests/*.test.js","balance":"node scripts/simulate-balance.mjs","onboarding":"node scripts/simulate-onboarding.mjs","dev":"node server.cjs"}}
+{
+  "name": "wild-greens-idle",
+  "productName": "野菜割不完 · 春山赴集",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "check": "node scripts/check-syntax.mjs",
+    "test": "node --test tests/*.test.js",
+    "balance": "node scripts/simulate-balance.mjs",
+    "onboarding": "node scripts/simulate-onboarding.mjs",
+    "fair": "node scripts/fair-run.mjs",
+    "dev": "node server.cjs",
+    "qa:player": "electron scripts/player-smoke.cjs",
+    "qa:desktop": "electron scripts/desktop-smoke.cjs",
+    "assets": "electron scripts/steam-art.cjs && electron scripts/showcase.cjs",
+    "trailer": "electron scripts/trailer.cjs && node scripts/trailer-finish.mjs",
+    "build:win": "node scripts/build-win.mjs",
+    "steam:preview": "node scripts/steam-preview.mjs"
+  },
+  "devDependencies": {
+    "rcedit": "5.0.2",
+    "prettier": "3.6.2",
+    "@resvg/resvg-js": "2.6.2",
+    "pngjs": "7.0.0"
+  }
+}

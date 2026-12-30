@@ -1,60 +1,701 @@
 import * as T from 'three';
-import {OrbitControls} from './vendor/OrbitControls.js';
-import {createVillage} from './world-model.js?v=7';
-import {createLandscape,THEMES} from './world-environments.js?v=7';
-import {cropModel,toolModel,helperModel,basketModel} from './item-models.js?v=7';
-import {fieldLayout} from './field-layout.js?v=7';
-import {SCENES,CROPS,PLANT_COUNT,QUALITIES,bagCount,capacity} from './engine.js?v=7';
-import {playerModel,decorate} from './expedition-models.js?v=7';
-import {scenicDetails} from './scenic-details.js?v=7';
-import {surfaceHeight,findPath,followPath,walkable} from './navigation.js?v=7';
-import {followCamera} from './camera-follow.js?v=7';
-import {createHarvestEffects} from './harvest-effects.js?v=7';
-const envCache=new Map();
-function environment(id){if(!envCache.has(id)){const env=id===0?createVillage({vegetation:false}):createLandscape(id);const decor=decorate(id);decor.name="expeditionDecor";env.root.add(decor);const details=scenicDetails(id);env.root.add(details.root);env.animated.push(...details.animated);envCache.set(id,env);}return envCache.get(id);}
-function lights(scene,id){const p=THEMES[id],hemi=new T.HemisphereLight(p.hemi,p.shade,id===4?1.9:1.65);scene.add(hemi);const sun=new T.DirectionalLight(p.sun,p.power);sun.position.set(-13,26,12);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);Object.assign(sun.shadow.camera,{left:-29,right:29,top:29,bottom:-29,near:1,far:90});sun.shadow.bias=-.0003;sun.shadow.normalBias=.055;sun.shadow.radius=3;scene.add(sun);const fill=new T.DirectionalLight(id===4?'#88b9a1':'#d4e9db',.6);fill.position.set(16,12,-14);scene.add(fill);return [hemi,sun,fill];}
-class CropLayer{
- constructor(root,positions){this.positions=positions;this.groups=[];this.cache=[];this.root=new T.Group();root.add(this.root);this.zero=new T.Matrix4().makeScale(0,0,0);this.dummy=new T.Object3D();for(let type=0;type<CROPS.length;type++){const proto=cropModel(type);proto.updateMatrixWorld(true);const merged=new Map();proto.traverse(child=>{if(!child.isMesh)return;const g=child.geometry.toNonIndexed().clone().applyMatrix4(child.matrixWorld),key=child.material.uuid;if(!merged.has(key))merged.set(key,{material:child.material,positions:[],normals:[]});const q=merged.get(key);q.positions.push(...g.attributes.position.array);q.normals.push(...g.attributes.normal.array);g.dispose();});const parts=[];for(const q of merged.values()){const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(q.positions,3));geometry.setAttribute('normal',new T.Float32BufferAttribute(q.normals,3));const mesh=new T.InstancedMesh(geometry,q.material,positions.length);mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;for(let i=0;i<positions.length;i++)mesh.setMatrixAt(i,this.zero);parts.push({mesh,local:new T.Matrix4()});this.root.add(mesh);}this.groups.push(parts);}
-  const hitGeo=new T.SphereGeometry(.58,7,5),hitMat=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false});this.hits=positions.map(p=>{const mesh=new T.Mesh(hitGeo,hitMat);mesh.position.set(p.x,.35,p.z);mesh.userData.id=p.id;this.root.add(mesh);return mesh;});
- }
- update(plants,t,active=[]){const counts=CROPS.map(()=>0);for(const p of plants){counts[p.type]++;const pos=this.positions[p.id],g=(p.growth<.025?0:.17+p.growth*.83)*QUALITIES[p.quality||0].scale,old=this.cache[p.id];const working=active.includes(p.id);if(old&&old.type===p.type&&Math.abs(old.g-g)<.003&&!working&&!old.working)continue;if(old&&old.type!==p.type)for(const part of this.groups[old.type])part.mesh.setMatrixAt(p.id,this.zero);this.dummy.position.set(pos.x,.035+(working?Math.sin(t*9)*.025+Math.min(.1,p.work*.1):0),pos.z);this.dummy.rotation.set(working?Math.sin(t*13)*.055:0,pos.yaw,working?Math.cos(t*10)*.045:0);this.dummy.scale.setScalar(g*pos.scale);this.dummy.updateMatrix();for(const part of this.groups[p.type]){const m=this.dummy.matrix.clone().multiply(part.local);part.mesh.setMatrixAt(p.id,m);}this.cache[p.id]={type:p.type,g,working};}for(let type=0;type<CROPS.length;type++)for(const part of this.groups[type]){part.mesh.visible=counts[type]>0;part.mesh.instanceMatrix.needsUpdate=true;}}
- dispose(){this.root.removeFromParent();for(const parts of this.groups)for(const p of parts){p.mesh.dispose();p.mesh.geometry.dispose();}this.hits[0]?.geometry.dispose();this.hits[0]?.material.dispose();}
-}
-let previewRenderer;
-const imageCache=new Map();
-function getPreviewRenderer(){if(!previewRenderer){previewRenderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});previewRenderer.outputColorSpace=T.SRGBColorSpace;previewRenderer.toneMapping=T.ACESFilmicToneMapping;previewRenderer.toneMappingExposure=1.04;previewRenderer.setPixelRatio(1);}return previewRenderer;}
-export function drawItemPreview(canvas,kind,id){const key='item:'+kind+id;if(imageCache.has(key)){drawCached(canvas,imageCache.get(key));return;}const r=getPreviewRenderer(),scene=new T.Scene();scene.background=new T.Color('#f1f3e5');lights(scene,0);const model=kind==='crop'?cropModel(id):kind==='helper'?helperModel(id):kind==='basket'?basketModel(id):toolModel(id);scene.add(model);const bounds=new T.Box3().setFromObject(model),center=bounds.getCenter(new T.Vector3()),size=bounds.getSize(new T.Vector3()).length(),camera=new T.PerspectiveCamera(37,canvas.width/canvas.height,.01,50);camera.position.copy(center).add(new T.Vector3(size*.5,size*.38,size*.95));camera.lookAt(center);r.setSize(canvas.width,canvas.height);r.render(scene,camera);const img=r.domElement.toDataURL();imageCache.set(key,img);drawCached(canvas,img);}
-function drawCached(canvas,url){const img=new Image();img.onload=()=>{const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);};img.src=url;}
-export function drawScenePreview(canvas,id){const key='scene:'+id;if(imageCache.has(key)){drawCached(canvas,imageCache.get(key));return;}const r=getPreviewRenderer(),scene=new T.Scene(),p=THEMES[id];scene.background=new T.Color(p.sky);scene.fog=new T.Fog(p.fog,42,100);lights(scene,id);const env=environment(id),clone=env.root.clone(true);scene.add(clone);const layer=new CropLayer(scene,fieldLayout(id,1));layer.update(Array.from({length:PLANT_COUNT},(_,i)=>({id:i,type:SCENES[id].crops[i%SCENES[id].crops.length],growth:1})),0);const camera=new T.PerspectiveCamera(44,canvas.width/canvas.height,.1,180);camera.position.set(18,21,29);camera.lookAt(-1,0,-1);r.setSize(canvas.width,canvas.height);r.render(scene,camera);const img=r.domElement.toDataURL();imageCache.set(key,img);drawCached(canvas,img);layer.dispose();clone.traverse(n=>{if(n.isInstancedMesh)n.dispose();});}
-export function createGameView(canvas){const renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.04;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
- const scene=new T.Scene(),camera=new T.PerspectiveCamera(43,1,.1,180),controls=new OrbitControls(camera,canvas);controls.enableDamping=false;controls.dampingFactor=.1;controls.minDistance=5;controls.maxDistance=90;controls.maxPolarAngle=Math.PI*.47;controls.minPolarAngle=Math.PI*.15;controls.enablePan=false;controls.rotateSpeed=.6;controls.zoomSpeed=.65;controls.mouseButtons={LEFT:null,MIDDLE:T.MOUSE.ROTATE,RIGHT:T.MOUSE.ROTATE};controls.touches={ONE:null,TWO:T.TOUCH.DOLLY_ROTATE};
- const ray=new T.Raycaster(),point=new T.Vector2(),tmp=new T.Vector3();let world,layer,sceneId=-1,seasonId=-1,positions=[],lightList=[],W=800,H=500,mode='collect',actors=[],crewKey='',equipped=-1,currentTool,basket,basketLevel=-1,toolAnchor=new T.Group();scene.add(toolAnchor);const player=playerModel();scene.add(player.root);let currentPlayer=null,needsCameraReset=true;const harvestFX=createHarvestEffects(scene,player.backpack);
- const ringGeo=new T.RingGeometry(.65,.7,40),ringMat=new T.MeshBasicMaterial({color:'#e4e9a2',side:T.DoubleSide,transparent:true,opacity:.8,depthWrite:false}),rings=Array.from({length:18},()=>{const r=new T.Mesh(ringGeo,ringMat);r.rotation.x=-Math.PI/2;r.visible=false;scene.add(r);return r;});
- function reset(){needsCameraReset=true;if(currentPlayer){followCamera(camera.position,controls.target,currentPlayer,true,W/H<.75);needsCameraReset=false;controls.update();}}
- function load(id,season=1){if(sceneId===id&&seasonId===season)return;harvestFX.clear();layer?.dispose();world?.root.removeFromParent();for(const l of lightList){scene.remove(l);l.shadow?.map?.dispose();}lightList=[];sceneId=id;seasonId=season;crewKey="";world=environment(id);scene.add(world.root);if(id===4){const lamp=new T.PointLight('#e4daa2',6,12,2);lamp.position.set(-5,2.1,14.8);scene.add(lamp);lightList.push(lamp);}positions=fieldLayout(id,season);layer=new CropLayer(scene,positions);const theme=THEMES[id];scene.background=new T.Color(theme.sky);scene.fog=new T.Fog(theme.fog,id===2?36:40,id===2?92:100);lightList.push(...lights(scene,id));needsCameraReset=true;}
- function resize(){const rect=canvas.getBoundingClientRect();W=rect.width;H=rect.height;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();}
- function pick(x,y){if(!layer)return null;point.set(x/W*2-1,-y/H*2+1);ray.setFromCamera(point,camera);const hit=ray.intersectObjects(layer.hits,false)[0]?.object.userData.id;if(hit!==undefined)return hit;let nearest=null,best=W<500?23:16;for(const p of positions){const s=project(p.id),d=Math.hypot(s.x-x,s.y-14-y);if(s.visible&&d<best){best=d;nearest=p.id;}}return nearest;}
- function project(id){const pos=positions[id];if(!pos)return {x:-1000,y:-1000,visible:false};tmp.set(pos.x,.45,pos.z).project(camera);return {x:(tmp.x+1)*W/2,y:(1-tmp.y)*H/2+14,visible:tmp.z>=-1&&tmp.z<=1&&Math.abs(tmp.x)<1.2&&Math.abs(tmp.y)<1.2};}
- function syncObjects(state){if(equipped!==state.tool){currentTool?.removeFromParent();currentTool=state.tool===0?null:toolModel(state.tool);if(currentTool){if(state.tool<5){currentTool.scale.setScalar(.7);currentTool.position.set(0,-.65,.01);currentTool.rotation.set(.25,0,.1);player.grip.add(currentTool);}else player.vehicle.add(currentTool);}equipped=state.tool;}player.backpack.scale.setScalar(.86+state.levels.basket*.035);const fill=bagCount(state)/capacity(state);player.contents.visible=fill>0;player.contents.position.y=.25+fill*.26;player.contents.scale.setScalar(.75+fill*.25);player.contents.children.forEach((crop,i)=>crop.visible=i<Math.ceil(fill*player.contents.children.length));const key=[state.levels.helper,state.levels.sheep,state.levels.drone].join();if(key!==crewKey){actors.forEach(a=>a.mesh.removeFromParent());actors=[];for(const kind of ['helper','sheep','drone'])for(let i=0;i<Math.min(2,state.levels[kind]);i++){const mesh=helperModel(kind);scene.add(mesh);mesh.position.set(-7+i,0,12);actors.push({kind,mesh,index:i,phase:actors.length*1.8,path:[],lastTarget:null});}crewKey=key;}}
- function render(t,dt,state,plants,active=[],hoverId=null){if(!layer)return;syncObjects(state);layer.update(plants,t,active);currentPlayer={x:state.player.x,y:surfaceHeight(state.scene,state.player.x,state.player.z),z:state.player.z};if(needsCameraReset||mode==='collect'){followCamera(camera.position,controls.target,currentPlayer,needsCameraReset,W/H<.75);needsCameraReset=false;}controls.update(dt);rings.forEach((r,i)=>{const id=active[i]??(i===0&&hoverId!==null?hoverId:null);r.visible=id!==null&&id!==undefined;if(r.visible){r.position.set(positions[id].x,.05,positions[id].z);r.material=ringMat;}});
-  player.root.position.set(state.player.x,surfaceHeight(state.scene,state.player.x,state.player.z),state.player.z);
-  const digging=active.length>0&&bagCount(state)<capacity(state),target=digging?positions[active[0]]:null;
-  player.root.rotation.y=target&&!state.player.moving?Math.atan2(target.x-state.player.x,target.z-state.player.z):state.player.yaw;
-  const walk=state.player.moving?Math.sin(t*9)*.42:0,beat=(Math.sin(t*(state.tool<3?8:11))+1)/2,pull=digging&&state.tool===0,chop=digging&&state.tool>0&&state.tool<3,sweep=digging&&state.tool>=3&&state.tool<5;
-  player.legs.forEach((leg,i)=>leg.rotation.x=pull?-.18:walk*(i?1:-1));
-  player.arms.forEach((arm,i)=>{arm.rotation.x=pull?-.7-beat*.45:chop?-.55-beat*.7:sweep?-.75:walk*(i?-1:1)*.65;arm.rotation.z=sweep?(beat-.5)*.85*(i?1:-1):pull?(i?-.12:.12):0;});
-  player.body.rotation.x=pull?.28:chop?.18:digging?.06:0;player.body.rotation.y=sweep?(beat-.5)*.35:0;player.body.position.y=pull?-.1-beat*.035:state.player.moving?Math.abs(Math.sin(t*9))*.035:0;
-  player.vehicle.visible=state.tool>=5;player.vehicle.rotation.z=digging&&state.tool>=5?Math.sin(t*37)*.007:0;
-  harvestFX.update(dt);
+import { OrbitControls } from './vendor/OrbitControls.js';
+import { screenplay } from './ceremony.js';
+import { followCamera } from './camera-follow.js';
+import { createLandscape, CLIMATES } from './landscape.js';
+import { createPlants, cropObject, cropGeometry } from './botany.js';
+import { playerModel, equippedTool, basket } from './actors.js';
+import { helperModel, animateHelper } from './item-models.js';
+import { combine, mat, matte, glow } from './craft.js';
+import { createHarvestEffects } from './harvest-effects.js';
+import { MARKET, surfaceHeight, walkable, findPath, followPath } from './navigation.js';
+import { bagCount, capacity, workerTarget, CROPS } from './engine.js';
 
-  const working=plants.find(p=>p.growth>=1&&p.work>0&&!active.includes(p.id))||plants.find(p=>p.growth>=1&&!active.includes(p.id));for(const a of actors){const target=working?positions[(working.id+a.index*4)%positions.length]:{x:4,z:4},y=a.kind==='drone'?2.1+Math.sin(t*2+a.phase)*.08:0;if(a.kind==='drone')a.mesh.position.lerp(new T.Vector3(target.x+.8,y,target.z+.8),Math.min(1,dt*1.3));else{const goal={x:target.x+.6,z:target.z+.6};if(!walkable(state.scene,goal.x,goal.z)){goal.x=target.x;goal.z=target.z;}if(a.lastTarget!==working?.id){a.path=findPath(state.scene,{x:a.mesh.position.x,z:a.mesh.position.z},goal);a.lastTarget=working?.id;}const actorState={scene:state.scene,tool:0,player:{x:a.mesh.position.x,z:a.mesh.position.z,yaw:0}};followPath(actorState,a.path,dt*.65);a.mesh.position.set(actorState.player.x,surfaceHeight(state.scene,actorState.player.x,actorState.player.z),actorState.player.z);}a.mesh.rotation.y=Math.sin(a.phase+t*.25)*.2;if(a.kind==='helper'&&a.mesh.userData.arm)a.mesh.userData.arm.rotation.x=Math.sin(t*5+a.phase)*.1;if(a.kind==='sheep')a.mesh.rotation.x=Math.sin(t*3+a.phase)*.045;if(a.mesh.userData.rotors)for(const rotor of a.mesh.userData.rotors)rotor.rotation.y=t*32;}
-  for(const item of world.animated||[]){const m=item.mesh,p=item.phase||0;if(item.kind==='wheel'){m.rotation.x=t*.18;}else if(item.kind==='windmill'){m.rotation.z=t*.12;}else if(item.kind==='smoke'){m.position.y=item.base.y+((t*.35+p)%2.7)*.5;}else if(item.kind==='butterfly'){m.position.copy(item.base);m.position.x+=Math.sin(t*.4+p);m.position.y+=Math.cos(t+p)*.1;m.children.forEach((wing,i)=>wing.rotation.z=(i?-1:1)*Math.sin(t*9+p)*.5);}else if(item.kind==='firefly'){m.position.copy(item.base);m.position.x+=Math.sin(t*.6+p)*.5;m.position.y+=Math.cos(t*.9+p)*.3;m.material.opacity=.4+(Math.sin(t*1.8+p)+1)*.3;}else if(item.kind==='ripple'){m.position.z=item.base.z+Math.sin(t*.6+p)*.2;m.material.opacity=.2+(Math.sin(t+p)+1)*.15;}else if(item.kind==='mist')m.position.x=Math.sin(t*.08+p)*2;}
-  renderer.render(scene,camera);
- }
- function setMode(value){mode=value;controls.mouseButtons.LEFT=value==='observe'?T.MOUSE.ROTATE:null;controls.touches.ONE=value==='observe'?T.TOUCH.ROTATE:null;canvas.style.cursor=value==='observe'?'grab':'crosshair';}
- function ground(x,y){point.set(x/W*2-1,-y/H*2+1);ray.setFromCamera(point,camera);const p=new T.Vector3();return ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),p)?{x:p.x,z:p.z}:null;}
- function direction(dx,dz){const f=new T.Vector3();camera.getWorldDirection(f);f.y=0;f.normalize();const right=new T.Vector3(-f.z,0,f.x);return {x:right.x*dx-f.x*dz,z:right.z*dx-f.z*dz};}
- canvas.addEventListener('mousedown',e=>{if(e.button===1)e.preventDefault();});canvas.addEventListener('auxclick',e=>{if(e.button===1)e.preventDefault();});
- function harvest(type,id,quality){const p=positions[id];if(p&&!matchMedia('(prefers-reduced-motion: reduce)').matches)harvestFX.emit(type,{x:p.x,y:surfaceHeight(sceneId,p.x,p.z),z:p.z},quality);}
- resize();return {load,resize,pick,ground,direction,project,render,reset,setMode,harvest,get feedbackCount(){return harvestFX.count;},get cameraState(){return {eye:camera.position.toArray(),target:controls.target.toArray()};},get mode(){return mode;},get positions(){return positions;}};
+function daylight(scene) {
+  const hemi = new T.HemisphereLight('#fffce8', '#b6d5be', 1.72);
+  const sun = new T.DirectionalLight('#fff4d1', 2.1);
+  const sky = new T.DirectionalLight('#b5e5ff', 0.45);
+  sky.position.set(10, 19, -16);
+  const lantern = new T.PointLight('#ffdb91', 0, 4.7, 1.9);
+  scene.add(hemi, sun, sun.target, sky, lantern);
+  sun.position.set(-16, 23, 8);
+  sun.castShadow = true;
+  Object.assign(sun.shadow.camera, { left: -32, right: 32, top: 31, bottom: -31, near: 0.1, far: 99 });
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.bias = -0.00024;
+  sun.shadow.normalBias = 0.027;
+  sun.shadow.mapSize.set(2048, 2048);
+  function set(id) {
+    const env = CLIMATES[id];
+    lantern.intensity = id === 4 ? 3.9 : 0;
+    hemi.color.set(id === 4 ? '#b6d4ef' : '#edffff');
+    hemi.groundColor.set(id === 4 ? '#587aab' : '#d0d8b5');
+    hemi.intensity = [1.53, 1.52, 1.52, 1.71, 1.61][id];
+    sun.color.set(env[3]);
+    sun.intensity = [2.18, 2.16, 1.88, 2.31, 1.46][id];
+    sun.position.set(-18, [23, 23, 19, 16, 20][id], 8);
+    sky.intensity = id === 4 ? 0.25 : 0.39;
+    scene.background = new T.Color(env[1]);
+    scene.fog = new T.Fog(env[2], id === 2 ? 10 : 14, id === 2 ? 49 : id === 4 ? 54 : 70);
+  }
+  function dusk() {
+    lantern.intensity = 0;
+    hemi.color.set('#e4d4ff');
+    hemi.groundColor.set('#ab7255');
+    hemi.intensity = 1.31;
+    sun.color.set('#ff9565');
+    sun.intensity = 1.34;
+    sky.intensity = 0.53;
+    scene.background = new T.Color('#ed9768');
+    scene.fog = new T.Fog('#bd707c', 12, 58);
+  }
+  return { set, sun, dusk, lantern };
+}
+let preview;
+const itemCache = new Map();
+export function drawItemPreview(canvas, kind, id) {
+  const k = [kind, id, canvas.width, canvas.height].join(':');
+  if (!itemCache.has(k)) {
+    if (!preview) {
+      preview = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+      preview.outputColorSpace = T.SRGBColorSpace;
+      preview.toneMapping = T.NeutralToneMapping;
+    }
+    const scene = new T.Scene(),
+      camera = new T.PerspectiveCamera(31, canvas.width / canvas.height, 0.01, 80);
+    const model =
+      kind === 'crop'
+        ? cropObject(id)
+        : kind === 'helper'
+          ? helperModel(id)
+          : kind === 'basket'
+            ? new T.Group()
+            : equippedTool(id);
+    if (kind === 'basket') basket(model);
+    scene.add(model);
+    daylight(scene);
+    const box = new T.Box3().setFromObject(model),
+      center = box.getCenter(new T.Vector3()),
+      size = box.getSize(new T.Vector3());
+    const dir = new T.Vector3(0.48, kind === 'crop' ? 0.81 : 0.43, 1).normalize();
+    camera.position
+      .copy(center)
+      .addScaledVector(
+        dir,
+        Math.max(size.y + size.z * dir.y * 0.65, (size.x + size.z * 0.38) / camera.aspect) * 2.23,
+      );
+    camera.lookAt(center);
+    preview.setSize(canvas.width, canvas.height);
+    preview.render(scene, camera);
+    const cache = document.createElement('canvas');
+    cache.width = canvas.width;
+    cache.height = canvas.height;
+    cache.getContext('2d').drawImage(preview.domElement, 0, 0);
+    itemCache.set(k, cache);
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(itemCache.get(k), 0, 0);
+}
+function crewActors(scene) {
+  const actors = [],
+    pool = new Map(),
+    group = new T.Group(),
+    spot = new T.Vector3();
+  scene.add(group);
+  let key = '';
+  function refresh(state) {
+    const next = [state.scene, state.levels.helper, state.levels.sheep, state.levels.drone].join();
+    if (key === next) return;
+    key = next;
+    group.clear();
+    actors.length = 0;
+    for (const kind of ['helper', 'sheep', 'drone']) {
+      for (let i = 0; i < Math.min(2, state.levels[kind]); i++) {
+        const slot = kind + i;
+        if (!pool.has(slot)) {
+          const m = helperModel(kind),
+            materials = new Map();
+          m.traverse((o) => {
+            if (!o.isMesh) return;
+            if (!materials.has(o.material)) {
+              const single = o.material.clone();
+              single.transparent = true;
+              materials.set(o.material, single);
+            }
+            o.material = materials.get(o.material);
+          });
+          m.scale.setScalar(kind === 'drone' ? 0.69 : kind === 'sheep' ? 0.86 : 0.81);
+          pool.set(slot, { mesh: m, materials: [...materials.values()] });
+        }
+        const { mesh, materials } = pool.get(slot);
+        const phase = (({ helper: 0, sheep: 1, drone: 2 }[kind] + i * 3) * Math.PI) / 3 + 0.38;
+        const spawn = { x: state.player.x + Math.cos(phase) * 5, z: state.player.z + Math.sin(phase) * 5 };
+        const origin = walkable(state.scene, spawn.x, spawn.z) ? spawn : { x: 0.67, z: 10.53 };
+        mesh.position.set(origin.x, kind === 'drone' ? 2.71 : 0, origin.z);
+        group.add(mesh);
+        actors.push({
+          kind,
+          mesh,
+          materials,
+          index: i,
+          phase,
+          path: [],
+          id: null,
+          yaw: 0,
+          alpha: 0,
+          next: 0,
+        });
+      }
+    }
+  }
+  function update(t, dt, s, plants, active, positions, reduced, camera, focus) {
+    refresh(s);
+    if (!actors.length) return;
+    const worker = workerTarget(s, plants, active, positions);
+    // Only one visible worker needs to act on the exact target. The others
+    // scout neighbouring patches in their own sectors, including when idle.
+    const reserved = new Set(active);
+    for (const a of actors) {
+      const m = a.mesh,
+        lead = a === actors[0] && worker;
+      if (t >= a.next || (lead && a.id !== worker.id) || (a.id !== null && plants[a.id]?.growth < 1)) {
+        const sx = Math.cos(a.phase),
+          sz = Math.sin(a.phase);
+        let goal = { x: s.player.x + 5.74 * sx, z: s.player.z + 5.74 * sz };
+        let best = Infinity,
+          chosen = null;
+        if (lead) chosen = worker.id;
+        else if (worker)
+          for (const plant of plants) {
+            if (plant.growth < 1 || reserved.has(plant.id)) continue;
+            const pos = positions[plant.id],
+              d = Math.hypot(goal.x - pos.x, goal.z - pos.z);
+            if (d < best) {
+              best = d;
+              chosen = plant.id;
+            }
+          }
+        if (chosen !== null) {
+          const p = positions[chosen];
+          goal = { x: p.x + sx * 0.67, z: p.z + sz * 0.67 };
+          if (!walkable(s.scene, goal.x, goal.z)) goal = p;
+        }
+        if (!walkable(s.scene, goal.x, goal.z)) goal = s.player;
+        if (a.kind !== 'drone') a.path = findPath(s.scene, m.position, goal);
+        a.id = chosen;
+        a.goal = { x: goal.x, z: goal.z };
+        a.next = t + 1.14 + a.index * 0.41;
+      }
+      reserved.add(a.id);
+      let stepped = false;
+      if (a.kind === 'drone') {
+        const p = a.goal || s.player;
+        m.position.lerp(
+          spot.set(p.x, 2.62 + (reduced ? 0 : Math.cos(t * 2 + a.phase) * 0.136), p.z),
+          Math.min(1, dt * 1.87),
+        );
+        m.rotation.y = reduced ? 0 : Math.sin(t * 0.791) * 0.54;
+      } else {
+        const actor = { scene: s.scene, tool: 0, player: { x: m.position.x, z: m.position.z, yaw: a.yaw } };
+        const moved = followPath(actor, a.path, dt * 0.72);
+        a.yaw = actor.player.yaw;
+        m.position.set(
+          actor.player.x,
+          surfaceHeight(s.scene, actor.player.x, actor.player.z) +
+            (moved ? Math.abs(Math.sin(t * 7)) * 0.062 : 0),
+          actor.player.z,
+        );
+        m.rotation.y = a.yaw;
+        m.rotation.x = reduced ? 0 : (moved ? 0.026 : 0.106) * Math.sin(t * 4 + a.phase);
+        stepped = moved > 0.001;
+      }
+      animateHelper(m, stepped, t, reduced);
+      // Fade a companion only when it is in front of the player. This is
+      // evaluated for the chosen orbit, independent of walking direction.
+      spot.copy(m.position);
+      if (a.kind !== 'drone') spot.y += a.kind === 'helper' ? 0.86 : 0.47;
+      spot.applyMatrix4(camera.matrixWorldInverse);
+      const depth = -spot.z;
+      const lateral = Math.hypot(spot.x, spot.y * 0.72);
+      const desired =
+        depth < focus - 0.54
+          ? T.MathUtils.smoothstep(lateral / Math.max(depth, 0.01), 0.11, 0.168) *
+            T.MathUtils.smoothstep(depth, focus * 0.44, focus * 0.53)
+          : 1;
+      a.alpha += ((depth <= 0 ? 0 : desired) - a.alpha) * (1 - Math.exp(-18 * dt));
+      m.visible = a.alpha > 0.025;
+      for (const material of a.materials) material.opacity = a.alpha;
+    }
+  }
+  return {
+    update,
+    group,
+    reset() {
+      key = '';
+    },
+  };
+}
+// A stippled line-of-sight opening: only the part of a roof or a tree
+// actually between the avatar and camera disappears. The camera never drifts.
+function cutaway() {
+  const focus = { value: 10 },
+    cinema = { value: 0 },
+    viewport = { value: new T.Vector2(1, 1) };
+  const variants = new Map();
+  function affect(world) {
+    world.root.traverse((m) => {
+      if (!m.isMesh || ![mat, matte, glow].includes(m.material)) return;
+      if (!variants.has(m.material)) {
+        const copy = m.material.clone();
+        copy.onBeforeCompile = (shader) => {
+          shader.uniforms.playerDepth = focus;
+          shader.uniforms.cinema = cinema;
+          shader.uniforms.viewport = viewport;
+          shader.fragmentShader =
+            'uniform float playerDepth,cinema; uniform vec2 viewport;\n' +
+            shader.fragmentShader.replace(
+              '#include <clipping_planes_fragment>',
+              `#include <clipping_planes_fragment>
+      vec2 delta=(gl_FragCoord.xy-.5*viewport)/viewport.y;
+      float zGap=playerDepth-1./gl_FragCoord.w;
+      float gate=1.-1./(gl_FragCoord.w*playerDepth);
+      float width=.11+smoothstep(.19,.59,gate)*.35;
+      float center=(1.-smoothstep(width,width+.069,length(delta)))*smoothstep(.53,1.23,zGap);
+      float floorMask=smoothstep(-.155,-.055,delta.y);
+      float k=max(smoothstep(.47,.515,gate),center*floorMask*(1.-cinema));
+      if(k>.01&&fract(dot(floor(gl_FragCoord.xy),vec2(.7548777,.56984)))<k*1.01)discard;`,
+            );
+        };
+        variants.set(m.material, copy);
+      }
+      m.material = variants.get(m.material);
+    });
+  }
+  return {
+    affect,
+    update(depth, w, h, movie) {
+      cinema.value = movie ? 1 : 0;
+      focus.value = depth;
+      viewport.value.set(w, h);
+    },
+    variants,
+  };
+}
+export function createGameView(canvas, opts = {}) {
+  const renderer = new T.WebGLRenderer({
+    canvas,
+    antialias: true,
+    powerPreference: 'high-performance',
+    alpha: false,
+  });
+  renderer.outputColorSpace = T.SRGBColorSpace;
+  renderer.toneMapping = T.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.07;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  const scene = new T.Scene(),
+    light = daylight(scene),
+    player = playerModel(),
+    crew = crewActors(scene),
+    fade = cutaway();
+  scene.add(player.root);
+  const camera = new T.PerspectiveCamera(45, 1, 0.085, 200),
+    controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = false;
+  controls.enablePan = false;
+  controls.minDistance = 4.68;
+  controls.maxDistance = 43;
+  controls.maxPolarAngle = Math.PI * 0.471;
+  controls.minPolarAngle = Math.PI * 0.081;
+  controls.mouseButtons = { LEFT: null, MIDDLE: T.MOUSE.ROTATE, RIGHT: T.MOUSE.ROTATE };
+  controls.touches = { ONE: null, TWO: T.TOUCH.DOLLY_ROTATE };
+  controls.zoomSpeed = 0.758;
+  const ray = new T.Raycaster(),
+    point = new T.Vector2(),
+    tmp = new T.Vector3(),
+    plane = new T.Plane(new T.Vector3(0, 1, 0), 0);
+  const harvestFX = createHarvestEffects(scene, player.backpack);
+  const worldCache = new Map(),
+    toolCache = new Map();
+  let movie = null,
+    portrait = null;
+  let world,
+    layer,
+    sceneId = -1,
+    positions = [],
+    W = 1,
+    H = 1,
+    mode = 'collect',
+    equipped = -1,
+    currentTool,
+    currentPlayer,
+    needsReset = true,
+    settings = opts,
+    cropRef = [];
+  const rings = Array.from({ length: 18 }, () => {
+    const m = new T.Mesh(
+      new T.RingGeometry(0.616, 0.675, 44),
+      new T.MeshBasicMaterial({
+        color: '#fff8b0',
+        transparent: true,
+        opacity: 0.96,
+        side: T.DoubleSide,
+        depthWrite: false,
+      }),
+    );
+    m.rotation.x = -Math.PI / 2;
+    m.visible = false;
+    scene.add(m);
+    return m;
+  });
+  function resize() {
+    const bounds = canvas.getBoundingClientRect();
+    W = Math.max(1, bounds.width);
+    H = Math.max(1, bounds.height);
+    renderer.setPixelRatio(
+      Math.min(
+        devicePixelRatio || 1,
+        settings.quality === 'low' ? 0.77 : settings.quality === 'high' ? 1.6 : 1.12,
+      ),
+    );
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H;
+    camera.fov = W / H < 0.85 ? 54 : 45;
+    camera.updateProjectionMatrix();
+  }
+  function configure(next) {
+    settings = next;
+    controls.rotateSpeed = (settings.sensitivity || 100) * 0.0064;
+    const shadows = next.quality !== 'low',
+      size = next.quality === 'high' ? 2048 : 1024;
+    if (light.sun.shadow.mapSize.x !== size || renderer.shadowMap.enabled !== shadows) {
+      light.sun.shadow.map?.dispose();
+      light.sun.shadow.map = null;
+      light.sun.shadow.mapSize.set(size, size);
+      renderer.shadowMap.enabled = shadows;
+      renderer.shadowMap.needsUpdate = true;
+      scene.traverse((obj) => {
+        if (obj.material) obj.material.needsUpdate = true;
+      });
+    }
+    resize();
+  }
+  function reset() {
+    portrait = null;
+    player.root.visible = true;
+    crew.group.visible = true;
+    needsReset = true;
+    if (currentPlayer) {
+      followCamera(
+        camera.position,
+        controls.target,
+        currentPlayer,
+        true,
+        W / H < 0.75,
+        [-1.22, 3.166, 11.98],
+      );
+      needsReset = false;
+      controls.update();
+    }
+  }
+  function orbit(horizontal, vertical, zoom = 0) {
+    const delta = camera.position.clone().sub(controls.target),
+      spherical = new T.Spherical().setFromVector3(delta);
+    spherical.theta += horizontal;
+    spherical.phi = T.MathUtils.clamp(
+      spherical.phi + vertical,
+      controls.minPolarAngle,
+      controls.maxPolarAngle,
+    );
+    spherical.radius = T.MathUtils.clamp(spherical.radius + zoom, controls.minDistance, controls.maxDistance);
+    camera.position.setFromSpherical(spherical).add(controls.target);
+    controls.update();
+  }
+  function disposeWorld(old) {
+    old.root.traverse((o) => {
+      if (o.isInstancedMesh) o.dispose();
+      if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose();
+      if (
+        o.material &&
+        o.material !== mat &&
+        o.material !== matte &&
+        o.material !== glow &&
+        ![...fade.variants.values()].includes(o.material)
+      )
+        o.material.dispose();
+    });
+  }
+  function load(id, points) {
+    if (sceneId === id && points === positions) return;
+    harvestFX.clear();
+    layer?.dispose();
+    world?.root.removeFromParent();
+    sceneId = id;
+    positions = points;
+    cropRef = [];
+    crew.reset();
+    world = worldCache.get(id);
+    if (!world) {
+      world = createLandscape(id);
+      fade.affect(world);
+      if (worldCache.size >= 2) {
+        const key = worldCache.keys().next().value,
+          old = worldCache.get(key);
+        disposeWorld(old);
+        worldCache.delete(key);
+      }
+      worldCache.set(id, world);
+    } else {
+      worldCache.delete(id);
+      worldCache.set(id, world);
+    }
+    scene.add(world.root);
+    layer = createPlants(scene, positions);
+    light.set(id);
+    needsReset = true;
+    currentPlayer = null;
+    renderer.shadowMap.needsUpdate = true;
+  }
+  function worldPoint(x, y, z) {
+    tmp.set(x, y, z).project(camera);
+    return {
+      x: (tmp.x + 1) * W * 0.5,
+      y: (1 - tmp.y) * H * 0.5,
+      visible: tmp.z >= -1 && tmp.z <= 1 && Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1.06,
+    };
+  }
+  function frameWildlife() {
+    if (!world?.subject || mode !== 'observe') return;
+    if (!portrait) portrait = { eye: camera.position.clone(), target: controls.target.clone() };
+    player.root.visible = false;
+    crew.group.visible = false;
+    const aim = world.subject;
+    const a = Math.atan2(currentPlayer.x - aim.x, currentPlayer.z - aim.z);
+    controls.target.copy(aim);
+    const range = W / H < 0.85 ? 6.9 : 5.3;
+    camera.position.set(aim.x + Math.sin(a) * range, aim.y + 1.62, aim.z + Math.cos(a) * range);
+    controls.update();
+    camera.updateMatrixWorld();
+  }
+  function wildlifeFrame() {
+    if (!world?.subject || !currentPlayer || movie) return null;
+    const { x, y, z } = world.subject,
+      centre = worldPoint(x, y, z);
+    const d = Math.hypot(x - currentPlayer.x, z - currentPlayer.z);
+    const depth = camera.position.distanceTo(world.subject);
+    const central =
+      centre.visible && Math.abs(centre.x - W * 0.5) < W * 0.369 && Math.abs(centre.y - H * 0.5) < H * 0.328;
+    const size = 0.94 / (2 * depth * Math.tan(T.MathUtils.degToRad(camera.fov * 0.5)));
+    return {
+      x: centre.x,
+      y: centre.y,
+      distance: d,
+      centred: central,
+      large: size >= 0.057,
+      close: d < 9.85,
+      ready: central && size >= 0.057 && d < 9.85,
+    };
+  }
+  function project(id, h = 0.3) {
+    const p = positions[id];
+    return p ? worldPoint(p.x, h, p.z) : { x: 0, y: 0, visible: false };
+  }
+  function pick(x, y, touch = false) {
+    let id = null,
+      best = 1;
+    for (const p of positions) {
+      const plant = cropRef[p.id];
+      if (!plant || plant.growth < 0.03) continue;
+      const center = project(p.id, plant.growth * 0.32);
+      if (!center.visible) continue;
+      const radius = T.MathUtils.clamp(
+        ((plant.growth >= 1 ? 0.65 : 0.37) * H) /
+          Math.max(2, camera.position.distanceTo(tmp.set(p.x, 0.32, p.z))),
+        touch ? 21 : 11,
+        touch ? 54 : 48,
+      );
+      const score = Math.hypot(center.x - x, center.y - y) / radius;
+      if (score < best) {
+        best = score;
+        id = p.id;
+      }
+    }
+    return id;
+  }
+  function ground(x, y) {
+    point.set((x / W) * 2 - 1, (-y / H) * 2 + 1);
+    ray.setFromCamera(point, camera);
+    return ray.ray.intersectPlane(plane, tmp) ? { x: tmp.x, z: tmp.z } : null;
+  }
+  function direction(dx, dz) {
+    const f = new T.Vector3();
+    camera.getWorldDirection(f);
+    f.y = 0;
+    f.normalize();
+    return { x: -f.z * dx - f.x * dz, z: f.x * dx - f.z * dz };
+  }
+  function sync(s, t, dt, active) {
+    if (equipped !== s.tool) {
+      currentTool?.removeFromParent();
+      if (s.tool && !toolCache.has(s.tool)) toolCache.set(s.tool, equippedTool(s.tool));
+      currentTool = toolCache.get(s.tool) ?? null;
+      if (currentTool) {
+        if (s.tool < 5) {
+          currentTool.scale.setScalar(0.81);
+          currentTool.position.set(0, -0.598, 0.078);
+          currentTool.rotation.set(0.01, s.tool === 4 ? 0.97 : -0.138, -0.086);
+          player.grip.add(currentTool);
+        } else player.vehicle.add(currentTool);
+      }
+      equipped = s.tool;
+    }
+    const fill = bagCount(s) / capacity(s);
+    player.backpack.scale.setScalar(0.855 + s.levels.basket * 0.042);
+    player.contents.visible = fill > 0;
+    player.contents.position.y = 0.391 + 0.236 * fill;
+    player.contents.children.forEach((c, i) => (c.visible = i < Math.ceil(fill * 4)));
+    currentPlayer = { x: s.player.x, y: surfaceHeight(s.scene, s.player.x, s.player.z), z: s.player.z };
+    light.lantern.position.set(currentPlayer.x - 0.56, currentPlayer.y + 1.98, currentPlayer.z + 1.657);
+    player.root.position.set(currentPlayer.x, currentPlayer.y, currentPlayer.z);
+    player.pose(t, dt, s, active, positions, settings.reduced);
+  }
+  function theater(value) {
+    if (value && !movie) {
+      movie = {
+        eye: camera.position.clone(),
+        target: controls.target.clone(),
+        age: 0,
+        away: sceneId !== 0,
+        world,
+      };
+      if (movie.away) {
+        world.root.removeFromParent();
+        world = worldCache.get(0);
+        if (!world) {
+          world = createLandscape(0);
+          fade.affect(world);
+          movie.temporary = world;
+        }
+        scene.add(world.root);
+      }
+      controls.enabled = false;
+      light.dusk();
+      harvestFX.clear();
+      crew.group.visible = false;
+    } else if (!value && movie) {
+      if (movie.away) {
+        world.update(0, camera, 5, true, null, null);
+        world.root.removeFromParent();
+        if (movie.temporary) disposeWorld(world);
+        world = movie.world;
+        scene.add(world.root);
+      }
+      camera.position.copy(movie.eye);
+      controls.target.copy(movie.target);
+      movie = null;
+      controls.enabled = true;
+      controls.update();
+      light.set(sceneId);
+      crew.group.visible = true;
+    }
+  }
+  function render(t, dt, s, plants, active = [], hover = null, batch = []) {
+    if (!layer) return;
+    cropRef = plants;
+    const actor = movie
+      ? { ...s, scene: 0, tool: 0, player: { x: -4.69, z: 17.27, yaw: -0.157, moving: false } }
+      : s;
+    sync(actor, t, dt, active);
+    if (!movie && needsReset) reset();
+    else if (!movie && mode === 'collect') followCamera(camera.position, controls.target, currentPlayer);
+    let focusDistance;
+    if (movie) {
+      movie.age += dt;
+      focusDistance = screenplay(camera, movie.age, settings.reduced);
+    } else {
+      controls.update();
+      focusDistance = camera.position.distanceTo(controls.target);
+    }
+    camera.updateMatrixWorld();
+    layer.update(movie?.away ? [] : plants, t, active, settings.reduced, camera);
+    fade.update(focusDistance, canvas.width, canvas.height, movie || portrait);
+    const ids = active.length ? active : batch.length ? batch : hover === null ? [] : [hover];
+    rings.forEach((ring, i) => {
+      const id = ids[i];
+      ring.visible = id !== undefined;
+      if (ring.visible) {
+        const pos = positions[id];
+        ring.position.set(pos.x, 0.052, pos.z);
+        ring.material.opacity = i ? 0.56 : 0.94;
+        ring.material.color.set(plants[id]?.growth === 1 ? '#fff390' : '#e8fff3');
+      }
+    });
+    world.update(t, camera, Math.floor(s.fair.step / 2), settings.reduced, s.fair, movie?.age ?? null);
+    if (!movie) crew.update(t, dt, s, plants, active, positions, settings.reduced, camera, focusDistance);
+    harvestFX.update(dt);
+    renderer.render(scene, camera);
+  }
+  function setMode(value) {
+    if (value === 'collect' && portrait) {
+      camera.position.copy(portrait.eye);
+      controls.target.copy(portrait.target);
+      controls.update();
+      portrait = null;
+      player.root.visible = true;
+      crew.group.visible = true;
+    }
+    mode = value;
+    controls.mouseButtons.LEFT = value === 'observe' ? T.MOUSE.ROTATE : null;
+    controls.touches.ONE = value === 'observe' ? T.TOUCH.ROTATE : null;
+    canvas.style.cursor = value === 'observe' ? 'grab' : 'default';
+  }
+  canvas.addEventListener('mousedown', (e) => {
+    if (e.button === 1) e.preventDefault();
+  });
+  canvas.addEventListener('auxclick', (e) => {
+    if (e.button === 1) e.preventDefault();
+  });
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  function harvest(type, id, quality) {
+    const p = positions[id];
+    if (p && !settings.reduced)
+      harvestFX.emit(type, { x: p.x, y: surfaceHeight(sceneId, p.x, p.z), z: p.z }, quality);
+  }
+  configure(opts);
+  return {
+    theater,
+    wildlifeFrame,
+    frameWildlife,
+    load,
+    resize,
+    configure,
+    pick,
+    ground,
+    direction,
+    worldPoint,
+    project,
+    render,
+    reset,
+    setMode,
+    orbit,
+    harvest,
+    get framing() {
+      return !!portrait;
+    },
+    get feedbackCount() {
+      return harvestFX.count;
+    },
+    get metrics() {
+      return { ...renderer.info.render, ...renderer.info.memory };
+    },
+    get cameraState() {
+      return { eye: camera.position.toArray(), target: controls.target.toArray() };
+    },
+    get mode() {
+      return mode;
+    },
+    get positions() {
+      return positions;
+    },
+  };
 }
