@@ -17,6 +17,7 @@
     "assets": "electron scripts/steam-art.cjs && electron scripts/showcase.cjs",
     "trailer": "electron scripts/trailer.cjs && node scripts/trailer-finish.mjs",
     "build:win": "node scripts/build-win.mjs",
+    "package:win": "node scripts/package-win.mjs",
     "steam:preview": "node scripts/steam-preview.mjs"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
 # 野菜割不完 · 春山赴集
 
-Windows x64 单人休闲采集游戏，版本 0.9.0。启动便携包内的 WildGreens.exe。网页版可在源码目录用 `npm run dev` 启动并访问 [本机游戏](http://127.0.0.1:4175)。所有游戏资源均在 dist 中。网页与桌面存档独立，可通过存档菜单导入、导出。
+Windows x64 单人休闲采集游戏，版本 0.9.0。[下载 Windows 试玩版](https://github.com/hotfoodu/wild-greens-idle/releases/download/v0.9.0/WildGreens-0.9.0-win-x64.zip)，右键选择“全部解压缩”，再运行文件夹内的 WildGreens.exe。此前遇到压缩包显示为空的玩家请重新下载修正版。网页版可在源码目录用 `npm run dev` 启动并访问 [本机游戏](http://127.0.0.1:4175)。所有游戏资源均在 dist 中。网页与桌面存档独立，可通过存档菜单导入、导出。
 
 ## 第一趟上山
 
@@ -20,6 +20,8 @@ Windows x64 单人休闲采集游戏，版本 0.9.0。启动便携包内的 Wild
 ## 从源码构建
 
 使用 Node.js 24 与 Windows x64。`npm ci --ignore-scripts` 后执行 `npm run build:win`。输出目录须为空缺路径，默认 build/win-0.9.0。可设置 ELECTRON_ZIP 指向官方 electron-v45.8.2-win32-x64.zip。脚本校验运行时压缩包和 rcedit 的 SHA-256 后才打包。
+
+构建完成后执行 `npm run package:win` 生成便携版，默认输出至 `build/WildGreens-0.9.0-win-x64.zip`。已有构建可用 `npm run package:win -- "构建文件夹" "新压缩包路径.zip"`。打包使用 Windows PowerShell 和资源管理器的压缩文件夹组件，验证根目录可见、中文文件名和解压后的全部文件校验值。不要用 `tar -a -cf … -C 目录 .` 代替，带 `./` 的条目可能导致资源管理器显示空文件夹。
 
 - `npm run check` 与 `npm test` 检查语法和回归用例。`npm run onboarding`、`npm run balance`、`npm run fair` 刷新仿真报告。
 - 桌面测试需把 Electron 45.8.2 的可执行文件放入 PATH。`npm run qa:player` 测输入、镜头、布局和换图，`npm run qa:desktop` 测桌面协议和存档。GREEN_PACKAGE 可指向解压后 resources/app 目录。
